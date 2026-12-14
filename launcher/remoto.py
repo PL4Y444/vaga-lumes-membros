@@ -1,0 +1,158 @@
+"""Atualização pela internet: lê o manifest.json do GitHub e baixa só o que mudou.
+
+manifest = {"versao": "...", "app": [{"path","sha1","size"}], "modpack": [{"path","sha1","size"}]}
+- app: arquivos do próprio launcher (se atualiza sozinho)
+- modpack: mods/, config/, defaultconfigs/, resourcepacks/, shaderpacks/ (caminho relativo à pasta do jogo)
+"""
+import hashlib
+import json
+import shutil
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+UA = {"User-Agent": "VagaLumesLauncher/1.0"}
+
+
+def set_token(token: str) -> None:
+    """Repo privado: token de leitura do GitHub (só adms têm)."""
+    if token:
+        UA["Authorization"] = f"token {token}"
+ESTADO = ".vl-manifest.json"   # último manifesto aplicado (na pasta do jogo)
+
+
+def _sha1(path: Path) -> str:
+    h = hashlib.sha1()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _base(url: str) -> str:
+    return url.rsplit("/", 1)[0] + "/"
+
+
+def fetch(url: str) -> dict:
+    req = urllib.request.Request(url, headers={**UA, "Cache-Control": "no-cache"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def _baixar(url: str, dest: Path, sha1: str) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(dest.name + ".part")
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(tmp, "wb") as f:
+        shutil.copyfileobj(r, f)
+    if _sha1(tmp) != sha1:
+        tmp.unlink(missing_ok=True)
+        raise RuntimeError(f"arquivo corrompido no download: {dest.name}")
+    tmp.replace(dest)
+
+
+def _url(base: str, pasta: str, path: str) -> str:
+    return base + urllib.parse.quote(f"{pasta}/{path}")
+
+
+# ---------------------------------------------------------------- launcher
+def atualizar_app(url: str, root: Path) -> int:
+    """Baixa arquivos do launcher que mudaram. Retorna quantos trocou."""
+    man = fetch(url)
+    base, n = _base(url), 0
+    for f in man.get("app", []):
+        dest = root / f["path"]
+        if dest.exists() and dest.stat().st_size == f["size"] and _sha1(dest) == f["sha1"]:
+            continue
+        _baixar(base + urllib.parse.quote(f["path"]), dest, f["sha1"])
+        n += 1
+    return n
+
+
+# ---------------------------------------------------------------- modpack
+def _opt_key(path: str, optional_mods: dict):
+    if not path.startswith("mods/"):
+        return None
+    nome = path[5:]
+    for k, (_, pat) in optional_mods.items():
+        if pat.search(nome):
+            return k
+    return None
+
+
+def quick_check(url: str, game: Path, optional: dict, optional_mods: dict) -> dict:
+    try:
+        man = fetch(url)
+    except Exception:
+        return {"ok": False, "missing": 0, "reason": "sem conexão com o servidor de atualização"}
+    falta = 0
+    for f in man.get("modpack", []):
+        k = _opt_key(f["path"], optional_mods)
+        if k and not optional.get(k, True):
+            continue
+        d = game / f["path"]
+        if f["path"].startswith(("config/", "defaultconfigs/")):
+            if not d.exists():
+                falta += 1
+        elif not d.exists() or d.stat().st_size != f["size"]:
+            falta += 1
+    return {"ok": falta == 0, "missing": falta, "reason": ""}
+
+
+def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, deep=False) -> dict:
+    man = fetch(url)
+    base = _base(url)
+    estado = game / ESTADO
+    antes = {}
+    if estado.exists():
+        antes = {f["path"]: f["sha1"] for f in json.loads(estado.read_text()).get("modpack", [])}
+    agora = {f["path"]: f for f in man.get("modpack", [])}
+
+    # remove o que você tirou do modpack (só arquivos que vieram dele)
+    for p in antes:
+        if p not in agora:
+            for alvo in (game / p, game / (p + ".disabled")):
+                alvo.unlink(missing_ok=True)
+
+    copied = repaired = 0
+    total = len(agora)
+    for i, (p, f) in enumerate(agora.items(), 1):
+        progress(int(i / max(total, 1) * 90), f"Atualizando arquivos ({i}/{total})")
+        dest = game / p
+        k = _opt_key(p, optional_mods)
+        if k:
+            off = game / (p + ".disabled")
+            if not optional.get(k, True):
+                if dest.exists():
+                    dest.replace(off)
+                if not off.exists():
+                    _baixar(_url(base, "modpack", p), off, f["sha1"])
+                continue
+            if off.exists():
+                off.replace(dest)
+        if p.startswith(("config/", "defaultconfigs/")):
+            # config: só sobrescreve se o dono mudou (preserva ajuste do jogador)
+            if dest.exists() and antes.get(p) == f["sha1"]:
+                continue
+            if dest.exists() and _sha1(dest) == f["sha1"]:
+                continue
+            _baixar(_url(base, "modpack", p), dest, f["sha1"])
+            copied += 1
+            continue
+        if not dest.exists() or dest.stat().st_size != f["size"]:
+            _baixar(_url(base, "modpack", p), dest, f["sha1"])
+            copied += 1
+        elif deep and _sha1(dest) != f["sha1"]:
+            _baixar(_url(base, "modpack", p), dest, f["sha1"])
+            repaired += 1
+    game.mkdir(parents=True, exist_ok=True)
+    estado.write_text(json.dumps(man))
+    return {"copied": copied, "repaired": repaired, "total": total}
+
+
+def optional_status(url: str, optional_mods: dict) -> dict:
+    try:
+        nomes = [f["path"][5:] for f in fetch(url).get("modpack", []) if f["path"].startswith("mods/")]
+    except Exception:
+        nomes = []
+    return {k: {"label": lab, "available": any(pat.search(n) for n in nomes)}
+            for k, (lab, pat) in optional_mods.items()}

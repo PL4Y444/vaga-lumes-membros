@@ -1,0 +1,72 @@
+#Player's walk speed when blocking with a weapon = (1 - blockWalkSpeedModifier) * original speed
+# Default: 0.25
+# Range: 0.0 ~ 1.0
+blockWalkSpeedModifier = 0.25
+#Melee damage blocked by a weapon with the Can Block weapon trait = canBlockDamagePercentage * the blocking weapon's attack damage
+# Default: 0.8
+# Range: 0.0 ~ 1.0
+canBlockDamagePercentage = 0.8
+#Damage caused when attacking with a weapon that deals damage according to the target's armor value = original damage + armorBasedAttackDamagePercentage * target's armor value
+# Default: 0.25
+# Range: 0.0 ~ 1.7976931348623157E308
+armorBasedAttackDamagePercentage = 0.25
+#Damage caused when attacking with a weapon that deals extra damage when the attacker is sprinting = (1 + sprintExtraAttackDamagePercentage) * original damage
+# Default: 0.15
+# Range: 0.0 ~ 1.7976931348623157E308
+sprintExtraAttackDamagePercentage = 0.15
+#Damage caused when attacking with a spinning flail = original damage * flailSpinDamageFactor
+# Default: 0.5
+# Range: 0.0 ~ 1.0
+flailSpinDamageFactor = 0.5
+#Knockback caused when attacking with a spinning flail = original knockback * flailSpinKnockbackFactor
+# Default: 0.5
+# Range: 0.0 ~ 1.0
+flailSpinKnockbackFactor = 0.5
+#Player's walk speed when blocking with a heavy shield = (1 - heavyShieldBlockWalkSpeedModifier) * original speed
+# Default: 0.5
+# Range: 0.0 ~ 1.0
+heavyShieldBlockWalkSpeedModifier = 0.5
+#Player's attack damage when blocking with a heavy shield = (1 - heavyShieldBlockAttackDamageModifier) * original attack damage
+# Default: 0.5
+# Range: 0.0 ~ 1.0
+heavyShieldBlockAttackDamageModifier = 0.5
+#Blocking a melee attack within the first heavyShieldFastBlockTime ticks of using a heavy shield will deal (heavyShieldFastBlockDamageReflectionPercentage * weapon attack damage) damage to the attacker (in ticks, 20 ticks = 1 second)
+# Default: 5
+# Range: > 0
+heavyShieldFastBlockTime = 5
+#Blocking a melee attack within the first heavyShieldFastBlockTime ticks of using a heavy shield will deal (heavyShieldFastBlockDamageReflectionPercentage * weapon attack damage) damage to the attacker
+# Default: 1.0
+# Range: 0.0 ~ 1.7976931348623157E308
+heavyShieldFastBlockDamageReflectionPercentage = 1.0
+#Armor value granted by the Ironclad weapon trait while the weapon is held
+# Default: 4.0
+# Range: 0.0 ~ 1.7976931348623157E308
+ironcladArmorValue = 4.0
+#Damage taken while a javelin with the Glow weapon trait is stuck in a target = (1 + glowStuckDamageBonus) * original damage
+# Default: 0.2
+# Range: 0.0 ~ 1.7976931348623157E308
+glowStuckDamageBonus = 0.2
+#Duration of the parry granted by the Parry weapon trait after a full-cooldown attack (in ticks, 20 ticks = 1 second)
+# Default: 2
+# Range: > 0
+parryDuration = 2
+#Melee damage taken while parrying = (1 - parryMeleeDamageReduction) * original damage
+# Default: 0.5
+# Range: 0.0 ~ 1.0
+parryMeleeDamageReduction = 0.5
+#Player's movement speed when sprinting while holding a weapon with the Lightweight trait = (1 + lightweightSprintSpeedModifier) * original speed
+# Default: 0.2
+# Range: 0.0 ~ 1.7976931348623157E308
+lightweightSprintSpeedModifier = 0.2
+#What is the probability that a zombie will use a weapon from Assorted Armaments?
+# Default: 0.1
+# Range: 0.0 ~ 1.0
+zombieUseWeaponChance = 0.1
+#What is the probability that a piglin will use a weapon from Assorted Armaments?
+# Default: 0.1
+# Range: 0.0 ~ 1.0
+piglinUseWeaponChance = 0.1
+#Duration of the syncope applied by the Pin Up enchantment when a javelin's knockback slams a target into a block (in ticks, 20 ticks = 1 second)
+# Default: 60
+# Range: > 0
+pinUpSyncopeDuration = 60

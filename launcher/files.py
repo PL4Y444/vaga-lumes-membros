@@ -1,0 +1,191 @@
+"""Arquivos do Vaga-Lumes: Java, sincronização do modpack, mods opcionais e biblioteca."""
+import glob
+import hashlib
+import os
+import platform
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+# Mods opcionais: chave -> (nome, padrão do arquivo do jar)
+OPTIONAL_MODS = {
+    "shaders": ("Shaders (Iris)", re.compile(r"^iris-", re.I)),
+    "minimap": ("Minimapa", re.compile(r"^(xaero|journeymap)", re.I)),
+    "voicechat": ("Voice Chat", re.compile(r"^voicechat-", re.I)),
+}
+
+
+# ---------------------------------------------------------------- Java
+def _java_candidates() -> list[str]:
+    found = []
+    w = shutil.which("java")
+    if w:
+        found.append(w)
+    system = platform.system()
+    if system == "Linux":
+        found += glob.glob("/usr/lib/jvm/*/bin/java")
+    elif system == "Darwin":
+        found += glob.glob("/Library/Java/JavaVirtualMachines/*/Contents/Home/bin/java")
+    elif system == "Windows":
+        for base in (r"C:\Program Files\Java", r"C:\Program Files\Eclipse Adoptium", r"C:\Program Files\Microsoft"):
+            found += glob.glob(base + r"\*\bin\javaw.exe")
+    out, seen = [], set()
+    for p in found:
+        real = os.path.realpath(p)
+        if real not in seen and os.path.exists(real):
+            seen.add(real)
+            out.append(p)
+    return out
+
+
+def java_version(path: str) -> int | None:
+    try:
+        r = subprocess.run([path, "-version"], capture_output=True, text=True, timeout=5)
+        m = re.search(r'version "(\d+)(?:\.(\d+))?', r.stderr + r.stdout)
+        if not m:
+            return None
+        major = int(m.group(1))
+        return int(m.group(2)) if major == 1 and m.group(2) else major
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def detect_java() -> list[dict]:
+    return [{"path": p, "version": java_version(p)} for p in _java_candidates()]
+
+
+# ---------------------------------------------------------------- modpack
+def _sha1(path: Path) -> str:
+    h = hashlib.sha1()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _optional_key(name: str) -> str | None:
+    base = name.removesuffix(".disabled")
+    for key, (_, pat) in OPTIONAL_MODS.items():
+        if pat.search(base):
+            return key
+    return None
+
+
+def source_mods(source: Path) -> list[Path]:
+    """Mods ativos do modpack de origem (ignora os que já vêm desativados)."""
+    d = source / "mods"
+    return sorted(p for p in d.glob("*.jar")) if d.exists() else []
+
+
+def quick_check(source: Path, game: Path, optional: dict) -> dict:
+    """Compara nome e tamanho (rápido, sem hash). Usado para o status 'Tudo atualizado!'."""
+    src = source_mods(source)
+    if not src:
+        return {"ok": False, "missing": 0, "reason": "modpack de origem não encontrado"}
+    missing = 0
+    for p in src:
+        key = _optional_key(p.name)
+        if key and not optional.get(key, True):
+            continue
+        dest = game / "mods" / p.name
+        if not dest.exists() or dest.stat().st_size != p.stat().st_size:
+            missing += 1
+    return {"ok": missing == 0, "missing": missing, "reason": ""}
+
+
+def sync(source: Path, game: Path, optional: dict, progress, deep: bool = False) -> dict:
+    """Copia mods que faltam ou mudaram e configs que faltam. deep=True confere hash de tudo (reparar)."""
+    src = source_mods(source)
+    if not src:
+        raise RuntimeError("Modpack de origem não encontrado. Confira a pasta em Configurações.")
+    mods_dir = game / "mods"
+    mods_dir.mkdir(parents=True, exist_ok=True)
+    copied = repaired = 0
+    total = len(src)
+    for i, p in enumerate(src, 1):
+        progress(int(i / total * 80), f"Verificando mods ({i}/{total})")
+        key = _optional_key(p.name)
+        enabled = optional.get(key, True) if key else True
+        dest, off = mods_dir / p.name, mods_dir / (p.name + ".disabled")
+        if not enabled:
+            if dest.exists():
+                dest.replace(off)
+            if not off.exists():
+                shutil.copy2(p, off)
+            continue
+        if off.exists():
+            off.replace(dest)
+        if not dest.exists() or dest.stat().st_size != p.stat().st_size:
+            shutil.copy2(p, dest)
+            copied += 1
+        elif deep and _sha1(dest) != _sha1(p):
+            shutil.copy2(p, dest)
+            repaired += 1
+    # configs: só copia o que falta, nunca sobrescreve o que o jogador mudou
+    progress(85, "Verificando configurações")
+    for folder in ("config", "defaultconfigs"):
+        s = source / folder
+        if s.exists():
+            for f in s.rglob("*"):
+                if f.is_file():
+                    d = game / folder / f.relative_to(s)
+                    if not d.exists():
+                        d.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(f, d)
+    # resource packs e shaders: copia os que faltam
+    progress(92, "Verificando resource packs e shaders")
+    for folder in ("resourcepacks", "shaderpacks"):
+        s = source / folder
+        if s.exists():
+            (game / folder).mkdir(parents=True, exist_ok=True)
+            for f in s.iterdir():
+                d = game / folder / f.name
+                if d.exists():
+                    continue
+                if f.is_dir():
+                    shutil.copytree(f, d)
+                else:
+                    shutil.copy2(f, d)
+                copied += 1
+    return {"copied": copied, "repaired": repaired, "total": total}
+
+
+def optional_status(source: Path) -> dict:
+    names = [p.name for p in source_mods(source)]
+    out = {}
+    for key, (label, pat) in OPTIONAL_MODS.items():
+        out[key] = {"label": label, "available": any(pat.search(n) for n in names)}
+    return out
+
+
+def library(game: Path) -> list[dict]:
+    d = game / "mods"
+    if not d.exists():
+        return []
+    mods = []
+    for p in sorted(d.iterdir(), key=lambda x: x.name.lower()):
+        if p.name.endswith(".jar") or p.name.endswith(".jar.disabled"):
+            mods.append({"name": p.name.removesuffix(".disabled").removesuffix(".jar"),
+                         "enabled": not p.name.endswith(".disabled"),
+                         "size_mb": round(p.stat().st_size / 1_048_576, 1)})
+    return mods
+
+
+def total_ram_gb() -> int:
+    try:
+        if platform.system() == "Linux":
+            with open("/proc/meminfo") as f:
+                kb = int(f.readline().split()[1])
+            return max(1, round(kb / 1_048_576))
+        if platform.system() == "Windows":
+            import ctypes
+            class M(ctypes.Structure):
+                _fields_ = [("l", ctypes.c_ulong), ("m", ctypes.c_ulong), ("t", ctypes.c_ulonglong)] + \
+                           [(f"x{i}", ctypes.c_ulonglong) for i in range(6)]
+            m = M(); m.l = ctypes.sizeof(M)
+            ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+            return max(1, round(m.t / 1_073_741_824))
+    except (OSError, AttributeError):
+        pass
+    return 16

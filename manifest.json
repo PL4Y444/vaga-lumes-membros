@@ -1,0 +1,1542 @@
+{
+ "versao": "2026-12-14 19:57",
+ "app": [
+  {
+   "path": "main.py",
+   "sha1": "6fb7be22897db3e357799ff6a49dc96c69193d5f",
+   "size": 10538
+  },
+  {
+   "path": "requirements.txt",
+   "sha1": "16a79fc397a6d7fcedf3290a83cdde6b8cf9f1e4",
+   "size": 10
+  },
+  {
+   "path": "Vaga-Lumes.bat",
+   "sha1": "360e6f1dcad71f361f4759e137921fc2db0aa891",
+   "size": 427
+  },
+  {
+   "path": "abrir.sh",
+   "sha1": "85349dc91d0288fd4b8dc693ca31014f16f6b0eb",
+   "size": 145
+  },
+  {
+   "path": "launcher/__init__.py",
+   "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+   "size": 0
+  },
+  {
+   "path": "launcher/core.py",
+   "sha1": "e9b7ee4097f6f222a927176c3c6cc07cdcb4f00b",
+   "size": 6240
+  },
+  {
+   "path": "launcher/files.py",
+   "sha1": "595717945a436f47f25234d2cb0250260904fbf4",
+   "size": 7081
+  },
+  {
+   "path": "launcher/game.py",
+   "sha1": "7f37a1a65634e2c875231494a5e7108be05b1e97",
+   "size": 13538
+  },
+  {
+   "path": "launcher/remoto.py",
+   "sha1": "b9d2a9f0fe6fb741da98faddb0b4862b2f5635c5",
+   "size": 5774
+  },
+  {
+   "path": "ui/index.html",
+   "sha1": "498f3a7901f20f426caf31b8f1e68b11ba903b5f",
+   "size": 32822
+  },
+  {
+   "path": "assets/fundo.png",
+   "sha1": "e8e5c5ccd435a1effca6f3c293af12dc53b0a91b",
+   "size": 1085971
+  },
+  {
+   "path": "assets/madeira.png",
+   "sha1": "71e48b99b0a4451ff0976e15dde08113248eb129",
+   "size": 1643
+  },
+  {
+   "path": "assets/PressStart2P.ttf",
+   "sha1": "53d0ade1ecbf01bb7237f435c6f524f62bd30b9f",
+   "size": 118204
+  }
+ ],
+ "modpack": [
+  {
+   "path": "mods/AmbientSounds_NEOFORGE_v6.3.12_mc1.21.1.jar",
+   "sha1": "a42d4acc12584c8c3ffffcf02c9c4cc32bc60c6e",
+   "size": 84815916
+  },
+  {
+   "path": "mods/ColdSweat-2.4.5.jar",
+   "sha1": "4e598de6bb2d792ac3855bee445081c9456b613b",
+   "size": 2749625
+  },
+  {
+   "path": "mods/Controlling-neoforge-1.21.1-19.0.7.jar",
+   "sha1": "64b06920d5af018ae39f95fb32543e25f620e093",
+   "size": 77540
+  },
+  {
+   "path": "mods/CrashAssistant-neoforge-1.20.6-1.21.4-1.11.12.jar",
+   "sha1": "ec9e35065ce3a49ecec6bd6ff7fec6992476f7bb",
+   "size": 3481341
+  },
+  {
+   "path": "mods/CreativeCore_NEOFORGE_v2.13.58_mc1.21.1.jar",
+   "sha1": "2ca5500e5dfb66a074dd80a7569fdfe866c18b24",
+   "size": 1245564
+  },
+  {
+   "path": "mods/DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar",
+   "sha1": "6646ca07ee59ceb2545d3301e396a100401f4537",
+   "size": 30175105
+  },
+  {
+   "path": "mods/FarmersDelight-1.21.1-1.3.4.jar",
+   "sha1": "27675ddfcb8cc37e6ea1ab6c15051c7949d94657",
+   "size": 3160490
+  },
+  {
+   "path": "mods/ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
+   "sha1": "f991166f7c82b493481c876e3c83c9fac4159671",
+   "size": 368896
+  },
+  {
+   "path": "mods/KeybindsPurger-1.4.0-neoforge-1.21.1.jar",
+   "sha1": "8e1baa9ab8aa4b2efaefd39df54b241bd64533df",
+   "size": 39710
+  },
+  {
+   "path": "mods/OctoLib-NEOFORGE-0.6.3.3+1.21.jar",
+   "sha1": "13f9804713b57daf4b1f3a519dabd3225c51ef67",
+   "size": 546125
+  },
+  {
+   "path": "mods/Searchables-neoforge-1.21.1-1.0.2.jar",
+   "sha1": "5b8a0b43a474c066371b2e16f9bfb88622552a74",
+   "size": 77326
+  },
+  {
+   "path": "mods/SimplyTooltips-neoforge-0.1.5.jar",
+   "sha1": "6227453d5b628b1009d6ec516a0da5b588849744",
+   "size": 5512986
+  },
+  {
+   "path": "mods/ThirstWasTaken2-1.12.0+1.21.1-neoforge.jar",
+   "sha1": "7fae3ca48b36a9cf988992684c26909ab1d65216",
+   "size": 969946
+  },
+  {
+   "path": "mods/appleskin-neoforge-mc1.21-3.0.9.jar",
+   "sha1": "81cf0e668f991f83ac8820c386fbd6c9c3602246",
+   "size": 75804
+  },
+  {
+   "path": "mods/architectury-13.0.12-neoforge.jar",
+   "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
+   "size": 584731
+  },
+  {
+   "path": "mods/ars_nouveau-1.21.1-5.14.0.jar",
+   "sha1": "34172009aa3bdef9449e863c4223fdbe947a891d",
+   "size": 19964709
+  },
+  {
+   "path": "mods/artifacts-neoforge-13.2.5.jar",
+   "sha1": "fb6cd3be2d034dde369ffd7558c95c6daa44189e",
+   "size": 1086922
+  },
+  {
+   "path": "mods/assorted_armaments-1.0.3.jar",
+   "sha1": "8b9bf050df7ae20df7dc561f694c255f21f525e4",
+   "size": 974408
+  },
+  {
+   "path": "mods/balm-neoforge-1.21.1-21.0.68.jar",
+   "sha1": "be8a1146d9d551edb115096c3045711360775fb0",
+   "size": 786009
+  },
+  {
+   "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
+   "sha1": "bacbc8c86671663e9998b141c5732250c1f4d4fb",
+   "size": 1045389
+  },
+  {
+   "path": "mods/caelus-neoforge-7.0.1+1.21.1.jar",
+   "sha1": "e4c2e1af4e3082d68f7df75f7c8ce30116d71515",
+   "size": 50235
+  },
+  {
+   "path": "mods/citadel-2.7.1-1.21.1.jar",
+   "sha1": "9d7873f74b418f4f83adf2ae41af75d2e8217cd6",
+   "size": 3033076
+  },
+  {
+   "path": "mods/cloth-config-15.0.140-neoforge.jar",
+   "sha1": "c3e5733ba4503b102589a026000fd5ce0212f6f2",
+   "size": 1163890
+  },
+  {
+   "path": "mods/collective-1.21.1-8.95.jar",
+   "sha1": "63732990cc66822807f48d3299d8a4dbd1c47897",
+   "size": 1725443
+  },
+  {
+   "path": "mods/combat_roll-neoforge-2.0.6+1.21.1.jar",
+   "sha1": "8b9676996e2b49520ac29d92e6068089c5f40baa",
+   "size": 193381
+  },
+  {
+   "path": "mods/connector-2.0.0-beta.17+1.21.1-full.jar",
+   "sha1": "15e652d3628b1bcb644b93576fcab154496f770a",
+   "size": 4573244
+  },
+  {
+   "path": "mods/continuity-3.0.0+1.21.neoforge.jar",
+   "sha1": "0aecd2d043ac25299254623fafdd9129ab2ba9c2",
+   "size": 1014626
+  },
+  {
+   "path": "mods/coroutil-neoforge-1.21.0-1.3.8.jar",
+   "sha1": "b044c51d00d60b5645a0c0890812935cd933555f",
+   "size": 63981
+  },
+  {
+   "path": "mods/create-1.21.1-6.0.10.jar",
+   "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+   "size": 19123767
+  },
+  {
+   "path": "mods/curios-neoforge-9.6.1+1.21.1.jar",
+   "sha1": "0655348ff267e114dff016332ea7ed4527b43284",
+   "size": 411934
+  },
+  {
+   "path": "mods/dummmmmmy-1.21-2.1.2-neoforge.jar",
+   "sha1": "87fb529cbb220a33fedf45a4a6f2269b8e00fffe",
+   "size": 215883
+  },
+  {
+   "path": "mods/elytraslot-neoforge-9.0.2+1.21.1.jar",
+   "sha1": "8ac6cf959fe66399aa7e86b6e6f933e07d155b7e",
+   "size": 65086
+  },
+  {
+   "path": "mods/entity_texture_features-7.2.9-1.21-neoforge.jar",
+   "sha1": "1a9aa04a0ea6ecb5df373da5e1ae4b9577b70f67",
+   "size": 819867
+  },
+  {
+   "path": "mods/entityculling-neoforge-1.12.3-mc1.21.1.jar",
+   "sha1": "70b0e98f8f44c7b2d00d9249a2c88b07ae2cf604",
+   "size": 1526850
+  },
+  {
+   "path": "mods/expanded_combat-1.21.1-3.3.12.jar",
+   "sha1": "de00110e2bee37a701580e86e93ad4ed9707d6c8",
+   "size": 4532232
+  },
+  {
+   "path": "mods/fancyplayeranimation-1.3.4.jar",
+   "sha1": "6a0732c5ba6090a70deeb29f6299120ea178a47d",
+   "size": 338873
+  },
+  {
+   "path": "mods/ferritecore-7.0.3-neoforge.jar",
+   "sha1": "9563692efb708b6b568df27a01ec52f6311928ef",
+   "size": 121559
+  },
+  {
+   "path": "mods/forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar",
+   "sha1": "1fe1ca9f440cd30c86186e42505694b70ececc11",
+   "size": 5612888
+  },
+  {
+   "path": "mods/fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
+   "sha1": "aa04a2ddbce2f50b21d667d2f3e589f9e043e472",
+   "size": 2392720
+  },
+  {
+   "path": "mods/geckolib-neoforge-1.21.1-4.9.6.jar",
+   "sha1": "56a92ca535021e7ebcc55c51617500d708416ca0",
+   "size": 639024
+  },
+  {
+   "path": "mods/goblins_tyranny-1.2.4-neoforge-1.21.1.jar",
+   "sha1": "a7e7d4bb9f7abcadfcc1ac0063108488b71ec7ce",
+   "size": 7650180
+  },
+  {
+   "path": "mods/iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
+   "sha1": "1bd129cf7bce65d6b1c0543045f0620c98a0f885",
+   "size": 2540723
+  },
+  {
+   "path": "mods/irons_lib-1.21.1-2.4.0.jar",
+   "sha1": "de1eda4fd210ac622ef8df8e3245366ca0da5491",
+   "size": 490515
+  },
+  {
+   "path": "mods/irons_spellbooks-1.21.1-3.16.4.jar",
+   "sha1": "6a3758ab1861176cebe5fb0b3b536a0b3f678213",
+   "size": 13900016
+  },
+  {
+   "path": "mods/jamlib-neoforge-1.3.6+1.21.1.jar",
+   "sha1": "0e422dd29b3f82eaf2a450a0370ace82b8d00f82",
+   "size": 188553
+  },
+  {
+   "path": "mods/kotlinforforge-5.13.0-all.jar",
+   "sha1": "b1d5563f4e3db9ec4a4a2b371560aa171d6de237",
+   "size": 7364729
+  },
+  {
+   "path": "mods/letsdo-vinery-neoforge-1.5.6.jar",
+   "sha1": "2e2866ba9abdfff57509b291b76567054e1d5065",
+   "size": 2570708
+  },
+  {
+   "path": "mods/lithium-neoforge-0.15.4+mc1.21.1.jar",
+   "sha1": "97212e45c963730bbfc7c44780df99317814c21b",
+   "size": 774220
+  },
+  {
+   "path": "mods/magic_coins-1.1.3.jar",
+   "sha1": "662dc4d53312b37cbd8df9b38019cffd9462cdc0",
+   "size": 176862
+  },
+  {
+   "path": "mods/modernfix-neoforge-5.28.0+mc1.21.1.jar",
+   "sha1": "394ceee6751bb4139972337828d6b2fb61272a85",
+   "size": 643128
+  },
+  {
+   "path": "mods/moonlight-1.21.1-3.9.5-neoforge.jar",
+   "sha1": "d9162d7b1f102188a253c91a38ad30395fe364ff",
+   "size": 2394414
+  },
+  {
+   "path": "mods/moreculling-neoforge-1.21.1-1.0.11.jar",
+   "sha1": "ea5ea2c826af8d8d4682d6cd867acb8e8ea983e7",
+   "size": 337255
+  },
+  {
+   "path": "mods/neobackslot-neoforge-1.21.1-1.1.1.jar",
+   "sha1": "f3e44608be278d31e9f3042d309484a6c1939bf7",
+   "size": 167090
+  },
+  {
+   "path": "mods/player-animation-lib-forge-2.0.4+1.21.1.jar",
+   "sha1": "05be8ddcc78532b9a5520c718edc6c971cd0057c",
+   "size": 203149
+  },
+  {
+   "path": "mods/polymorph-neoforge-1.1.0+1.21.1.jar",
+   "sha1": "84f8c539fa326dc723ae62b7a6916d6b01982d07",
+   "size": 174972
+  },
+  {
+   "path": "mods/rarcompat-1.21-0.9.7.jar",
+   "sha1": "55c301ea622fc5a613531715c99b7d1d66f2e1d6",
+   "size": 451470
+  },
+  {
+   "path": "mods/relics-1.21.1-0.10.7.8.jar",
+   "sha1": "7f7fd59273ac5ef6511a811518bc9af01705a528",
+   "size": 2753166
+  },
+  {
+   "path": "mods/reliquified_ars_nouveau-1.21.1-0.6.1.jar",
+   "sha1": "882aba237860441a7ad2943775ffa3cc4d6324a9",
+   "size": 1079396
+  },
+  {
+   "path": "mods/rightclickharvest-neoforge-4.7.2-1.21.1.jar",
+   "sha1": "e3a13ebe2468dd0cfd8485a57287ee8b1db725eb",
+   "size": 288106
+  },
+  {
+   "path": "mods/sg_economy-1.0.5.jar",
+   "sha1": "c27566c8307fe7f2d111fb2ec0da8b1b6b7d4f8b",
+   "size": 55580
+  },
+  {
+   "path": "mods/simplyswords-neoforge-1.70.2-1.21.1.jar",
+   "sha1": "05b074ff774467f1fe9fb5592151b7845c321cbc",
+   "size": 16282660
+  },
+  {
+   "path": "mods/skinlayers3d-neoforge-1.12.0-mc1.21.1.jar",
+   "sha1": "622a10b253360e032aacfc8fef2cab161547b737",
+   "size": 1905793
+  },
+  {
+   "path": "mods/sodium-neoforge-0.8.15+mc1.21.1.jar",
+   "sha1": "68c5a80d9b4d9a11ff585862cc2ad4b5d44f1d2e",
+   "size": 1298426
+  },
+  {
+   "path": "mods/sophisticatedbackpacks-1.21.1-3.26.27.2292.jar",
+   "sha1": "c255c4f2e6d1eb493a2d47e9d04430b94f9650fb",
+   "size": 1377347
+  },
+  {
+   "path": "mods/sophisticatedcore-1.21.1-1.5.49.2524.jar",
+   "sha1": "bfb645d12c0f498906beeba43227a92f8d4107ea",
+   "size": 1882482
+  },
+  {
+   "path": "mods/spawnanimations-v1.11.7-mc1.17-26.4.9-mod.jar",
+   "sha1": "a09fcb3f3530ceb881508869d49549c2b1aa725d",
+   "size": 244644
+  },
+  {
+   "path": "mods/vagalumes_menu-1.0.0.jar",
+   "sha1": "81cdc9407407572695fabb24ceb33ee417a244cd",
+   "size": 7518597
+  },
+  {
+   "path": "mods/voicechat-neoforge-1.21.1-2.6.22.jar",
+   "sha1": "3b2001d8df61fe6dc03dcd5f5cd4a8f49821feb0",
+   "size": 4918442
+  },
+  {
+   "path": "mods/watut-neoforge-1.21.0-1.2.7.jar",
+   "sha1": "07cfb8fb1269f1eae1056492912e3544be979f62",
+   "size": 432269
+  },
+  {
+   "path": "mods/waystones-neoforge-1.21.1-21.1.48.jar",
+   "sha1": "0ae4ae9ae6622e9dfca22cf611f995b0d5468919",
+   "size": 1254655
+  },
+  {
+   "path": "config/CoroUtil/General.toml",
+   "sha1": "1233bc5e9b76ae23493ad31db26e92b7da397270",
+   "size": 129
+  },
+  {
+   "path": "config/DistantHorizons.toml",
+   "sha1": "39f029794aedfbaf4d8d15f5a5291bc6c4678c5d",
+   "size": 39185
+  },
+  {
+   "path": "config/ambientsounds-client.json",
+   "sha1": "e29bba5ead5073bd4f0149c3c6738084d8d8e307",
+   "size": 4198
+  },
+  {
+   "path": "config/appleskin-client.toml",
+   "sha1": "8f167f14bbd81163f78c5e3459dcffdb50225117",
+   "size": 1376
+  },
+  {
+   "path": "config/ars_nouveau/doc_data.json",
+   "sha1": "8e3e6b121a0bbe8189eec9cfad65608922b05249",
+   "size": 126
+  },
+  {
+   "path": "config/ars_nouveau/glyph_accelerate.toml",
+   "sha1": "f4a2c7b73b7abc8937db32490d06d4f11deabaeb",
+   "size": 378
+  },
+  {
+   "path": "config/ars_nouveau/glyph_amplify.toml",
+   "sha1": "227e5811490f350768c3681d7e1dfb89a08da9d2",
+   "size": 378
+  },
+  {
+   "path": "config/ars_nouveau/glyph_animate_block.toml",
+   "sha1": "aab110a5615c1e39cb84e14a000d7a8e66536442",
+   "size": 1004
+  },
+  {
+   "path": "config/ars_nouveau/glyph_aoe.toml",
+   "sha1": "79baf7f6b5eee0a85e0f857535aece0a25533aff",
+   "size": 378
+  },
+  {
+   "path": "config/ars_nouveau/glyph_blink.toml",
+   "sha1": "8abe8998188211c897d61b8f7ad2b9ce3a2d09ef",
+   "size": 976
+  },
+  {
+   "path": "config/ars_nouveau/glyph_bounce.toml",
+   "sha1": "298ebc567f82508d7cf0fb39107bae6c57af584f",
+   "size": 1006
+  },
+  {
+   "path": "config/ars_nouveau/glyph_break.toml",
+   "sha1": "abac3c22590a75977c301eadd2324a0a7dceead8",
+   "size": 902
+  },
+  {
+   "path": "config/ars_nouveau/glyph_bubble.toml",
+   "sha1": "440980feb552317cdc53b7f52afcdf8c5430d916",
+   "size": 1052
+  },
+  {
+   "path": "config/ars_nouveau/glyph_burst.toml",
+   "sha1": "fe9d9f1095c42ba2ea448b3daf1fe91cc67dff20",
+   "size": 910
+  },
+  {
+   "path": "config/ars_nouveau/glyph_cold_snap.toml",
+   "sha1": "36532f299596ce107d17437dfd874ab2c56061bb",
+   "size": 1187
+  },
+  {
+   "path": "config/ars_nouveau/glyph_conjure_water.toml",
+   "sha1": "de79ad1172b8fcf7eef23704d13bf8997bb72d2c",
+   "size": 1039
+  },
+  {
+   "path": "config/ars_nouveau/glyph_craft.toml",
+   "sha1": "2a1a0a2e432c0d203b733a9cf49cb30ff05c43e2",
+   "size": 841
+  },
+  {
+   "path": "config/ars_nouveau/glyph_crush.toml",
+   "sha1": "4de90e95c3a413e41d4428c0e0bcf971f0ebc7b9",
+   "size": 1030
+  },
+  {
+   "path": "config/ars_nouveau/glyph_cut.toml",
+   "sha1": "06f64c1b6f433e07ef9defb3e4e17b5b5407b7fe",
+   "size": 995
+  },
+  {
+   "path": "config/ars_nouveau/glyph_dampen.toml",
+   "sha1": "23492a1a410e2b979af5b4fd0c2b33932784cf18",
+   "size": 376
+  },
+  {
+   "path": "config/ars_nouveau/glyph_decelerate.toml",
+   "sha1": "1ad762b3539869582a0cac26e1202a4094d513ad",
+   "size": 376
+  },
+  {
+   "path": "config/ars_nouveau/glyph_delay.toml",
+   "sha1": "c772a7197fc4d061cc44f79f0cadf60994bc8d6f",
+   "size": 1243
+  },
+  {
+   "path": "config/ars_nouveau/glyph_dispel.toml",
+   "sha1": "6682118a710fb7f737a1c5bd53d2c9d4d0ad083f",
+   "size": 841
+  },
+  {
+   "path": "config/ars_nouveau/glyph_duration_down.toml",
+   "sha1": "cfd87753247647e320a68628e24d01f4e77d8d78",
+   "size": 378
+  },
+  {
+   "path": "config/ars_nouveau/glyph_ender_inventory.toml",
+   "sha1": "d5051696fdb4e48fe951a063cabfbc87f0149e28",
+   "size": 841
+  },
+  {
+   "path": "config/ars_nouveau/glyph_evaporate.toml",
+   "sha1": "2a1a0a2e432c0d203b733a9cf49cb30ff05c43e2",
+   "size": 841
+  },
+  {
+   "path": "config/ars_nouveau/glyph_exchange.toml",
+   "sha1": "d5051696fdb4e48fe951a063cabfbc87f0149e28",
+   "size": 841
+  },
+  {
+   "path": "config/ars_nouveau/glyph_explosion.toml",
+   "sha1": "494a7f162939c6c164ded81dae9e824e61e0bb6d",
+   "size": 1263
+  },
+  {
+   "path": "config/ars_nouveau/glyph_extend_time.toml",
+   "sha1": "f4a2c7b73b7abc8937db32490d06d4f11deabaeb",
+   "size": 378
+  },
+  {
+   "path": "config/ars_nouveau/glyph_extract.toml",
+   "sha1": "a11e8eabceb4f71cef49a084be5a16007d4e369d",
+   "size": 378
+  },
+  {
+   "path": "config/ars_nouveau/glyph_fangs.toml",
+   "sha1": "8eb257cca677541793db4dbba501859332574e7f",
+   "size": 997
+  },
+  {
+   "path": "config/ars_nouveau/glyph_fell.toml",
+   "sha1": "5c72e25370c773825b42381831accd0f87e2f089",
+   "size": 1010
+  },
+  {
+   "path": "config/ars_nouveau/glyph_firework.toml",
+   "sha1": "668a4f18d2925cb8f0345028feaf00e0575c8251",
+   "size": 870
+  },
+  {
+   "path": "config/ars_nouveau/glyph_flare.toml",
+   "sha1": "2bdb1e69eb36a7a26cb0664175c1a04412a48ac1",
+   "size": 1081
+  },
+  {
+   "path": "config/ars_nouveau/glyph_fortune.toml",
+   "sha1": "d75e3b6126b9d287e3adec8b30dbd76539b71552",
+   "size": 378
+  },
+  {
+   "path": "config/ars_nouveau/glyph_freeze.toml",
+   "sha1": "65dc512c503533f48a7f31fc2f41f2e5a6b6f2aa",
+   "size": 1037
+  },
+  {
+   "path": "config/ars_nouveau/glyph_glide.toml",
+   "sha1": "fb21a6492d9cefc7a9eb77a3de2f98a3093ca2cb",
+   "size": 1014
+  },
+  {
+   "path": "config/ars_nouveau/glyph_gravity.toml",
+   "sha1": "3a91da13e6dae8d4613cae4d2260a8556361bd4b",
+   "size": 1006
+  },
+  {
+   "path": "config/ars_nouveau/glyph_grow.toml",
+   "sha1": "de2b5c30d375325b8ba528175af1152c9e644514",
+   "size": 841
+  },
+  {
+   "path": "config/ars_nouveau/glyph_gust.toml",
+   "sha1": "a233da41779149f2890a505aacd53f4720647994",
+   "size": 1036
+  },
+  {
+   "path": "config/ars_nouveau/glyph_harm.toml",
+   "sha1": "05781ed6e9f1853cb5c8d750f9039bb413e05417",
+   "size": 1159
+  },
+  {
+   "path": "config/ars_nouveau/glyph_harvest.toml",
+   "sha1": "2c9bee9c25dbc2788bfddb7da080b2385b006200",
+   "size": 841
+  },
+  {
+   "path": "config/ars_nouveau/glyph_heal.toml",
+   "sha1": "46ef5e060a342c987d97725e7a43812259fee31d",
+   "size": 1000
+  },
+  {
+   "path": "config/ars_nouveau/glyph_hex.toml",
+   "sha1": "7e75ef881b5e19591feff459061cbdb2863ec0e7",
+   "size": 1037
+  },
+  {
+   "path": "config/ars_nouveau/glyph_ignite.toml",
+   "sha1": "2c67f36299e90cf71eca5ee19572e3345e7b53b7",
+   "size": 1035
+  },
+  {
+   "path": "config/ars_nouveau/glyph_infuse.toml",
+   "sha1": "5f5efe4b80c3e35acd387869066a207c8099d437",
+   "size": 901
+  },
+  {
+   "path": "config/ars_nouveau/glyph_intangible.toml",
+   "sha1": "063934ad03f8347d1e8035a14f1c4d4f49fabd01",
+   "size": 995
+  },
+  {
+   "path": "config/ars_nouveau/glyph_interact.toml",
+   "sha1": "9155c911a86bfe5eba75dd26f757e7714dc2c394",
+   "size": 933
+  },
+  {
+   "path": "config/ars_nouveau/glyph_invisibility.toml",
+   "sha1": "73eaae24d5844da265e9fad8f1867017bb369eae",
+   "size": 1006
+  },
+  {
+   "path": "config/ars_nouveau/glyph_launch.toml",
+   "sha1": "2b11e1633a86502ec0d81389ad70268a68ce25e5",
+   "size": 1034
+  },
+  {
+   "path": "config/ars_nouveau/glyph_leap.toml",
+   "sha1": "3f5b75c21f891dda0bd43933d6ade3de5c825ad7",
+   "size": 1126
+  },
+  {
+   "path": "config/ars_nouveau/glyph_light.toml",
+   "sha1": "cb43144a2607c85353373560bf043cf4697567b7",
+   "size": 1068
+  },
+  {
+   "path": "config/ars_nouveau/glyph_lightning.toml",
+   "sha1": "c35795d75aa0781dc4b3b9be616f327e7f164854",
+   "size": 1107
+  },
+  {
+   "path": "config/ars_nouveau/glyph_linger.toml",
+   "sha1": "c4560e4dda7c28746f5439056cfe5a83d2ba3091",
+   "size": 858
+  },
+  {
+   "path": "config/ars_nouveau/glyph_name.toml",
+   "sha1": "996f34b58c56dd6a07ed945fa0160838e647806b",
+   "size": 841
+  },
+  {
+   "path": "config/ars_nouveau/glyph_orbit.toml",
+   "sha1": "0eda34979e77137f821527d8efddfe41e9a46f91",
+   "size": 841
+  },
+  {
+   "path": "config/ars_nouveau/glyph_pantomime.toml",
+   "sha1": "925326cd8c2e383b820c6d5eab9e1adb74ffd713",
+   "size": 732
+  },
+  {
+   "path": "config/ars_nouveau/glyph_phantom_block.toml",
+   "sha1": "ab7c8b90bc2df826d77c63c2271977cb10ee3148",
+   "size": 868
+  },
+  {
+   "path": "config/ars_nouveau/glyph_pickup.toml",
+   "sha1": "2c9bee9c25dbc2788bfddb7da080b2385b006200",
+   "size": 841
+  },
+  {
+   "path": "config/ars_nouveau/glyph_pierce.toml",
+   "sha1": "be5cc8714b48aec30c2edd427f4f15940d340693",
+   "size": 378
+  },
+  {
+   "path": "config/ars_nouveau/glyph_place_block.toml",
+   "sha1": "111ca7c7a8dd7d5c0c49355c95672bd9a84997e3",
+   "size": 872
+  },
+  {
+   "path": "config/ars_nouveau/glyph_prestidigitation.toml",
+   "sha1": "60a8c636368843d82b31b7a54061afaf8c70ceb9",
+   "size": 839
+  },
+  {
+   "path": "config/ars_nouveau/glyph_projectile.toml",
+   "sha1": "236181dab0cae9dbf290155dd14b10f1f6124d38",
+   "size": 803
+  },
+  {
+   "path": "config/ars_nouveau/glyph_pull.toml",
+   "sha1": "5cd3e79c76612099f2b4c65345e0831e1107ffd5",
+   "size": 1038
+  },
+  {
+   "path": "config/ars_nouveau/glyph_randomize.toml",
+   "sha1": "fa626a80f1866a6a6e9f80e148ba96f9907eaa0e",
+   "size": 376
+  },
+  {
+   "path": "config/ars_nouveau/glyph_redstone_signal.toml",
+   "sha1": "cfa36bc2d0cc4e9b6fb3dcbe2964b6a68a7c2616",
+   "size": 1023
+  },
+  {
+   "path": "config/ars_nouveau/glyph_rotate.toml",
+   "sha1": "b62f72f44b66d470cdecf83700b7ced1ef142c50",
+   "size": 905
+  },
+  {
+   "path": "config/ars_nouveau/glyph_rune.toml",
+   "sha1": "65f7ce8435e2a789b8dde54109bac5e36b551cfd",
+   "size": 872
+  },
+  {
+   "path": "config/ars_nouveau/glyph_self.toml",
+   "sha1": "18a36387936939ed8b678f856c2be238a0ebbbe1",
+   "size": 705
+  },
+  {
+   "path": "config/ars_nouveau/glyph_sense_magic.toml",
+   "sha1": "f4fa07d3adc85f828074ff11e0d6e30206b10b80",
+   "size": 1008
+  },
+  {
+   "path": "config/ars_nouveau/glyph_sensitive.toml",
+   "sha1": "2e1a1e6dc1005bb574842540e8cd2e7ea7ccd901",
+   "size": 378
+  },
+  {
+   "path": "config/ars_nouveau/glyph_slowfall.toml",
+   "sha1": "73eaae24d5844da265e9fad8f1867017bb369eae",
+   "size": 1006
+  },
+  {
+   "path": "config/ars_nouveau/glyph_smelt.toml",
+   "sha1": "3f317c1f29c4b5cedcb1668af3e07701f0ba82be",
+   "size": 874
+  },
+  {
+   "path": "config/ars_nouveau/glyph_snare.toml",
+   "sha1": "c0c468c276e7ef1abeb0e52372d5c60c5dc4067e",
+   "size": 1006
+  },
+  {
+   "path": "config/ars_nouveau/glyph_split.toml",
+   "sha1": "21cc755074f55e9c195ce46615942d9135d9341b",
+   "size": 378
+  },
+  {
+   "path": "config/ars_nouveau/glyph_summon_decoy.toml",
+   "sha1": "cb03f01175edfe697746769d79e0349627f410d7",
+   "size": 1004
+  },
+  {
+   "path": "config/ars_nouveau/glyph_summon_steed.toml",
+   "sha1": "5f6b23d7c2bb7701f161a07795223c8f62796f65",
+   "size": 1008
+  },
+  {
+   "path": "config/ars_nouveau/glyph_summon_undead.toml",
+   "sha1": "08b92cd8fb4033ad64ab83d48e809d7f8e1e0354",
+   "size": 1004
+  },
+  {
+   "path": "config/ars_nouveau/glyph_summon_vex.toml",
+   "sha1": "08b92cd8fb4033ad64ab83d48e809d7f8e1e0354",
+   "size": 1004
+  },
+  {
+   "path": "config/ars_nouveau/glyph_summon_wolves.toml",
+   "sha1": "b2b81a800404d90dbdd239beb482af1742e141d6",
+   "size": 1004
+  },
+  {
+   "path": "config/ars_nouveau/glyph_toss.toml",
+   "sha1": "2c9bee9c25dbc2788bfddb7da080b2385b006200",
+   "size": 841
+  },
+  {
+   "path": "config/ars_nouveau/glyph_touch.toml",
+   "sha1": "e7ae6b022fca63660c040072a4581822462bcbf0",
+   "size": 703
+  },
+  {
+   "path": "config/ars_nouveau/glyph_underfoot.toml",
+   "sha1": "223d7cd3e87118b5d42fc235a901e0a232b2a208",
+   "size": 704
+  },
+  {
+   "path": "config/ars_nouveau/glyph_wall.toml",
+   "sha1": "e17e88b8dd495a977c0c3ab6ee3b2f3c2a578672",
+   "size": 884
+  },
+  {
+   "path": "config/ars_nouveau/glyph_wind_burst.toml",
+   "sha1": "f93f5577902b65d8767266637c5624d3345d0173",
+   "size": 1036
+  },
+  {
+   "path": "config/ars_nouveau/glyph_wind_shear.toml",
+   "sha1": "24799aed04ce61ca6173b0b1086134dfd3c93828",
+   "size": 1105
+  },
+  {
+   "path": "config/ars_nouveau/glyph_wither.toml",
+   "sha1": "7e75ef881b5e19591feff459061cbdb2863ec0e7",
+   "size": 1037
+  },
+  {
+   "path": "config/ars_nouveau/reset.toml",
+   "sha1": "60a8c636368843d82b31b7a54061afaf8c70ceb9",
+   "size": 839
+  },
+  {
+   "path": "config/ars_nouveau/rewind.toml",
+   "sha1": "61d67677da60a65919c51ea9a228746d166913b2",
+   "size": 1362
+  },
+  {
+   "path": "config/ars_nouveau/search_index/_13.cfe",
+   "sha1": "ef2e8d1b1eca6cb4fda229b40a77d44cfba02786",
+   "size": 390
+  },
+  {
+   "path": "config/ars_nouveau/search_index/_13.cfs",
+   "sha1": "a54b74c4dd6a224ef84825cdae46daa61671c38d",
+   "size": 54111
+  },
+  {
+   "path": "config/ars_nouveau/search_index/_13.si",
+   "sha1": "d451ffe5907932481aa508d43b6e7481a34ae172",
+   "size": 333
+  },
+  {
+   "path": "config/ars_nouveau/search_index/segments_14",
+   "sha1": "2ab96ff7ebaa42c4c65d4198ef9247fc7e620054",
+   "size": 157
+  },
+  {
+   "path": "config/ars_nouveau/search_index/write.lock",
+   "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+   "size": 0
+  },
+  {
+   "path": "config/ars_nouveau/wololo.toml",
+   "sha1": "65f7ce8435e2a789b8dde54109bac5e36b551cfd",
+   "size": 872
+  },
+  {
+   "path": "config/ars_nouveau-client.toml",
+   "sha1": "c0bbdcaa016c1f297ced7b70c4ce24893a3ea721",
+   "size": 2792
+  },
+  {
+   "path": "config/ars_nouveau-common.toml",
+   "sha1": "63575688e1c5ac2af1c986a2089b9659e5509409",
+   "size": 2910
+  },
+  {
+   "path": "config/ars_nouveau-server.toml",
+   "sha1": "0771ba8806a0ddcf95a7c6a8e5ccec7e97d05dc5",
+   "size": 2060
+  },
+  {
+   "path": "config/ars_nouveau-startup.toml",
+   "sha1": "594e8fb927125ea087aa9c986c507e07399d5ca3",
+   "size": 256
+  },
+  {
+   "path": "config/assorted_armaments-common.toml",
+   "sha1": "cd0eb67c6e747eeda5f1b383d7f9fd90c8dbd167",
+   "size": 3664
+  },
+  {
+   "path": "config/beltborne_lanterns.json",
+   "sha1": "c35e4641f79d59a867ef2b635b51652b14f0557c",
+   "size": 260
+  },
+  {
+   "path": "config/beltborne_lanterns_lamps.json",
+   "sha1": "4cba6e556a404993456ef0bb2a225886dbda9d90",
+   "size": 26
+  },
+  {
+   "path": "config/bettercombat/client.json5",
+   "sha1": "5e958e33435651d6809f5b3cb2c46c61b37827cc",
+   "size": 721
+  },
+  {
+   "path": "config/bettercombat/fallback_compatibility.json",
+   "sha1": "8efde77c49f6cd7c4035ee3f554c25f63532335a",
+   "size": 2995
+  },
+  {
+   "path": "config/bettercombat/server.json5",
+   "sha1": "223d0a4b7c3ff0792b40696d8f4fcf29d4de1c3d",
+   "size": 6207
+  },
+  {
+   "path": "config/bettercombat/weapon_trails.json",
+   "sha1": "da308da6817dae4e2ab7c9202bd9068ba5dd3f7d",
+   "size": 7127
+  },
+  {
+   "path": "config/chloride-client.toml",
+   "sha1": "d34d5068d126e00927c8bf03e0581f6377b85eb2",
+   "size": 11052
+  },
+  {
+   "path": "config/chloride-client.toml_backup1",
+   "sha1": "f5697ae4066733eb776037c2fc487c790b226646",
+   "size": 11055
+  },
+  {
+   "path": "config/chloride-client.toml_backup2",
+   "sha1": "070af5237940879d4d3d29336f652597ab5aef53",
+   "size": 11057
+  },
+  {
+   "path": "config/citadel-common.toml",
+   "sha1": "bc21817f0bd106c8bc68e7994d7bd0bdb43afb45",
+   "size": 662
+  },
+  {
+   "path": "config/coldsweat/client.toml",
+   "sha1": "a027a85bc833c9935cb7b64b900ec8a68291d7ce",
+   "size": 13362
+  },
+  {
+   "path": "config/coldsweat/disabled_mods.txt",
+   "sha1": "883acefb7cef7ec8b6cca9b91676f93142ee1247",
+   "size": 152
+  },
+  {
+   "path": "config/coldsweat/entity.toml",
+   "sha1": "cdd7f5c91b37662ff04951f0ffa42417ac192d90",
+   "size": 7851
+  },
+  {
+   "path": "config/coldsweat/item.toml",
+   "sha1": "be20dcad3b5ee9b4d1c2d516d40f644da4f21ddb",
+   "size": 17418
+  },
+  {
+   "path": "config/coldsweat/main.toml",
+   "sha1": "3e643fd4d7fb3b8584d0a7985b5a016672499571",
+   "size": 8536
+  },
+  {
+   "path": "config/coldsweat/world.toml",
+   "sha1": "2ac4f2bbcaeb122458fb25689ef7fce99c993795",
+   "size": 25540
+  },
+  {
+   "path": "config/combat_roll/client.json5",
+   "sha1": "857f3c5a1fe60fe7ed5b12c87900a93869d589c1",
+   "size": 251
+  },
+  {
+   "path": "config/combat_roll/hud_config.json",
+   "sha1": "0d84275fc7c3a3512daa4e0a50cecc3245d06363",
+   "size": 106
+  },
+  {
+   "path": "config/combat_roll/server.json5",
+   "sha1": "7300ac568a9fbf7cc9c15729d1698815583bcda5",
+   "size": 1280
+  },
+  {
+   "path": "config/connector.json",
+   "sha1": "de7faf7cefdc6be41a7a828c2d39f15517cf58c0",
+   "size": 176
+  },
+  {
+   "path": "config/continuity.json",
+   "sha1": "dcd61957c3ede67c890235ee6615d0f0945118cd",
+   "size": 122
+  },
+  {
+   "path": "config/crash_assistant/config.toml",
+   "sha1": "45b1fa00ad7833f733d590be8c9f98bcd09a337f",
+   "size": 24218
+  },
+  {
+   "path": "config/crash_assistant/crash_assistant_localization_overrides/README.md",
+   "sha1": "fda2be339b85a2f66c558f8c842b3423c13f03a5",
+   "size": 2650
+  },
+  {
+   "path": "config/crash_assistant/scripts/log_analysis/example.jexl",
+   "sha1": "e492d6b210af660f57e4ace58fb84c18230d1c9e",
+   "size": 3495
+  },
+  {
+   "path": "config/crash_assistant/scripts/startup/example.jexl",
+   "sha1": "ef0a9386e87bc61457902ec5b2953a6ab4254d6e",
+   "size": 4408
+  },
+  {
+   "path": "config/create-client.toml",
+   "sha1": "421de5ea5e5255b28219d47d4a89f0886c2314b2",
+   "size": 4795
+  },
+  {
+   "path": "config/create-common.toml",
+   "sha1": "eeb60a2bebe041d74118246f0353028f23c82242",
+   "size": 153
+  },
+  {
+   "path": "config/create-server.toml",
+   "sha1": "7e9b96b35e2f62ca7d25b583ad16f1ec9f037b36",
+   "size": 16890
+  },
+  {
+   "path": "config/creativecore-client.json",
+   "sha1": "2ac12a74fc6c40a697dfeb4ee9eda22e9241a6b7",
+   "size": 23
+  },
+  {
+   "path": "config/creativecore.json",
+   "sha1": "b97078641402978a24ffe8af190038943b99438a",
+   "size": 274
+  },
+  {
+   "path": "config/curios-client.toml",
+   "sha1": "7e66e02fbf04b28e7de60c4e675d2b5168be5ec6",
+   "size": 766
+  },
+  {
+   "path": "config/curios-common.toml",
+   "sha1": "2805359d4ad1ce08ef52cc73f84a96dafdc41024",
+   "size": 159
+  },
+  {
+   "path": "config/curios-server.toml",
+   "sha1": "8ccde45d5edd3767324231935fe07ac2318a0eb5",
+   "size": 483
+  },
+  {
+   "path": "config/dummmmmmy-client.toml",
+   "sha1": "2d64e26eb39f5cec0859d8aae6a13b2d0dde18ef",
+   "size": 1548
+  },
+  {
+   "path": "config/dummmmmmy-common.toml",
+   "sha1": "06b0487cf6f21e68ab14144b10a97bda5b7277f0",
+   "size": 1496
+  },
+  {
+   "path": "config/entity_texture_features.json",
+   "sha1": "5fc3d7567c74811f362b997baa24dc25c2163b6e",
+   "size": 1452
+  },
+  {
+   "path": "config/entityculling.json",
+   "sha1": "71d872172923ba0b593d8654bfd596f9520ddc8b",
+   "size": 2248
+  },
+  {
+   "path": "config/etf_warnings.json",
+   "sha1": "1573fc320a363b30a1a5e4cae1d4596ec177085d",
+   "size": 28
+  },
+  {
+   "path": "config/expanded_combat.toml",
+   "sha1": "1edf1a1f600f60f7ed5ddb0a58acecc48469e002",
+   "size": 15985
+  },
+  {
+   "path": "config/fabric/indigo-renderer.properties",
+   "sha1": "631bdbb89a0bbac87fc41072cc70004ed4053f84",
+   "size": 290
+  },
+  {
+   "path": "config/fancyplayeranimation-client.toml",
+   "sha1": "57fb45e1bd39e028fb02a34b5331bc2e8aa0125f",
+   "size": 6060
+  },
+  {
+   "path": "config/farmersdelight-client.toml",
+   "sha1": "649ffb20a99fa6a43ce25a5207c5461fee9f135d",
+   "size": 476
+  },
+  {
+   "path": "config/farmersdelight-common.toml",
+   "sha1": "94acfbb88ae7c6618e0650aaa867eaaef8b9783a",
+   "size": 3817
+  },
+  {
+   "path": "config/ferritecore-mixin.toml",
+   "sha1": "117f758af35aac859c535d5d2da96c5747a87aea",
+   "size": 1603
+  },
+  {
+   "path": "config/flywheel-client.toml",
+   "sha1": "dd39870cdb4ca33168860af5f83f5366c0402d19",
+   "size": 637
+  },
+  {
+   "path": "config/fml.toml",
+   "sha1": "9fca24533100755c12e7d1a82f8c524d0a163ff6",
+   "size": 1550
+  },
+  {
+   "path": "config/fzzy_config/keybinds.toml",
+   "sha1": "f808afa706d9a4934612b20e1efd513416a0e8f1",
+   "size": 6403
+  },
+  {
+   "path": "config/immediatelyfast.json",
+   "sha1": "9005fdfb4eeaa64cf158b244b263aa5347d03db0",
+   "size": 1114
+  },
+  {
+   "path": "config/iris-excluded.json",
+   "sha1": "20bd3420b5c911402ac289c154b56ac1dd8f84ba",
+   "size": 31
+  },
+  {
+   "path": "config/iris.properties",
+   "sha1": "a631355cf43372758173ee7a2c6a1d01b6c03aee",
+   "size": 296
+  },
+  {
+   "path": "config/irons_spellbooks-client.toml",
+   "sha1": "2c4f69fd310f6dc5b635637729d5e5b2c1304085",
+   "size": 3571
+  },
+  {
+   "path": "config/irons_spellbooks-server.toml",
+   "sha1": "cd2ef1556b033d39ea10f40f629bc5f181bbc821",
+   "size": 5334
+  },
+  {
+   "path": "config/irons_spellbooks_spell_config/global_config.json",
+   "sha1": "3fd1649e33039ce955191888a01c0742aa31a0f9",
+   "size": 257
+  },
+  {
+   "path": "config/irons_spellbooks_spell_config/irons_spellbooks/example.txt",
+   "sha1": "e75bb8839ad8921318ad53c99019737d9c56e819",
+   "size": 683
+  },
+  {
+   "path": "config/jamlib/known_suspicious_jars.txt",
+   "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+   "size": 0
+  },
+  {
+   "path": "config/lambdynlights.toml",
+   "sha1": "f8b12e8eed303eb4cf255825267404a06eb791bb",
+   "size": 9735
+  },
+  {
+   "path": "config/lithium.properties",
+   "sha1": "38f2993a7d80d0a6a25eb6182bd6898af24a16eb",
+   "size": 267
+  },
+  {
+   "path": "config/magic_coins/common.json",
+   "sha1": "ba166512d26b72685f41decbebc7ee69c83699be",
+   "size": 23
+  },
+  {
+   "path": "config/magic_coins/epic.json",
+   "sha1": "ba166512d26b72685f41decbebc7ee69c83699be",
+   "size": 23
+  },
+  {
+   "path": "config/magic_coins/rare.json",
+   "sha1": "ba166512d26b72685f41decbebc7ee69c83699be",
+   "size": 23
+  },
+  {
+   "path": "config/magic_coins/uncommon.json",
+   "sha1": "ba166512d26b72685f41decbebc7ee69c83699be",
+   "size": 23
+  },
+  {
+   "path": "config/magic_coins-client.toml",
+   "sha1": "71a9c6a28c6bfafde83cbbff401c15102e398a9c",
+   "size": 2077
+  },
+  {
+   "path": "config/magic_coins-server.toml",
+   "sha1": "ee7783a7d6b1b97d82b4b9dde123d4637a89dd40",
+   "size": 925
+  },
+  {
+   "path": "config/modernfix-common.toml",
+   "sha1": "84439141a9dbc2f96212967ea8437d420d8d9c8e",
+   "size": 105
+  },
+  {
+   "path": "config/modernfix-mixins.properties",
+   "sha1": "de9a401766aed247a6e75ac9a675b8dceec9c923",
+   "size": 5759
+  },
+  {
+   "path": "config/moonlight-client.toml",
+   "sha1": "02e543a81a5be15dd04acbb3648541f0f482a997",
+   "size": 2320
+  },
+  {
+   "path": "config/moonlight-common.toml",
+   "sha1": "1f62002e06c865342690eea17511a19503da3d5d",
+   "size": 960
+  },
+  {
+   "path": "config/moreculling.toml",
+   "sha1": "0700962f9731f2c9689263e6c25db710668c6df4",
+   "size": 540
+  },
+  {
+   "path": "config/neobackslot/client.toml",
+   "sha1": "6b34ed8b0345f426bfb49bebe28b9bb550b30c09",
+   "size": 2964
+  },
+  {
+   "path": "config/neobackslot/common.toml",
+   "sha1": "a194b228015435338a0cf6429ed865480f790423",
+   "size": 398
+  },
+  {
+   "path": "config/neoforge-client.toml",
+   "sha1": "b51515abb0c65a891514baffb4c78d2357ecd1ed",
+   "size": 578
+  },
+  {
+   "path": "config/neoforge-common.toml",
+   "sha1": "2e904b9a9bf2c03e8dfe4d0b3b43dee9965c062b",
+   "size": 1050
+  },
+  {
+   "path": "config/neoforge-server.toml",
+   "sha1": "536538f1f29efb49318318113530bd4fd74c235b",
+   "size": 1177
+  },
+  {
+   "path": "config/ponder-client.toml",
+   "sha1": "b502ba9ea972ce81ef602c964b3bc0bbd3401fd8",
+   "size": 635
+  },
+  {
+   "path": "config/relics.yaml",
+   "sha1": "187c219dd24e31876468a2d8299d941816d816ae",
+   "size": 521
+  },
+  {
+   "path": "config/resource_pack_menu/resourcepacks/favorites.json",
+   "sha1": "c631ed8a890d72f25d5dd6363a0499ff784bce66",
+   "size": 119
+  },
+  {
+   "path": "config/resource_pack_menu/resourcepacks/resourcepacks_index.json",
+   "sha1": "49160257fd90287f4c777a244f87e49cd1c03cbf",
+   "size": 62816
+  },
+  {
+   "path": "config/rightclickharvest.json5",
+   "sha1": "803dc786a30a123759cd83d2e8f38d74f947c674",
+   "size": 609
+  },
+  {
+   "path": "config/serilum/collective.json",
+   "sha1": "5b828dfa1ad0faa45f15184a4c713b0b3adb1caa",
+   "size": 3340
+  },
+  {
+   "path": "config/sg_economy-client.toml",
+   "sha1": "79611c43a9fb7231e6e926fee634b8b24f8b9eff",
+   "size": 354
+  },
+  {
+   "path": "config/sg_economy-server.toml",
+   "sha1": "1a3eb75c1af42aeef0f9c3dad93acd64d7b401b6",
+   "size": 458
+  },
+  {
+   "path": "config/simplyswords/compatibility.toml",
+   "sha1": "5040fe9878b3effc19a554a449de633aed6dd0cf",
+   "size": 11974
+  },
+  {
+   "path": "config/simplyswords/gem_powers.toml",
+   "sha1": "568e9210b1e95509d9d8ff2639f6d64502a7a02a",
+   "size": 3651
+  },
+  {
+   "path": "config/simplyswords/general.toml",
+   "sha1": "d2fefc65cc6bb3fde306b657918babb64b2cf538",
+   "size": 873
+  },
+  {
+   "path": "config/simplyswords/gui.toml",
+   "sha1": "69205c83e7995a6e5c7f0722da1b85d9e808430e",
+   "size": 106
+  },
+  {
+   "path": "config/simplyswords/loot.toml",
+   "sha1": "06ae15d9c0b56021316983f0ef82f5c64a4e152b",
+   "size": 1314
+  },
+  {
+   "path": "config/simplyswords/status_effects.toml",
+   "sha1": "acad40876fdc4838448733d488bd5fe6031984cc",
+   "size": 85
+  },
+  {
+   "path": "config/simplyswords/unique_effects.toml",
+   "sha1": "030cae3545d24e055d07be74cd2dfe7cf1cd53ba",
+   "size": 16438
+  },
+  {
+   "path": "config/simplyswords/weapon_attributes.toml",
+   "sha1": "3d94fbb2bac9951c2e067f38d5cdd81c42f7eab2",
+   "size": 4777
+  },
+  {
+   "path": "config/simplytooltips/config.toml",
+   "sha1": "e97dfa580a08b305de4470027b69d28ba2862584",
+   "size": 342
+  },
+  {
+   "path": "config/skinlayers.json",
+   "sha1": "9552e0366319f47881639dbcb36713bbfad98a58",
+   "size": 497
+  },
+  {
+   "path": "config/sodium-fingerprint.json",
+   "sha1": "fcc5b5829b4e87b7bda825aa02c806485433a96a",
+   "size": 427
+  },
+  {
+   "path": "config/sodium-mixins.properties",
+   "sha1": "5455463ee999b945c1cff8ae90f2b705e19fb86c",
+   "size": 258
+  },
+  {
+   "path": "config/sodium-options.json",
+   "sha1": "7464606a3746fae571e7168c05cba746c14f7799",
+   "size": 762
+  },
+  {
+   "path": "config/sophisticatedbackpacks-common.toml",
+   "sha1": "faab0a1537b5377ed89cf1a2f6e660116a15891b",
+   "size": 118
+  },
+  {
+   "path": "config/sophisticatedbackpacks-server.toml",
+   "sha1": "316c46269126bb9447c12b4a086bc9886f673ba2",
+   "size": 24167
+  },
+  {
+   "path": "config/sophisticatedcore-client.toml",
+   "sha1": "27700782a7cd2e3f4a681fcee62fbe28057bca12",
+   "size": 478
+  },
+  {
+   "path": "config/sophisticatedcore-common.toml",
+   "sha1": "9c2549b0280b15b28a970336deb1e0ddc6664ad7",
+   "size": 4032
+  },
+  {
+   "path": "config/spa_packs.json",
+   "sha1": "9274bf1748843a401feac06c98fe1717de233235",
+   "size": 352
+  },
+  {
+   "path": "config/thirstwastaken2.json",
+   "sha1": "c2bfc16d045cdbff80acc0d601145e52bb93c67f",
+   "size": 50589
+  },
+  {
+   "path": "config/transition.json",
+   "sha1": "8b50cd4b9956dc3443acd38e47f80e23ff7712f5",
+   "size": 97
+  },
+  {
+   "path": "config/trender.json",
+   "sha1": "1ecd2edb27bfbc69f24e0cd52d3a22f98bdce8f0",
+   "size": 47
+  },
+  {
+   "path": "config/vinery-common.toml",
+   "sha1": "6c6b57c17d161fd8ae1b918763dde818b709283c",
+   "size": 6841
+  },
+  {
+   "path": "config/voicechat/category-volumes.properties",
+   "sha1": "c9f8fd05a81e609071657f5c4c27d5cd377c5b12",
+   "size": 46
+  },
+  {
+   "path": "config/voicechat/player-volumes.properties",
+   "sha1": "c77eeb6fb16c2844e9bbcf19667d30c9401212d5",
+   "size": 44
+  },
+  {
+   "path": "config/voicechat/translations.properties",
+   "sha1": "383e00e7dd0d5f00daa2ffcfd24c939d255dc7e3",
+   "size": 1182
+  },
+  {
+   "path": "config/voicechat/username-cache.json",
+   "sha1": "bf21a9e8fbc5a3846fb05b4fa0859e0917b2202f",
+   "size": 2
+  },
+  {
+   "path": "config/voicechat/voicechat-client.properties",
+   "sha1": "4292ff3d4fef843d1fd6c5d66545122cb83986d5",
+   "size": 5062
+  },
+  {
+   "path": "config/voicechat/voicechat-server.properties",
+   "sha1": "f3a0592c061bd1944d5f6c520ec078b50cdf3728",
+   "size": 3072
+  },
+  {
+   "path": "config/waterconfig.toml",
+   "sha1": "cf332c3007cd0a708868dea011847559ea90ead6",
+   "size": 677
+  },
+  {
+   "path": "config/watut-client.toml",
+   "sha1": "1239e7eff97a736c9e29fe57d8034b64bb766389",
+   "size": 3444
+  },
+  {
+   "path": "config/watut-common.toml",
+   "sha1": "c858cf73b5760b42d42d0fe06981471b4f1debd4",
+   "size": 169
+  },
+  {
+   "path": "config/watut-item-arm-adjustments.json",
+   "sha1": "2cfa88c57c35df26af1391acb7f2f8eb8abd53ab",
+   "size": 3367
+  },
+  {
+   "path": "config/watut-server.toml",
+   "sha1": "676f01f869328fa288c5ed25ac86459aa6249b04",
+   "size": 2945
+  },
+  {
+   "path": "config/waystones-common.toml",
+   "sha1": "dc7d510a94f7d9e4650a910ac702ecedbcdddc72",
+   "size": 6493
+  },
+  {
+   "path": "resourcepacks/Better-Leaves-9.6.zip",
+   "sha1": "fa3a961b82a9f15a4e80b1f7f021bc121649f073",
+   "size": 1977146
+  },
+  {
+   "path": "resourcepacks/Excalibur_V26.3_01.zip",
+   "sha1": "97348d602be6def05fdfa9eee339ac64be5badd6",
+   "size": 20792055
+  },
+  {
+   "path": "resourcepacks/FA+All_Extensions-v1.10.2.zip",
+   "sha1": "1783bd438cd4b4eb11ae450efb86f007303ece24",
+   "size": 551933
+  },
+  {
+   "path": "resourcepacks/FA+Player-v1.1.zip",
+   "sha1": "122e397af111e3dc5fb6b60004aad9464980f13a",
+   "size": 110203
+  },
+  {
+   "path": "resourcepacks/FreshAnimations_v1.11.2_1.20+.zip",
+   "sha1": "c0f564f3b9c12762923015eefad53edbdbbd3d96",
+   "size": 742790
+  },
+  {
+   "path": "shaderpacks/ComplementaryReimagined_r5.10.1.zip",
+   "sha1": "7fc947d1e7032616e39d6adf8a7c5e6fc171b807",
+   "size": 567666
+  },
+  {
+   "path": "shaderpacks/Insanity-Shader-Universal-v1.650.zip",
+   "sha1": "10f06492bd7cdab8b71de10033e7f199c94e5717",
+   "size": 1037373
+  },
+  {
+   "path": "shaderpacks/Solas Shader V3.9.zip",
+   "sha1": "7130b2ef691aa90f117231ba9ab01e7f6fca6fab",
+   "size": 1243081
+  },
+  {
+   "path": "shaderpacks/photon_v1.4.zip",
+   "sha1": "96c7730f5891a42e39bbf1f0f5a98fa99628a7fe",
+   "size": 3857333
+  }
+ ]
+}

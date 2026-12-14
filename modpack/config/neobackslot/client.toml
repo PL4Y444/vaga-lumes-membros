@@ -1,0 +1,101 @@
+	[render.back]
+		#Scale of items rendered in the Back Slot.
+		#Default: 0.95
+		# Default: 0.95
+		# Range: 0.1 ~ 5.0
+		scale = 0.95
+		#Additional X offset for Back Slot item rendering.
+		#Default: 0.0
+		# Default: 0.0
+		# Range: -2.0 ~ 2.0
+		offsetX = 0.0
+		#Additional Y offset for Back Slot item rendering.
+		#Default: 0.0
+		# Default: 0.0
+		# Range: -2.0 ~ 2.0
+		offsetY = 0.0
+		#Additional Z offset for Back Slot item rendering.
+		#Default: 0.0
+		# Default: 0.0
+		# Range: -2.0 ~ 2.0
+		offsetZ = 0.0
+		#Additional X rotation for Back Slot item rendering in degrees.
+		#Default: 0.0
+		# Default: 0.0
+		# Range: -360.0 ~ 360.0
+		rotationX = 0.0
+		#Additional Y rotation for Back Slot item rendering in degrees.
+		#Default: 0.0
+		# Default: 0.0
+		# Range: -360.0 ~ 360.0
+		rotationY = 0.0
+		#Additional Z rotation for Back Slot item rendering in degrees.
+		#Default: 0.0
+		# Default: 0.0
+		# Range: -360.0 ~ 360.0
+		rotationZ = 0.0
+
+	[render.belt]
+		#Scale of items rendered in the Belt Slot.
+		#Default: 0.85
+		# Default: 0.85
+		# Range: 0.1 ~ 5.0
+		scale = 0.85
+		#Additional X offset for Belt Slot item rendering.
+		#Default: 0.0
+		# Default: 0.0
+		# Range: -2.0 ~ 2.0
+		offsetX = 0.0
+		#Additional Y offset for Belt Slot item rendering.
+		#Default: 0.0
+		# Default: 0.0
+		# Range: -2.0 ~ 2.0
+		offsetY = 0.0
+		#Additional Z offset for Belt Slot item rendering.
+		#Default: 0.0
+		# Default: 0.0
+		# Range: -2.0 ~ 2.0
+		offsetZ = 0.0
+		#Additional X rotation for Belt Slot item rendering in degrees.
+		#Default: 0.0
+		# Default: 0.0
+		# Range: -360.0 ~ 360.0
+		rotationX = 0.0
+		#Additional Y rotation for Belt Slot item rendering in degrees.
+		#Default: 0.0
+		# Default: 0.0
+		# Range: -360.0 ~ 360.0
+		rotationY = 0.0
+		#Additional Z rotation for Belt Slot item rendering in degrees.
+		#Default: 0.0
+		# Default: 0.0
+		# Range: -360.0 ~ 360.0
+		rotationZ = 0.0
+
+		[render.ui.inventory]
+			#Moves the NeoBackSlot Back/Belt slots shown inside the player inventory screen.
+			#X axis in pixels. Positive values move the slots right, negative values move them left.
+			#Default: 0
+			# Default: 0
+			# Range: -300 ~ 300
+			slotOffsetX = 0
+			#Moves the NeoBackSlot Back/Belt slots shown inside the player inventory screen.
+			#Y axis in pixels. Positive values move the slots down, negative values move them up.
+			#Default: 0
+			# Default: 0
+			# Range: -300 ~ 300
+			slotOffsetY = 0
+
+		[render.ui.hud]
+			#Moves the NeoBackSlot HUD slots displayed next to the hotbar.
+			#X axis in pixels. Positive values move the slots right, negative values move them left.
+			#Default: 0
+			# Default: 0
+			# Range: -500 ~ 500
+			slotOffsetX = 0
+			#Moves the NeoBackSlot HUD slots displayed next to the hotbar.
+			#Y axis in pixels. Positive values move the slots down, negative values move them up.
+			#Default: 0
+			# Default: 0
+			# Range: -300 ~ 300
+			slotOffsetY = 0

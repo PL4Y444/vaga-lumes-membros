@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaga-Lumes</title>
+<style>
+  @font-face { font-family: 'Pixel'; src: url('../assets/PressStart2P.ttf') format('truetype'); }
+  :root {
+    --ouro: #f2b441; --ouro-claro: #ffd27a; --texto: #efe2c6; --texto-2: #bfae8c;
+    --fundo-2: #1e140b; --borda: #050302; --filete: #5a3a1c;
+    --verde: #5ee05a; --verm: #e0574f; --ambar: #f2b441;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0805; color: var(--texto);
+    font-family: 'Segoe UI', 'Trebuchet MS', 'DejaVu Sans', sans-serif; font-size: 14px; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  svg.px { shape-rendering: crispEdges; display: block; }
+
+  /* A arte (1344x756) é a janela. Só o que muda é desenhado por cima, em % da arte. */
+  .tela { position: relative; width: 100vw; height: 100vh;
+    background: #0b0805 url('../assets/fundo.png') 0 0 / 100% 100% no-repeat; }
+  .abs { position: absolute; }
+  .hot { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; }
+  /* hover estilo Minecraft: luz quente + moldura dourada pixelada (sem caixa sobrando) */
+  .hot:hover { background: linear-gradient(rgba(255,230,160,.18), rgba(255,176,64,.04)); border-radius: 4px; }
+  .rede:hover, #w-min:hover, #w-fechar:hover { box-shadow: none; background: rgba(255,215,120,.12); border-radius: 4px; }
+
+  .moldura { background: linear-gradient(180deg, #1e140b, #120c06);
+    border: 2px solid var(--borda); box-shadow: inset 0 0 0 1px var(--filete), inset 0 0 0 3px rgba(0,0,0,.6); }
+  .moldura::before, .moldura::after { content: ''; position: absolute; width: 8px; height: 8px; background: #6b4a26; border: 1px solid #000; }
+  .moldura::before { left: 3px; top: 3px; } .moldura::after { right: 3px; bottom: 3px; }
+
+  /* ---------------- janela (a arte já tem os botões) ---------------- */
+  #arrastar { left: 0; top: 0; width: 91%; height: 5%; }
+  #w-min { left: 91.9%; top: 1.4%; width: 1.8%; height: 3%; }
+  #w-fechar { left: 97.1%; top: .6%; width: 2.7%; height: 4.4%; }
+
+  /* ---------------- menu lateral (texto e ícones são da arte) ---------------- */
+  .item { left: 3.35%; width: 12.87%; height: 5.29%; }
+  #n-inicio { top: 30.16%; } #n-biblioteca { top: 35.98%; } #n-noticias { top: 41.93%; }
+  #n-config { top: 47.88%; } #n-perfil { top: 53.84%; } #n-sair { top: 59.66%; }
+  /* quando outra aba está ativa: cobre o destaque desenhado do Início e desenha o destaque na aba certa */
+  #inicio-off { left: 3.2%; top: 29.9%; width: 13.2%; height: 5.8%; display: flex; align-items: center; gap: 13px;
+    padding-left: 0.9%;
+    color: #e6d2a6; font-size: 17px; text-shadow: 1px 1px 0 #000; pointer-events: none; }
+  #inicio-off svg { width: 20px; height: 20px; }
+  #nav-ativo { display: none; left: 3.35%; width: 12.87%; height: 5.29%; pointer-events: none;
+    border: 2px solid #e0a845; border-radius: 3px; background: rgba(242,180,65,.14);
+    box-shadow: 0 0 10px rgba(242,180,65,.45), inset 0 0 0 1px rgba(80,45,10,.8); }
+
+  /* ---------------- topo ---------------- */
+  #status-srv { left: 39.8%; top: 7.67%; width: 20.31%; height: 4.76%; display: flex; align-items: center; justify-content: center;
+    gap: 9px; font-size: 15px; background: #2b2a27; border: 2px solid #4b4a46; border-radius: 3px; box-shadow: inset 0 0 0 1px #111; }
+  #status-srv .bola { width: 11px; height: 11px; border-radius: 50%; background: var(--verm); }
+  #status-srv.on .bola { background: var(--verde); animation: pulso 1.6s infinite; }
+  #status-srv .sep { opacity: .5; }
+  @keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(94,224,90,.7); } 70% { box-shadow: 0 0 0 9px rgba(94,224,90,0); } 100% { box-shadow: 0 0 0 0 rgba(94,224,90,0); } }
+
+  #conta { left: 84.08%; top: 7.94%; width: 11.76%; height: 5.29%; z-index: 5; }
+  #conta-btn { width: 100%; height: 100%; display: flex; align-items: center; gap: 9px; padding: 0 10px; cursor: pointer;
+    background: linear-gradient(#4a3524, #2f2318); border: 2px solid #1a120b; border-radius: 3px; box-shadow: inset 0 0 0 1px #6b4a2a;
+    font-size: 14px; font-weight: 500; color: #f1e2c0; gap: 6px; padding: 0 7px; }
+  #conta-btn .seta { font-size: 11px; }
+  #conta-btn .nome { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #conta-btn svg { width: 22px; height: 22px; border: 1px solid #000; }
+  #conta-menu { display: none; position: absolute; right: 0; top: calc(100% + 4px); width: 240px; padding: 6px; }
+  #conta.aberto #conta-menu { display: block; }
+  .menu-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; background: transparent; border: 0;
+    text-align: left; cursor: pointer; font-size: 14px; }
+  .menu-item:hover:not(:disabled) { background: rgba(242,180,65,.12); }
+  .menu-item:disabled { opacity: .45; cursor: default; }
+  .menu-item svg { width: 20px; height: 20px; border: 1px solid #000; }
+  .menu-sep { height: 1px; background: var(--filete); margin: 6px 0; }
+  .menu-item .tag { margin-left: auto; font-size: 11px; color: var(--texto-2); }
+
+  /* ---------------- início ---------------- */
+  #jogar { left: 41.15%; top: 57.54%; width: 17.86%; height: 8.2%; }
+  #jogar:disabled { cursor: wait; }
+  .progresso { display: none; } .progresso.vis { display: block; }
+  #prog-home { left: 37.6%; top: 68.6%; width: 24.8%; padding: 8px 12px; }
+  .barra-p { height: 12px; background: #0a0603; border: 2px solid #000; box-shadow: inset 0 0 0 1px var(--filete); }
+  .barra-p i { display: block; height: 100%; width: 0; background: linear-gradient(#ffd27a, #e09a2c); transition: width .25s; }
+  .progresso.erro .barra-p i { background: var(--verm); }
+  .progresso.aviso .barra-p i { background: var(--ambar); }
+  .progresso.ok .barra-p i { background: var(--verde); }
+  .prog-txt { margin-top: 6px; font-size: 13px; text-align: center; }
+
+  /* notícias: o título e a moldura são da arte; o conteúdo falso é coberto por pergaminho liso */
+  #noticias { left: 77.38%; top: 23.28%; width: 17.26%; height: 53.97%;
+    background: linear-gradient(180deg, #bb9d73, #a68b66); box-shadow: inset 0 0 18px rgba(60,35,10,.45); border-radius: 2px; }
+
+  /* ---------------- abas ---------------- */
+  #aba { left: 18.97%; top: 14.29%; width: 77.53%; height: 64.81%; padding: 18px 22px; display: none; flex-direction: column; overflow: hidden; }
+  #aba.vis { display: flex; }
+  #aba h2 { margin: 0 0 14px; font-family: 'Pixel', monospace; font-size: 18px; color: var(--ouro-claro); text-shadow: 2px 2px 0 #000; }
+  .aba-corpo { flex: 1; overflow: auto; min-height: 0; padding-right: 6px; }
+  .aba-corpo::-webkit-scrollbar { width: 10px; } .aba-corpo::-webkit-scrollbar-thumb { background: #4e3015; border: 2px solid #150e08; }
+
+  .cfg { display: grid; grid-template-columns: 220px 1fr; gap: 18px; height: 100%; min-height: 0; }
+  .cfg-menu { display: flex; flex-direction: column; gap: 6px; }
+  .cfg-menu button { padding: 11px 12px; text-align: left; cursor: pointer; background: var(--fundo-2); border: 2px solid var(--borda); font-size: 14px; }
+  .cfg-menu button.ativo { border-color: var(--ouro); background: linear-gradient(#6b4520, #45290f); }
+  .cfg-sec { display: none; } .cfg-sec.vis { display: block; }
+  .campo-l { margin-bottom: 16px; }
+  .campo-l > label { display: block; font-size: 12px; color: var(--texto-2); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
+  .linha-f { display: flex; gap: 8px; align-items: center; }
+  .inp { width: 100%; padding: 8px 10px; background: #0e0905; border: 2px solid var(--borda); box-shadow: inset 0 0 0 1px #3a2512; }
+  textarea.inp { min-height: 70px; resize: vertical; font-family: monospace; font-size: 13px; }
+  .btn { padding: 8px 14px; cursor: pointer; white-space: nowrap; color: #fff3da; background: linear-gradient(#8d5d2a, #5c3a17);
+    border: 2px solid #000; box-shadow: inset 0 1px 0 rgba(255,220,150,.3); }
+  .btn:hover:not(:disabled) { filter: brightness(1.15); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.sec { background: linear-gradient(#3a2816, #24180c); }
+  input[type=range] { width: 100%; accent-color: var(--ouro); }
+  .check { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; cursor: pointer; }
+  .check input { width: 18px; height: 18px; accent-color: var(--ouro); }
+  .nota { font-size: 12px; color: var(--texto-2); margin-top: 6px; line-height: 1.4; }
+  .java-item { display: flex; align-items: center; gap: 10px; padding: 7px 10px; margin-bottom: 4px; background: #0e0905; border: 1px solid #2a1a0c; cursor: pointer; }
+  .java-item small { margin-left: auto; color: var(--texto-2); }
+  .java-item .ruim { color: var(--verm); }
+  .lista { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .lista th { text-align: left; color: var(--texto-2); font-weight: normal; padding: 6px 8px; border-bottom: 1px solid var(--filete); position: sticky; top: 0; background: #1b120a; }
+  .lista td { padding: 6px 8px; border-bottom: 1px solid #23170c; }
+  .lista .off { opacity: .45; }
+  .pill { font-size: 11px; padding: 2px 8px; border: 1px solid; }
+  .pill.on { color: var(--verde); } .pill.off { color: var(--texto-2); }
+  .conta-l { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-bottom: 6px; background: #0e0905; border: 1px solid #2a1a0c; }
+  .conta-l svg { width: 28px; height: 28px; border: 1px solid #000; }
+  .conta-l .grow { flex: 1; }
+  .perfil-topo { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; }
+  .perfil-topo svg { width: 96px; height: 96px; border: 3px solid #000; box-shadow: 0 0 0 2px var(--filete); }
+  .perfil-topo .nome { font-family: 'Pixel', monospace; font-size: 18px; color: var(--ouro-claro); margin-bottom: 10px; }
+
+  /* ---------------- cards de baixo (molduras e ícones são da arte; o texto é real) ---------------- */
+  .ct { top: 82.94%; height: 9.13%; display: flex; flex-direction: column; justify-content: center; padding: 0 6px; overflow: hidden; }
+  #ct1 { left: 25.15%; width: 12.5%; background: #35322b; }
+  #ct2 { left: 44.64%; width: 12.65%; background: #2f2f2c; }
+  #ct3 { left: 64.43%; width: 12.2%; background: #2c2c2a; }
+  #ct4 { left: 83.93%; width: 11.83%; background: #2d2d2b; }
+  .ct .tit { font-size: 15px; font-weight: 700; color: #ead7ae; margin-bottom: 3px; white-space: nowrap; }
+  .ct .val { font-size: 13px; color: #d9ccb2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vidas { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+  .vidas span { flex: none; display: block; }
+  .vidas svg { width: 13px; height: 17px; }
+  .vidas svg.apagada { filter: grayscale(1) brightness(.4); }
+  .vidas b { margin-left: 6px; font-size: 14px; font-weight: normal; color: #d9ccb2; }
+  .status-v { font-size: 14px; margin-top: 3px; }
+  .status-v.ok { color: #8fd16a; } .status-v.ok::before { content: '✔ '; }
+  .status-v.pend { color: var(--ambar); }
+  .sel { width: 100%; padding: 6px 28px 6px 10px; cursor: pointer; -webkit-appearance: none; appearance: none; border-radius: 3px;
+    background-color: #262422; border: 1px solid #55524c; box-shadow: inset 0 0 0 1px #111; font-size: 15px; color: #efe6d4;
+    background-image: linear-gradient(45deg, transparent 50%, #efe6d4 50%), linear-gradient(135deg, #efe6d4 50%, transparent 50%);
+    background-position: calc(100% - 16px) 52%, calc(100% - 10px) 52%; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; }
+  .sel option { background: #262422; color: #efe6d4; }
+  #ct3 .tit, #ct4 .tit { text-align: center; }
+
+  /* ---------------- redes (ícones da arte) ---------------- */
+  .rede { top: 96%; width: 1.9%; height: 3.4%; }
+  #r-discord { left: 87.5%; } #r-youtube { left: 89.75%; } #r-tiktok { left: 92.1%; } #r-site { left: 94.35%; }
+
+  #toast { position: fixed; left: 50%; bottom: 12%; transform: translateX(-50%); padding: 10px 18px; display: none; z-index: 20; }
+  #toast.vis { display: block; }
+</style>
+</head>
+<body>
+<div class="tela">
+  <!-- janela -->
+  <div id="arrastar" class="abs pywebview-drag-region"></div>
+  <button id="w-min" class="hot"></button>
+  <button id="w-fechar" class="hot"></button>
+
+  <!-- menu lateral -->
+  <div id="inicio-off" class="abs"><span data-ico="casa"></span>Início</div>
+  <div id="nav-ativo" class="abs"></div>
+  <button class="hot item" id="n-inicio" data-aba="inicio"></button>
+  <button class="hot item" id="n-biblioteca" data-aba="biblioteca"></button>
+  <button class="hot item" id="n-noticias" data-aba="noticias"></button>
+  <button class="hot item" id="n-config" data-aba="config"></button>
+  <button class="hot item" id="n-perfil" data-aba="perfil"></button>
+  <button class="hot item" id="n-sair" data-aba="sair"></button>
+
+  <!-- topo -->
+  <div id="status-srv" class="abs"><span class="bola"></span><span id="srv-txt">Verificando servidor...</span></div>
+  <div id="conta" class="abs">
+    <button id="conta-btn"><span data-ico="cabeca"></span><span class="nome" id="conta-nome">—</span><span class="seta">▼</span></button>
+    <div id="conta-menu" class="moldura"></div>
+  </div>
+
+  <!-- início -->
+  <button id="jogar" class="hot"></button>
+  <div id="prog-home" class="abs moldura progresso"><div class="barra-p"><i></i></div><div class="prog-txt"></div></div>
+  <div id="noticias" class="abs"></div>
+
+  <!-- abas -->
+  <section id="aba" class="abs moldura">
+    <h2 id="aba-titulo"></h2>
+    <div class="aba-corpo" id="aba-corpo"></div>
+  </section>
+
+  <!-- cards de baixo -->
+  <div id="ct1" class="abs ct">
+    <div class="tit">Seu Vaga-lume</div>
+    <div class="val" id="c-nome">—</div>
+    <div class="vidas" id="c-vidas"></div>
+  </div>
+  <div id="ct2" class="abs ct">
+    <div class="tit">Versão Atual</div>
+    <div class="val" id="c-versao">—</div>
+    <div class="status-v" id="c-status">Verificando...</div>
+  </div>
+  <div id="ct3" class="abs ct">
+    <div class="tit">Memória RAM</div>
+    <select class="sel" id="c-ram"></select>
+  </div>
+  <div id="ct4" class="abs ct">
+    <div class="tit">Resolução</div>
+    <select class="sel" id="c-res"></select>
+  </div>
+
+  <!-- redes -->
+  <button class="hot rede" id="r-discord" data-link="discord"></button>
+  <button class="hot rede" id="r-youtube" data-link="youtube"></button>
+  <button class="hot rede" id="r-tiktok" data-link="tiktok"></button>
+  <button class="hot rede" id="r-site" data-link="site"></button>
+</div>
+
+<div id="toast" class="moldura"></div>
+
+<script>
+/* ======================= ícones pixel art ======================= */
+const ICONES = {
+  lanterna: { pal: { k: '#9a6a32', m: '#5a3a1a', o: '#e08a2a', y: '#ffb340', w: '#fff2b0' }, map: [
+    '...kk...', '..k..k..', '.kkkkkk.', 'kmoyyomk', 'kmywwymk', 'kmywwymk', 'kmywwymk', 'kmoyyomk', '.kkkkkk.', '..kmmk..'] },
+  cabeca: { pal: { h: '#3b2a1a', s: '#c69680', w: '#ffffff', e: '#4a3ca8', m: '#7a4433', n: '#a07060' }, map: [
+    'hhhhhhhh', 'hhhhhhhh', 'hssssssh', 'swessews', 'sssnnsss', 'ssmmmmss', 'ssmssmss', 'ssssssss'] },
+  casa: { map: ['...kk...', '..kkkk..', '.kkkkkk.', 'kkkkkkkk', '.kk..kk.', '.kk..kk.', '.kk..kk.', '.kkkkkk.'] },
+};
+function icone(nome, cor) {
+  const ic = ICONES[nome];
+  const pal = ic.pal || { k: cor || 'currentColor' };
+  const h = ic.map.length, w = ic.map[0].length;
+  let r = '';
+  ic.map.forEach((linha, y) => [...linha].forEach((c, x) => {
+    if (pal[c]) r += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${pal[c]}"/>`;
+  }));
+  return `<svg class="px" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${r}</svg>`;
+}
+function pintarIcones(raiz = document) {
+  raiz.querySelectorAll('[data-ico]').forEach(el => { el.innerHTML = icone(el.dataset.ico, el.dataset.ico === 'casa' ? '#e6c48a' : undefined); });
+}
+
+/* ======================= estado ======================= */
+const api = () => window.pywebview.api;
+const $ = id => document.getElementById(id);
+let S = null;
+let abaCfg = 'java';
+let abaAtual = 'inicio';
+const RAM_OPCOES = [2, 4, 6, 8, 12, 16];
+const RES_OPCOES = [['1280x720', 1280, 720], ['1600x900', 1600, 900], ['1920x1080', 1920, 1080]];
+
+function esc(t) { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; }
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('vis');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('vis'), 2600);
+}
+async function recarregar() { S = await api().get_state(); render(); }
+
+function vidasHtml(n) {
+  let v = '';
+  for (let i = 0; i < 5; i++) v += `<span>${icone('lanterna').replace('class="px"', `class="px${i < n ? '' : ' apagada'}"`)}</span>`;
+  return v + `<b>${n} / 5</b>`;
+}
+
+function render() {
+  const c = S.cfg, srv = S.server;
+  const st = $('status-srv');
+  if (srv) {
+    st.classList.add('on');
+    $('srv-txt').innerHTML = `Servidor Online <span class="sep">|</span> ${srv.players}/${srv.max} jogadores`;
+  } else {
+    st.classList.remove('on');
+    $('srv-txt').textContent = 'Servidor Offline';
+  }
+  $('conta-nome').textContent = c.active;
+  renderContaMenu();
+
+  $('c-nome').textContent = c.active;
+  $('c-vidas').innerHTML = vidasHtml(c.lives);
+  $('c-versao').textContent = c.version_label;
+  const cs = $('c-status');
+  if (S.check.ok) { cs.className = 'status-v ok'; cs.textContent = 'Tudo atualizado!'; }
+  else { cs.className = 'status-v pend'; cs.textContent = S.check.reason || `${S.check.missing} arquivo(s) para atualizar`; }
+
+  $('c-ram').innerHTML = RAM_OPCOES.map(g =>
+    `<option value="${g}" ${g === c.ram_gb ? 'selected' : ''} ${g > S.ram_total ? 'disabled' : ''}>${g} GB</option>`).join('');
+  let res = RES_OPCOES.map(([t, w, h]) =>
+    `<option value="${t}" ${!c.fullscreen && w === c.width && h === c.height ? 'selected' : ''}>${t}</option>`).join('');
+  if (!c.fullscreen && !RES_OPCOES.some(([, w, h]) => w === c.width && h === c.height))
+    res += `<option value="custom" selected>${c.width}x${c.height}</option>`;
+  res += `<option value="full" ${c.fullscreen ? 'selected' : ''}>Tela Cheia</option>`;
+  $('c-res').innerHTML = res;
+
+  if (abaAtual === 'config') renderConfig();
+  if (abaAtual === 'perfil') renderPerfil();
+}
+
+/* ======================= conta ======================= */
+function renderContaMenu() {
+  const c = S.cfg;
+  let h = c.accounts.map(a => `<button class="menu-item" data-conta="${esc(a.name)}">${icone('cabeca')}${esc(a.name)}
+      <span class="tag">${a.name === c.active ? 'ativa' : 'offline'}</span></button>`).join('');
+  h += `<div class="menu-sep"></div>
+    <button class="menu-item" id="mi-add">+ Adicionar conta offline</button>
+    <button class="menu-item" disabled>Entrar com Microsoft <span class="tag">em breve</span></button>`;
+  $('conta-menu').innerHTML = h;
+  $('conta-menu').querySelectorAll('[data-conta]').forEach(b => b.onclick = async () => {
+    S.cfg = await api().set_active(b.dataset.conta); render(); $('conta').classList.remove('aberto');
+  });
+  $('mi-add').onclick = () => { $('conta').classList.remove('aberto'); abrirAba('config'); trocarCfg('conta'); };
+}
+$('conta-btn').onclick = e => { e.stopPropagation(); $('conta').classList.toggle('aberto'); };
+document.addEventListener('click', e => { if (!$('conta').contains(e.target)) $('conta').classList.remove('aberto'); });
+
+/* ======================= abas ======================= */
+const TITULOS = { biblioteca: 'Biblioteca', noticias: 'Notícias', config: 'Configurações', perfil: 'Meu Perfil' };
+
+function abrirAba(nome) {
+  if (nome === 'sair') { api().quit(); return; }
+  abaAtual = nome;
+  const inicio = nome === 'inicio';
+  // destaque do menu
+  // moldura dourada só aparece com o mouse em cima (o Início da arte fica sempre coberto)
+  $('inicio-off').style.display = 'flex';
+  // conteúdo
+  $('aba').classList.toggle('vis', !inicio);
+  ['noticias', 'jogar'].forEach(id => $(id).style.display = inicio ? '' : 'none');
+  $('prog-home').style.visibility = inicio ? '' : 'hidden';
+  if (inicio) return;
+  $('aba-titulo').textContent = TITULOS[nome];
+  ({ biblioteca: renderBiblioteca, noticias: renderNoticias, config: renderConfig, perfil: renderPerfil })[nome]();
+}
+document.querySelectorAll('.item').forEach(b => b.onclick = () => abrirAba(b.dataset.aba));
+
+function renderNoticias() { $('aba-corpo').innerHTML = ''; }
+
+async function renderBiblioteca() {
+  $('aba-corpo').innerHTML = '<p class="nota">Carregando...</p>';
+  const mods = await api().get_library();
+  if (!mods.length) {
+    $('aba-corpo').innerHTML = `<p>Nenhum mod instalado ainda.</p>
+      <p class="nota">Clique em JOGAR ou em Configurações → Modpack & Arquivos → Verificar arquivos para instalar o modpack.</p>`;
+    return;
+  }
+  const ativos = mods.filter(m => m.enabled).length;
+  $('aba-corpo').innerHTML = `
+    <div class="linha-f" style="margin-bottom:12px">
+      <input class="inp" id="busca" placeholder="Buscar mod..." style="max-width:320px">
+      <span class="nota" style="margin:0">${mods.length} mods · ${ativos} ativos</span>
+    </div>
+    <table class="lista"><thead><tr><th>Mod</th><th>Tamanho</th><th>Estado</th></tr></thead><tbody id="tb"></tbody></table>`;
+  const desenhar = filtro => {
+    $('tb').innerHTML = mods.filter(m => m.name.toLowerCase().includes(filtro)).map(m =>
+      `<tr class="${m.enabled ? '' : 'off'}"><td>${esc(m.name)}</td><td>${m.size_mb} MB</td>
+       <td><span class="pill ${m.enabled ? 'on' : 'off'}">${m.enabled ? 'ativo' : 'desativado'}</span></td></tr>`).join('');
+  };
+  desenhar('');
+  $('busca').oninput = e => desenhar(e.target.value.toLowerCase());
+}
+
+function renderPerfil() {
+  const c = S.cfg;
+  $('aba-corpo').innerHTML = `
+    <div class="perfil-topo">${icone('cabeca')}
+      <div><div class="nome">${esc(c.active)}</div>
+        <div class="nota" style="margin:0 0 8px">Conta offline · servidor ${esc(c.server_host)}:${c.server_port}</div>
+        <div class="vidas" style="width:220px">${vidasHtml(c.lives)}</div></div></div>
+    <div class="campo-l"><label>Trocar de conta</label>
+      <select class="sel" id="p-conta" style="max-width:320px">${c.accounts.map(a =>
+        `<option ${a.name === c.active ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div>
+    <button class="btn sec" id="p-gerenciar">Gerenciar contas</button>`;
+  $('p-conta').onchange = async e => { S.cfg = await api().set_active(e.target.value); render(); };
+  $('p-gerenciar').onclick = () => { abrirAba('config'); trocarCfg('conta'); };
+}
+
+/* ======================= configurações ======================= */
+function trocarCfg(sec) { abaCfg = sec; renderConfig(); }
+
+function renderConfig() {
+  const c = S.cfg, opt = S.optional, maxRam = Math.max(2, S.ram_total);
+  $('aba-corpo').innerHTML = `
+  <div class="cfg">
+    <div class="cfg-menu">
+      <button data-sec="java">Java & Desempenho</button>
+      <button data-sec="video">Vídeo & Tela</button>
+      <button data-sec="modpack">Modpack & Arquivos</button>
+      <button data-sec="conta">Conta & Autenticação</button>
+    </div>
+    <div>
+      <div class="cfg-sec" id="sec-java">
+        <div class="campo-l"><label>Executável do Java</label>
+          <div class="linha-f">
+            <input class="inp" id="f-java" value="${esc(c.java_path)}" placeholder="Automático (detectar sozinho)" readonly>
+            <button class="btn sec" id="b-java-auto">Automático</button>
+            <button class="btn" id="b-java-pick">Escolher...</button>
+          </div>
+          <div id="java-lista" style="margin-top:8px"><button class="btn sec" id="b-java-det">Detectar Java instalado</button></div>
+          <div class="nota">O Minecraft 1.21.1 precisa do Java 21 ou mais novo.</div>
+        </div>
+        <div class="campo-l"><label>Memória mínima: <b id="t-min">${c.ram_min_gb} GB</b></label>
+          <input type="range" id="f-min" min="1" max="${maxRam}" value="${c.ram_min_gb}"></div>
+        <div class="campo-l"><label>Memória máxima: <b id="t-max">${c.ram_gb} GB</b></label>
+          <input type="range" id="f-max" min="1" max="${maxRam}" value="${c.ram_gb}">
+          <div class="nota">Este PC tem ${S.ram_total} GB de RAM.</div></div>
+        <div class="campo-l"><label>Argumentos JVM personalizados</label>
+          <textarea class="inp" id="f-jvm" placeholder="-XX:+UseG1GC">${esc(c.jvm_args)}</textarea></div>
+      </div>
+
+      <div class="cfg-sec" id="sec-video">
+        <div class="campo-l"><label>Tamanho da janela do jogo</label>
+          <div class="linha-f">
+            <input class="inp" type="number" id="f-w" min="640" max="7680" value="${c.width}" style="max-width:120px">
+            <span>x</span>
+            <input class="inp" type="number" id="f-h" min="480" max="4320" value="${c.height}" style="max-width:120px">
+          </div></div>
+        <label class="check"><input type="checkbox" id="f-full" ${c.fullscreen ? 'checked' : ''}>Iniciar em tela cheia</label>
+        <label class="check"><input type="checkbox" id="f-fechar" ${c.close_on_launch ? 'checked' : ''}>Fechar o launcher ao abrir o jogo</label>
+      </div>
+
+      <div class="cfg-sec" id="sec-modpack">
+        <div class="campo-l"><label>Pasta da instância</label>
+          <div class="linha-f"><input class="inp" value="${esc(c.game_dir)}" readonly>
+            <button class="btn" id="b-pasta">Abrir pasta</button></div></div>
+        <div class="campo-l"><label>Origem do modpack</label>
+          <div class="linha-f"><input class="inp" id="f-src" value="${esc(c.source_dir)}" readonly>
+            <button class="btn sec" id="b-src">Trocar...</button></div>
+          <div class="nota">De onde o launcher copia os mods enquanto o servidor não tem manifesto online.</div></div>
+        <div class="campo-l"><label>Verificar e reparar arquivos</label>
+          <button class="btn" id="b-verif">Verificar arquivos</button>
+          <div id="prog-cfg" class="progresso" style="margin-top:10px"><div class="barra-p"><i></i></div><div class="prog-txt"></div></div></div>
+        <div class="campo-l"><label>Mods opcionais</label>
+          ${Object.entries(opt).map(([k, o]) => `
+            <label class="check" style="${o.available ? '' : 'opacity:.45;cursor:default'}">
+              <input type="checkbox" data-opt="${k}" ${o.available && c.optional[k] ? 'checked' : ''} ${o.available ? '' : 'disabled'}>
+              ${esc(o.label)} ${o.available ? '' : '<span class="nota" style="margin:0">(não incluído no modpack)</span>'}
+            </label>`).join('')}
+          <div class="nota">As mudanças valem na próxima verificação ou ao clicar em JOGAR.</div></div>
+      </div>
+
+      <div class="cfg-sec" id="sec-conta">
+        <div class="campo-l"><label>Contas</label>
+          ${c.accounts.map(a => `
+            <div class="conta-l">${icone('cabeca')}
+              <div class="grow">${esc(a.name)}<div class="nota" style="margin:0">Offline${a.name === c.active ? ' · ativa' : ''}</div></div>
+              ${a.name === c.active ? '' : `<button class="btn sec" data-usar="${esc(a.name)}">Usar</button>`}
+              <button class="btn sec" data-rem="${esc(a.name)}">Remover</button>
+            </div>`).join('')}</div>
+        <div class="campo-l"><label>Adicionar conta offline (nick para servidores próprios)</label>
+          <div class="linha-f"><input class="inp" id="f-nick" maxlength="16" placeholder="Seu nick" style="max-width:260px">
+            <button class="btn" id="b-nick">Adicionar</button></div></div>
+        <div class="campo-l"><label>Conta Microsoft</label>
+          <button class="btn" disabled>Entrar com Microsoft</button>
+          <div class="nota">Ainda não disponível: o login Microsoft precisa que o launcher seja registrado na Microsoft.</div></div>
+      </div>
+    </div>
+  </div>`;
+
+  document.querySelectorAll('.cfg-menu button').forEach(b => {
+    b.classList.toggle('ativo', b.dataset.sec === abaCfg);
+    b.onclick = () => trocarCfg(b.dataset.sec);
+  });
+  $('sec-' + abaCfg).classList.add('vis');
+  pintarProg('prog-cfg');
+
+  const salvar = async dados => { S.cfg = await api().save(dados); };
+  $('b-java-auto').onclick = async () => { await salvar({ java_path: '' }); $('f-java').value = ''; toast('Java automático'); };
+  $('b-java-pick').onclick = async () => { const p = await api().pick_java(); if (p) { $('f-java').value = p; S.cfg.java_path = p; } };
+  $('b-java-det').onclick = async () => {
+    $('java-lista').innerHTML = '<span class="nota">Procurando...</span>';
+    const lista = await api().detect_java();
+    $('java-lista').innerHTML = lista.length ? lista.map(j => `
+      <div class="java-item" data-path="${esc(j.path)}">${esc(j.path)}
+        <small class="${j.version && j.version >= 21 ? '' : 'ruim'}">Java ${j.version ?? '?'}</small></div>`).join('')
+      : '<span class="nota">Nenhum Java encontrado. Use "Escolher...".</span>';
+    $('java-lista').querySelectorAll('.java-item').forEach(el => el.onclick = async () => {
+      await salvar({ java_path: el.dataset.path }); $('f-java').value = el.dataset.path; toast('Java selecionado');
+    });
+  };
+  $('f-min').oninput = e => { $('t-min').textContent = e.target.value + ' GB'; };
+  $('f-max').oninput = e => { $('t-max').textContent = e.target.value + ' GB'; };
+  $('f-min').onchange = async e => {
+    let v = +e.target.value; if (v > S.cfg.ram_gb) { v = S.cfg.ram_gb; e.target.value = v; $('t-min').textContent = v + ' GB'; }
+    await salvar({ ram_min_gb: v });
+  };
+  $('f-max').onchange = async e => { await salvar({ ram_gb: +e.target.value }); render(); };
+  $('f-jvm').onchange = e => salvar({ jvm_args: e.target.value.trim() });
+  const salvarTam = async () => {
+    const w = Math.max(640, +$('f-w').value || 1920), h = Math.max(480, +$('f-h').value || 1080);
+    await salvar({ width: w, height: h }); render();
+  };
+  $('f-w').onchange = salvarTam; $('f-h').onchange = salvarTam;
+  $('f-full').onchange = async e => { await salvar({ fullscreen: e.target.checked }); render(); };
+  $('f-fechar').onchange = e => salvar({ close_on_launch: e.target.checked });
+  $('b-pasta').onclick = () => api().open_folder();
+  $('b-src').onclick = async () => { const p = await api().pick_source(); if (p) { S.cfg.source_dir = p; $('f-src').value = p; recarregar(); } };
+  $('b-verif').onclick = async () => { const r = await api().verify(); if (!r.ok) toast(r.msg); };
+  document.querySelectorAll('[data-opt]').forEach(el => el.onchange = async () => {
+    await salvar({ optional: { ...S.cfg.optional, [el.dataset.opt]: el.checked } });
+  });
+  document.querySelectorAll('[data-usar]').forEach(b => b.onclick = async () => { S.cfg = await api().set_active(b.dataset.usar); render(); });
+  document.querySelectorAll('[data-rem]').forEach(b => b.onclick = async () => {
+    const r = await api().remove_account(b.dataset.rem); if (!r.ok) return toast(r.msg); S.cfg = r.cfg; render();
+  });
+  $('b-nick').onclick = async () => {
+    const r = await api().add_account($('f-nick').value); if (!r.ok) return toast(r.msg); S.cfg = r.cfg; render(); toast('Conta adicionada');
+  };
+}
+
+/* ======================= cards ======================= */
+$('c-ram').onchange = async e => {
+  const ram = +e.target.value;
+  S.cfg = await api().save({ ram_gb: ram, ram_min_gb: Math.min(S.cfg.ram_min_gb, ram) });
+  if (abaAtual === 'config') renderConfig();
+};
+$('c-res').onchange = async e => {
+  const v = e.target.value;
+  if (v === 'full') S.cfg = await api().save({ fullscreen: true });
+  else if (v !== 'custom') { const [w, h] = v.split('x').map(Number); S.cfg = await api().save({ width: w, height: h, fullscreen: false }); }
+  render();
+};
+
+/* ======================= jogar / progresso ======================= */
+let ultimoProg = null;
+function pintarProg(id) {
+  const p = $(id); if (!p || !ultimoProg) return;
+  const [pct, msg, estado] = ultimoProg;
+  p.classList.remove('erro', 'aviso', 'ok');
+  p.classList.add('vis'); if (estado !== 'run') p.classList.add(estado);
+  p.querySelector('i').style.width = pct + '%';
+  p.querySelector('.prog-txt').textContent = `${msg}${estado === 'run' ? ` · ${pct}%` : ''}`;
+}
+function setProgress(pct, msg, estado) {
+  ultimoProg = [pct, msg, estado || 'run'];
+  pintarProg('prog-home'); pintarProg('prog-cfg');
+  $('jogar').disabled = ultimoProg[2] === 'run';
+  if (ultimoProg[2] !== 'run') recarregar();
+}
+$('jogar').onclick = async () => { setProgress(0, 'Preparando', 'run'); const r = await api().play(); if (!r.ok) toast(r.msg); };
+
+document.querySelectorAll('[data-link]').forEach(b => b.onclick = async () => {
+  const r = await api().open_link(b.dataset.link); if (!r.ok) toast(r.msg);
+});
+$('w-min').onclick = () => api().minimize();
+$('w-fechar').onclick = () => api().quit();
+
+pintarIcones();
+window.addEventListener('pywebviewready', recarregar);
+</script>
+</body>
+</html>

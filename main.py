@@ -1,0 +1,270 @@
+"""Vaga-Lumes launcher: janela desktop (pywebview) + API Python usada pela interface."""
+import base64
+import json
+import re
+import subprocess
+import threading
+import time
+import webbrowser
+from pathlib import Path
+
+import webview
+
+from launcher import core, files, remoto
+from launcher import game as game_mod
+
+ROOT = Path(__file__).resolve().parent
+MODRINTH_PROFILE = Path.home() / ".var/app/com.modrinth.ModrinthApp/data/ModrinthApp/profiles/NeoForge 1.21.1 (1)"
+
+DEFAULTS = {
+    "game_dir": str(Path.home() / ".vagalumes"),
+    "source_dir": str(MODRINTH_PROFILE),
+    "server_host": "localhost",
+    "server_port": 25565,
+    "version_label": "1.21.1 - Modpack Oficial",
+    "java_path": "",               # vazio = detectar sozinho
+    "ram_min_gb": 2,
+    "ram_gb": 4,
+    "jvm_args": "",
+    "width": 1920,
+    "height": 1080,
+    "fullscreen": False,
+    "close_on_launch": True,
+    "optional": {"shaders": True, "minimap": True, "voicechat": True},
+    "accounts": [{"name": "Jogador", "type": "offline"}],
+    "active": "Jogador",
+    "lives": 5,
+    "links": {"discord": "", "youtube": "", "tiktok": "", "site": ""},
+}
+EDITABLE = {"java_path", "ram_min_gb", "ram_gb", "jvm_args", "width", "height", "fullscreen",
+            "close_on_launch", "optional", "source_dir"}
+NICK = re.compile(r"^[A-Za-z0-9_]{3,16}$")
+
+
+class Api:
+    def __init__(self):
+        self.window = None
+        self.busy = False
+        self.cfg = core.load_config()
+        for k, v in DEFAULTS.items():
+            self.cfg.setdefault(k, v)
+        remoto.set_token(self.cfg.get("github_token", ""))
+
+    # ------------------------------------------------------------ util
+    def _js(self, code: str) -> None:
+        if self.window:
+            self.window.evaluate_js(code)
+
+    def _progress(self, pct: int, msg: str, state: str = "run") -> None:
+        self._js(f"setProgress({int(pct)}, {json.dumps(msg)}, {json.dumps(state)})")
+
+    def _save(self) -> None:
+        core.save_config(self.cfg)
+
+    def _remoto(self) -> bool:
+        """Amigos: baixa do GitHub. Dono (tem a pasta do Modrinth): copia local."""
+        return bool(self.cfg.get("manifest_url")) and not Path(self.cfg["source_dir"]).exists()
+
+    def _sync(self, progress, deep=False) -> dict:
+        source, game = self._paths()
+        if self._remoto():
+            return remoto.sync(self.cfg["manifest_url"], game, self.cfg["optional"], files.OPTIONAL_MODS, progress, deep)
+        return files.sync(source, game, self.cfg["optional"], progress, deep=deep)
+
+    def _paths(self):
+        return Path(self.cfg["source_dir"]), Path(self.cfg["game_dir"])
+
+    # ------------------------------------------------------------ estado
+    def get_state(self) -> dict:
+        source, game = self._paths()
+        return {
+            "cfg": self.cfg,
+            "server": core.ping_server(self.cfg["server_host"], int(self.cfg["server_port"])),
+            "check": (remoto.quick_check(self.cfg["manifest_url"], game, self.cfg["optional"], files.OPTIONAL_MODS)
+                      if self._remoto() else files.quick_check(source, game, self.cfg["optional"])),
+            "optional": (remoto.optional_status(self.cfg["manifest_url"], files.OPTIONAL_MODS)
+                         if self._remoto() else files.optional_status(source)),
+            "ram_total": files.total_ram_gb(),
+        }
+
+    def save(self, data: dict) -> dict:
+        for k, v in (data or {}).items():
+            if k in EDITABLE:
+                self.cfg[k] = v
+        if self.cfg["ram_min_gb"] > self.cfg["ram_gb"]:
+            self.cfg["ram_min_gb"] = self.cfg["ram_gb"]
+        self._save()
+        return self.cfg
+
+    # ------------------------------------------------------------ java / pastas
+    def detect_java(self) -> list:
+        return files.detect_java()
+
+    def pick_java(self) -> str | None:
+        r = self.window.create_file_dialog(webview.OPEN_DIALOG)
+        if r:
+            self.cfg["java_path"] = r[0]
+            self._save()
+            return r[0]
+        return None
+
+    def pick_source(self) -> str | None:
+        r = self.window.create_file_dialog(webview.FOLDER_DIALOG)
+        if r:
+            self.cfg["source_dir"] = r[0]
+            self._save()
+            return r[0]
+        return None
+
+    def open_folder(self) -> dict:
+        game = Path(self.cfg["game_dir"])
+        game.mkdir(parents=True, exist_ok=True)
+        opener = {"Windows": ["explorer"], "Darwin": ["open"]}.get(core.platform.system(), ["xdg-open"])
+        subprocess.Popen(opener + [str(game)])
+        return {"ok": True}
+
+    def get_library(self) -> list:
+        return files.library(Path(self.cfg["game_dir"]))
+
+    # ------------------------------------------------------------ contas
+    def add_account(self, name: str) -> dict:
+        name = (name or "").strip()
+        if not NICK.match(name):
+            return {"ok": False, "msg": "Nick precisa ter de 3 a 16 letras, números ou _."}
+        if all(a["name"].lower() != name.lower() for a in self.cfg["accounts"]):
+            self.cfg["accounts"].append({"name": name, "type": "offline"})
+        self.cfg["active"] = name
+        self._save()
+        return {"ok": True, "cfg": self.cfg}
+
+    def remove_account(self, name: str) -> dict:
+        if len(self.cfg["accounts"]) <= 1:
+            return {"ok": False, "msg": "Precisa ter pelo menos uma conta."}
+        self.cfg["accounts"] = [a for a in self.cfg["accounts"] if a["name"] != name]
+        if self.cfg["active"] == name:
+            self.cfg["active"] = self.cfg["accounts"][0]["name"]
+        self._save()
+        return {"ok": True, "cfg": self.cfg}
+
+    def set_active(self, name: str) -> dict:
+        if any(a["name"] == name for a in self.cfg["accounts"]):
+            self.cfg["active"] = name
+            self._save()
+        return self.cfg
+
+    # ------------------------------------------------------------ links / sair
+    def open_link(self, key: str) -> dict:
+        url = self.cfg["links"].get(key, "")
+        if not url:
+            return {"ok": False, "msg": "Link ainda não configurado."}
+        webbrowser.open(url)
+        return {"ok": True}
+
+    def quit(self) -> None:
+        self.window.destroy()
+
+    def minimize(self) -> None:
+        self.window.minimize()
+
+    # ------------------------------------------------------------ verificar / jogar
+    def _run(self, job) -> dict:
+        if self.busy:
+            return {"ok": False, "msg": "Já tem uma tarefa em andamento."}
+
+        def wrapper():
+            self.busy = True
+            try:
+                job()
+            except Exception as e:  # mostra a causa em linguagem simples
+                self._progress(100, f"Erro: {e}", "erro")
+            finally:
+                self.busy = False
+        threading.Thread(target=wrapper, daemon=True).start()
+        return {"ok": True}
+
+    def verify(self) -> dict:
+        def job():
+            source, game = self._paths()
+            self._progress(0, "Verificando arquivos")
+            r = self._sync(self._progress, deep=True)
+            self._progress(100, f"Pronto: {r['copied']} baixado(s), {r['repaired']} reparado(s)", "ok")
+        return self._run(job)
+
+    def play(self) -> dict:
+        def job():
+            source, game = self._paths()
+            self._progress(0, "Verificando arquivos")
+            self._sync(self._progress)
+            # o progresso do launch ocupa 0-100 de novo, numa segunda etapa
+            java = self._java(game)
+            proc = game_mod.launch(game, java, self.cfg, self._progress)
+            # espera um pouco: se o jogo fechar logo, mostra o motivo
+            for _ in range(20):
+                time.sleep(0.5)
+                if proc.poll() is not None:
+                    log = (game / "logs" / "launcher-saida.log").read_text(errors="replace").strip().splitlines()
+                    motivo = next((l for l in reversed(log) if "Exception" in l or "Error" in l), log[-1] if log else "")
+                    raise RuntimeError(f"O jogo fechou ao abrir: {motivo[:160]}")
+            self._progress(100, "Minecraft aberto! Boa jornada, vaga-lume.", "ok")
+            if self.cfg.get("close_on_launch"):
+                time.sleep(1.5)
+                self.window.destroy()
+        return self._run(job)
+
+    def _java(self, game: Path) -> str:
+        """Java escolhido, ou o melhor encontrado (prefere o 21, que é o do Minecraft 1.21.1)."""
+        if self.cfg["java_path"]:
+            ver = files.java_version(self.cfg["java_path"])
+            if ver is None or ver < 21:
+                raise RuntimeError(f"O Java escolhido é o {ver}. O Minecraft 1.21.1 precisa do Java 21.")
+            return self.cfg["java_path"]
+        lista = [j for j in files.detect_java() if j["version"] and j["version"] >= 21]
+        if not lista:
+            return game_mod.download_java(game, self._progress)
+        lista.sort(key=lambda j: (j["version"] != 21, j["version"]))
+        return lista[0]["path"]
+
+
+def build_html() -> str:
+    """Lê a interface e embute imagem e fonte (data URI), pra não depender de caminho nem de internet."""
+    html = (ROOT / "ui" / "index.html").read_text(encoding="utf-8")
+    def b64(nome):
+        return base64.b64encode((ROOT / "assets" / nome).read_bytes()).decode("ascii")
+    return (html.replace("../assets/fundo.png", f"data:image/png;base64,{b64('fundo.png')}")
+                .replace("../assets/madeira.png", f"data:image/png;base64,{b64('madeira.png')}")
+                .replace("../assets/PressStart2P.ttf", f"data:font/ttf;base64,{b64('PressStart2P.ttf')}"))
+
+
+def auto_update() -> None:
+    """Atualiza o próprio launcher pelo GitHub e reabre (não roda numa cópia git, ex.: PC do dono)."""
+    import os, sys
+    if (ROOT / ".git").exists():
+        return
+    try:
+        cfg = core.load_config()
+        remoto.set_token(cfg.get("github_token", ""))
+        url = cfg.get("manifest_url")
+        if url and remoto.atualizar_app(url, ROOT):
+            os.execv(sys.executable, [sys.executable] + sys.argv)
+    except Exception:
+        pass  # sem internet: abre a versão que já tem
+
+
+def main():
+    auto_update()
+    api = Api()
+    api.window = webview.create_window(
+        "Vaga-Lumes",
+        html=build_html(),
+        js_api=api,
+        width=1344,   # tamanho exato da arte; a arte já tem barra de título e botões
+        height=756,
+        resizable=False,
+        frameless=True,
+        easy_drag=False,
+    )
+    webview.start(debug=False)
+
+
+if __name__ == "__main__":
+    main()
