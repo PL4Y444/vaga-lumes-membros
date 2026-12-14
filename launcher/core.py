@@ -14,7 +14,7 @@ CONFIG_PATH = ROOT / "config.json"
 # edição: "adm" (repo privado, com Um Jogador e pacotes livres) ou "membro" (repo público)
 _ed = ROOT / "edicao.txt"
 EDICAO = _ed.read_text().strip() if _ed.exists() else "membro"
-REPO = "vaga-lumes" if EDICAO == "adm" else "vaga-lumes-membros"
+REPO = "vaga-lumes-membros"   # as duas edições baixam do repo público (sem token)
 DEFAULT_CONFIG = {
     "manifest_url": f"https://raw.githubusercontent.com/PL4Y444/{REPO}/main/manifest.json",
     "server_host": "jensen-scribble.tun.ply.gg",   # endereço público (playit)

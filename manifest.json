@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-14 19:58",
+ "versao": "2026-12-14 20:02",
  "app": [
   {
    "path": "main.py",
@@ -28,8 +28,8 @@
   },
   {
    "path": "launcher/core.py",
-   "sha1": "e9b7ee4097f6f222a927176c3c6cc07cdcb4f00b",
-   "size": 6240
+   "sha1": "a1d701af201544d55aeb277c14099b454dff5b6f",
+   "size": 6261
   },
   {
    "path": "launcher/files.py",
