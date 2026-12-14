@@ -1,15 +1,9 @@
 # Vaga-Lumes Launcher
 
-Launcher do servidor Vaga-Lumes (NeoForge 1.21.1). Baixa mods, Java e atualizações sozinho.
+## [⬇ Baixar o launcher](https://github.com/PL4Y444/vaga-lumes-membros/releases/latest/download/Vaga-Lumes.zip)
 
-## Windows
-1. Code → **Download ZIP** e extraia.
-2. Abra **Vaga-Lumes.bat** (na primeira vez ele instala o Python, depois abra de novo).
+Extraia e abra:
+- **Windows:** `Vaga-Lumes.bat`
+- **Linux:** `abrir.sh`
 
-## Linux
-1. Baixe e extraia (ou `git clone`).
-2. `./abrir.sh`
-
-## Primeira vez
-- Só adm: no `config.json` (criado ao abrir), coloque o token que o dono te passou: `"github_token": "..."`.
-- Em **Meu Perfil**, troque o nick.
+O launcher baixa o Java, os mods e as atualizações sozinho.
