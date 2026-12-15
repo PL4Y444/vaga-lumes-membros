@@ -1063,6 +1063,8 @@ $('termo-ok').onclick = async () => {
 <div id="rel" style="position:fixed;inset:0;z-index:99998;background:rgba(10,6,18,.94);display:none;align-items:center;justify-content:center;color:#fff">
   <div style="max-width:640px;width:90%;max-height:88vh;overflow:auto;background:#1b1426;border:2px solid #b68cff;border-radius:10px;padding:22px 26px">
     <h2 style="margin:0 0 10px;font-size:20px;color:#d9c2ff">Relatório de erro</h2>
+    <p style="font-size:14px">Descreva o que aconteceu (opcional, mas ajuda muito):</p>
+    <textarea id="rel-desc" rows="3" maxlength="500" placeholder="Ex.: travou ao clicar em jogar" style="width:100%;box-sizing:border-box;background:#0f0a18;color:#fff;border:1px solid #b68cff;border-radius:6px;padding:8px;font-size:14px"></textarea>
     <p style="font-size:14px">Este é o texto que será enviado. Confira antes:</p>
     <pre id="rel-texto" style="white-space:pre-wrap;background:#0f0a18;padding:10px;border-radius:6px;font-size:12px;max-height:45vh;overflow:auto"></pre>
     <div id="rel-msg" style="min-height:1.2em;margin-top:8px;font-size:14px"></div>
@@ -1078,7 +1080,9 @@ $('rel-abrir').onclick = async () => {
 $('rel-cancelar').onclick = () => { $('rel').style.display = 'none'; };
 $('rel-enviar').onclick = async () => {
   $('rel-msg').textContent = 'Enviando...';
-  const r = await api().enviar_relatorio($('rel-texto').textContent);
+  const desc = $('rel-desc').value.trim();
+  const corpo = (desc ? 'Descrição: ' + desc + '\n\n' : '') + $('rel-texto').textContent;
+  const r = await api().enviar_relatorio(corpo);
   $('rel-msg').textContent = r.ok ? 'Relatório enviado. Obrigado!' : (r.motivo || 'Falhou ao enviar.');
 };
 </script>
