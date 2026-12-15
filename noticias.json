@@ -1,5 +1,12 @@
 [
  {
+  "data": "15/12/2026 18:50",
+  "titulo": "Atualização 15/12",
+  "itens": [
+   "Tela cheia corrigida e botão de relatório reposicionado."
+  ]
+ },
+ {
   "data": "15/12/2026 18:49",
   "titulo": "Atualização 15/12",
   "itens": [
@@ -141,14 +148,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Mods novos: Additional Jewelry, Archers (RPG Series), Archers Expansion, Armor Model API, Arsenal (RPG Series), Bard, Berserker, BundleAPI, Elemental Wizards, Forcemaster, Hands On Extras, Hands-On Alchemy: Iron's Alchemist Cauldron, Hands-On Fishing, Hands-On Penchant Reforged, Item Descriptions, Jewelry (RPG Series), More RPG Library, Paladins & Priests (RPG Series), Patchouli, Penchant Neoforged, RangedWeaponAPI, Raw's Visual Keybinder, Rogues & Warriors (RPG Series), ShieldAPI, Spell Engine, Spell Power Attribute, Structure Pool API, Wishlist, Wizards (RPG Series), WorldEdit"
-  ]
- },
- {
-  "data": "15/12/2026 11:49",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Mods novos: Hands-On Vanilla",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
