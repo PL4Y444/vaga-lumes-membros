@@ -235,6 +235,14 @@ def build_html() -> str:
                 .replace("../assets/PressStart2P.ttf", f"data:font/ttf;base64,{b64('PressStart2P.ttf')}"))
 
 
+def pagina() -> str:
+    """Grava a interface num arquivo e abre por ele (html grande demais em texto deixa a janela branca no Windows)."""
+    html = (ROOT / "ui" / "index.html").read_text(encoding="utf-8").replace("../assets/", "assets/")
+    arq = ROOT / "janela.html"
+    arq.write_text(html, encoding="utf-8")
+    return str(arq)
+
+
 def auto_update() -> None:
     """Atualiza o próprio launcher pelo GitHub e reabre (não roda numa cópia git, ex.: PC do dono)."""
     import os, sys
@@ -282,7 +290,7 @@ def main():
     api = Api()
     api.window = webview.create_window(
         "Vaga-Lumes",
-        html=build_html(),
+        url=pagina(),
         js_api=api,
         width=1344,   # tamanho exato da arte; a arte já tem barra de título e botões
         height=756,
