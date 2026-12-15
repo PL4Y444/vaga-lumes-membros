@@ -22,13 +22,17 @@ def atalho(lnk):
 
 
 def instalar():
-    src = os.path.join(sys._MEIPASS, "app")
+    payload = os.path.join(sys._MEIPASS, "payload")   # pasta do launcher (onedir) embutida no instalador
+    shutil.copytree(payload, DEST, dirs_exist_ok=True)
+    src = os.path.join(DEST, "_internal", "app")
     for raiz, _, arqs in os.walk(src):
         rel = os.path.relpath(raiz, src)
         os.makedirs(os.path.join(DEST, rel), exist_ok=True)
         for a in arqs:
-            shutil.copy2(os.path.join(raiz, a), os.path.join(DEST, rel, a))
-    shutil.copy2(sys.executable, EXE)
+            d = os.path.join(DEST, rel, a)
+            if a == "config.json" and os.path.exists(d):
+                continue
+            shutil.copy2(os.path.join(raiz, a), d)
     home = os.path.expanduser("~")
     desk = subprocess.run(["powershell", "-NoProfile", "-Command", "[Environment]::GetFolderPath('Desktop')"],
                           capture_output=True, text=True, creationflags=0x08000000).stdout.strip() or os.path.join(home, "Desktop")
@@ -41,7 +45,7 @@ def instalar():
     subprocess.Popen([EXE], cwd=DEST)
 
 
-if os.path.normcase(aqui) != os.path.normcase(DEST):
+if os.path.isdir(os.path.join(getattr(sys, "_MEIPASS", ""), "payload")):
     try:
         instalar()
     except Exception as e:
