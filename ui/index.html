@@ -1059,5 +1059,28 @@ $('termo-ok').onclick = async () => {
   else $('termo-erro').textContent = 'Digite exatamente: li e aceito';
 };
 </script>
+<button id="rel-abrir" title="Enviar relatório de erro" style="position:fixed;right:12px;bottom:12px;z-index:9000;padding:6px 10px;font-size:13px;background:#2a1f3d;color:#d9c2ff;border:1px solid #b68cff;border-radius:6px;cursor:pointer">Relatório de erro</button>
+<div id="rel" style="position:fixed;inset:0;z-index:99998;background:rgba(10,6,18,.94);display:none;align-items:center;justify-content:center;color:#fff">
+  <div style="max-width:640px;width:90%;max-height:88vh;overflow:auto;background:#1b1426;border:2px solid #b68cff;border-radius:10px;padding:22px 26px">
+    <h2 style="margin:0 0 10px;font-size:20px;color:#d9c2ff">Relatório de erro</h2>
+    <p style="font-size:14px">Este é o texto que será enviado. Confira antes:</p>
+    <pre id="rel-texto" style="white-space:pre-wrap;background:#0f0a18;padding:10px;border-radius:6px;font-size:12px;max-height:45vh;overflow:auto"></pre>
+    <div id="rel-msg" style="min-height:1.2em;margin-top:8px;font-size:14px"></div>
+    <button id="rel-enviar" style="margin-top:10px;padding:10px 18px;background:#6b3fb0;color:#fff;border:0;border-radius:6px;cursor:pointer">Enviar</button>
+    <button id="rel-cancelar" style="margin-top:10px;padding:10px 18px;background:#2a1f3d;color:#fff;border:0;border-radius:6px;cursor:pointer">Cancelar</button>
+  </div>
+</div>
+<script>
+$('rel-abrir').onclick = async () => {
+  $('rel').style.display = 'flex'; $('rel-msg').textContent = '';
+  $('rel-texto').textContent = await api().preparar_relatorio();
+};
+$('rel-cancelar').onclick = () => { $('rel').style.display = 'none'; };
+$('rel-enviar').onclick = async () => {
+  $('rel-msg').textContent = 'Enviando...';
+  const r = await api().enviar_relatorio($('rel-texto').textContent);
+  $('rel-msg').textContent = r.ok ? 'Relatório enviado. Obrigado!' : (r.motivo || 'Falhou ao enviar.');
+};
+</script>
 </body>
 </html>

@@ -30,6 +30,7 @@ DEFAULTS = {
     "width": 1920,
     "height": 1080,
     "fullscreen": False,
+    "report_url": "",              # destino do relatório (webhook que só recebe). Vazio = envio desligado
     "termo_aceito": "",            # preenchido quando o jogador digita "li e aceito" no termo
     "close_on_launch": True,
     "optional": {"shaders": True, "minimap": True, "voicechat": True},
@@ -84,6 +85,41 @@ class Api:
         return Path(self.cfg["source_dir"]), Path(self.cfg["game_dir"])
 
     # ------------------------------------------------------------ estado
+    def preparar_relatorio(self) -> str:
+        """Texto que será enviado. Mostrado antes pra pessoa ver. Caminhos do usuário são trocados por ~."""
+        import platform
+        home = str(Path.home())
+        def limpa(t: str) -> str:
+            return t.replace(home, "~")
+        linhas = [
+            "Relatório Vaga-Lumes",
+            f"Sistema: {platform.system()} {platform.release()} ({platform.machine()})",
+            f"Memória: {files.total_ram_gb()} GB",
+            f"Java: {self.cfg.get('java_path') or 'automático'}",
+            f"Versão do Python: {platform.python_version()}",
+        ]
+        erro = Path(self.cfg["game_dir"]) / "erro.txt"
+        if erro.exists():
+            linhas += ["", "--- erro.txt (fim) ---", limpa(erro.read_text(encoding="utf-8", errors="replace")[-1200:])]
+        log = Path(self.cfg["game_dir"]) / "logs" / "latest.log"
+        if log.exists():
+            linhas += ["", "--- latest.log (últimas linhas) ---", limpa("\n".join(log.read_text(encoding="utf-8", errors="replace").splitlines()[-25:]))]
+        return "\n".join(linhas)[:1900]
+
+    def enviar_relatorio(self, texto: str) -> dict:
+        """Envia SÓ quando a pessoa clicou em enviar e viu o texto. Destino vem da config."""
+        url = (self.cfg.get("report_url") or "").strip()
+        if not url:
+            return {"ok": False, "motivo": "Envio de relatório ainda não está configurado."}
+        import json, urllib.request
+        body = json.dumps({"content": (texto or "")[:1900]}).encode("utf-8")
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "User-Agent": "VagaLumes-Launcher"})
+        try:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                return {"ok": 200 <= r.status < 300}
+        except Exception as e:
+            return {"ok": False, "motivo": f"Não deu pra enviar: {type(e).__name__}"}
+
     def aceitar_termo(self, texto: str) -> dict:
         """Só aceita se a pessoa digitou exatamente 'li e aceito'."""
         if (texto or "").strip().lower() != "li e aceito":
