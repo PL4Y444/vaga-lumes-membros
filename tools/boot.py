@@ -25,13 +25,17 @@ def instalar():
     payload = os.path.join(sys._MEIPASS, "payload")   # pasta do launcher (onedir) embutida no instalador
     # launcher aberto trava os arquivos: fecha antes de reinstalar
     subprocess.run(["taskkill", "/f", "/im", "Vaga-Lumes.exe"], capture_output=True, creationflags=0x08000000)
-    time.sleep(1.5)
+    # qualquer processo rodando de dentro da pasta instalada (python/pythonw do launcher) trava os .dll/.pyd
+    ps = (f"Get-Process | Where-Object {{ $_.Path -and $_.Path.StartsWith('{DEST}', 'OrdinalIgnoreCase') }}"
+          " | Stop-Process -Force -ErrorAction SilentlyContinue")
+    subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, creationflags=0x08000000)
+    time.sleep(3)
     def copiar(a, b):
-        for _ in range(5):
+        for _ in range(20):
             try:
                 return shutil.copy2(a, b)
             except PermissionError:
-                time.sleep(1)
+                time.sleep(2)
         if not os.path.exists(b):
             raise PermissionError(f"arquivo em uso: {b}")
     shutil.copytree(payload, DEST, dirs_exist_ok=True, copy_function=copiar)
