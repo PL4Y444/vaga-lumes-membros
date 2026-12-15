@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-14 20:09",
+ "versao": "2026-12-14 21:58",
  "app": [
   {
    "path": "main.py",
@@ -400,8 +400,8 @@
   },
   {
    "path": "mods/vagalumes_menu-1.0.0.jar",
-   "sha1": "81cdc9407407572695fabb24ceb33ee417a244cd",
-   "size": 7518597
+   "sha1": "1db261d5065dfdc4f935a5d791a3212fdc1655ae",
+   "size": 7519020
   },
   {
    "path": "mods/voicechat-neoforge-1.21.1-2.6.22.jar",
