@@ -3,8 +3,8 @@
  "app": [
   {
    "path": "main.py",
-   "sha1": "708b83004a57626e205b6a9217dbb62701165e11",
-   "size": 12276
+   "sha1": "41488e554f5ae946edbd4ef3c53e2227bc901054",
+   "size": 12371
   },
   {
    "path": "requirements.txt",
@@ -38,8 +38,8 @@
   },
   {
    "path": "launcher/game.py",
-   "sha1": "568a974517a864519ba6a61b581d78ebf2639070",
-   "size": 15434
+   "sha1": "57a1e45d193d56eedf411bc78e91a96a45e7b6c6",
+   "size": 15493
   },
   {
    "path": "launcher/remoto.py",

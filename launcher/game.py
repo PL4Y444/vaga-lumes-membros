@@ -354,5 +354,6 @@ def launch(game: Path, java: str, cfg: dict, progress) -> subprocess.Popen:
     argfile = logs / "launcher-args.txt"
     argfile.write_text("\n".join('"' + a.replace("\\", "\\\\").replace('"', '\\"') + '"' for a in cmd[1:]),
                        encoding="utf-8")
-    extra = {"creationflags": 0x08000000} if platform.system() == "Windows" else {"start_new_session": True}
+    extra = ({"creationflags": 0x08000000 | 0x00000200} if platform.system() == "Windows"  # sem janela + grupo próprio
+             else {"start_new_session": True})
     return subprocess.Popen([cmd[0], f"@{argfile}"], cwd=game, stdout=out, stderr=subprocess.STDOUT, **extra)

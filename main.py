@@ -1,4 +1,5 @@
 """Vaga-Lumes launcher: janela desktop (pywebview) + API Python usada pela interface."""
+import os
 import base64
 import json
 import re
@@ -299,6 +300,7 @@ def main():
         easy_drag=False,
     )
     webview.start(debug=False, gui="edgechromium" if sys.platform == "win32" else None)
+    os._exit(0)  # fechou a janela: encerra o processo de vez (o jogo segue rodando)
 
 
 if __name__ == "__main__":
