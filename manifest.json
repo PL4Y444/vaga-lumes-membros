@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-14 22:32",
+ "versao": "2026-12-14 22:51",
  "app": [
   {
    "path": "main.py",
@@ -38,8 +38,8 @@
   },
   {
    "path": "launcher/game.py",
-   "sha1": "7f37a1a65634e2c875231494a5e7108be05b1e97",
-   "size": 13538
+   "sha1": "daec3788624fbcc38d0a3e5dae7709a3438ca642",
+   "size": 14042
   },
   {
    "path": "launcher/remoto.py",
@@ -1225,8 +1225,8 @@
   },
   {
    "path": "config/magic_coins-client.toml",
-   "sha1": "71a9c6a28c6bfafde83cbbff401c15102e398a9c",
-   "size": 2077
+   "sha1": "5217faf2a351c3d42e21d0e90103c171e5ab12ab",
+   "size": 2085
   },
   {
    "path": "config/magic_coins-server.toml",

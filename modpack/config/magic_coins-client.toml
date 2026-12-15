@@ -3,7 +3,7 @@
 	#Tips: 80 for align for right side
 	# Default: 0
 	# Range: > -2147483648
-	xCollectCoins = 0
+	xCollectCoins = -24
 	#Y position for coin button
 	# Default: 0
 	# Range: > -2147483648
@@ -17,7 +17,7 @@
 	#X position of silver button
 	# Default: 0
 	# Range: -750 ~ 750
-	xSilverButton = 0
+	xSilverButton = -24
 	#Y position of silver button
 	# Default: 0
 	# Range: -750 ~ 750
@@ -29,7 +29,7 @@
 	#X position of gold button
 	# Default: 0
 	# Range: -750 ~ 750
-	xGoldButton = 0
+	xGoldButton = -24
 	#Y position of gold button
 	# Default: 0
 	# Range: -750 ~ 750
@@ -41,7 +41,7 @@
 	#X position of crystal button
 	# Default: 0
 	# Range: -750 ~ 750
-	xCrystalButton = 0
+	xCrystalButton = -24
 	#Y position of crystal button
 	# Default: 0
 	# Range: -750 ~ 750

@@ -72,8 +72,21 @@ def offline_uuid(name: str) -> str:
 
 
 # ---------------------------------------------------------------- instalação
+def _jar_ok(p: Path) -> bool:
+    import zipfile
+    try:
+        with zipfile.ZipFile(p) as z:
+            return z.testzip() is None
+    except Exception:
+        return False
+
+
 def installed(game: Path) -> bool:
-    return (game / "versions" / VERSION_ID / f"{VERSION_ID}.json").exists()
+    """Instalado = json da versão + jars do NeoForge inteiros (instalação cortada no meio quebra o jogo)."""
+    if not (game / "versions" / VERSION_ID / f"{VERSION_ID}.json").exists():
+        return False
+    pasta = game / "libraries" / "net" / "neoforged" / "neoforge" / NEOFORGE_VERSION
+    return all(_jar_ok(pasta / f"neoforge-{NEOFORGE_VERSION}-{t}.jar") for t in ("universal", "client"))
 
 
 def install_neoforge(game: Path, java: str, progress) -> None:
@@ -84,7 +97,7 @@ def install_neoforge(game: Path, java: str, progress) -> None:
     if not prof.exists():
         prof.write_text('{"profiles": {}}', encoding="utf-8")
     inst = game / ".cache" / f"neoforge-{NEOFORGE_VERSION}-installer.jar"
-    if not inst.exists():
+    if not _jar_ok(inst):
         progress(3, "Baixando o NeoForge")
         _download(INSTALLER_URL, inst)
     progress(5, "Instalando o NeoForge (só na primeira vez, demora alguns minutos)")
