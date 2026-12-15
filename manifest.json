@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-15 18:33",
+ "versao": "2026-12-15 18:39",
  "app": [
   {
    "path": "main.py",
@@ -48,8 +48,8 @@
   },
   {
    "path": "ui/index.html",
-   "sha1": "7f50cbd4a0412bd9448268b85ab003f31ffd9eba",
-   "size": 68108
+   "sha1": "edc43957b1745497175709adcba01d3683d518e7",
+   "size": 68107
   },
   {
    "path": "assets/fundo.webp",
