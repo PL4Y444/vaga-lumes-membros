@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-15 11:49",
+ "versao": "2026-12-15 12:50",
  "app": [
   {
    "path": "main.py",
@@ -169,6 +169,11 @@
    "size": 3160490
   },
   {
+   "path": "mods/HandsOnExtras-1.0.5-NeoForge-1.21.1.jar",
+   "sha1": "4c9fca7e5d9acf59fb91d3ed4bf749022c6f017f",
+   "size": 1055685
+  },
+  {
    "path": "mods/ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
    "sha1": "f991166f7c82b493481c876e3c83c9fac4159671",
    "size": 368896
@@ -182,6 +187,11 @@
    "path": "mods/OctoLib-NEOFORGE-0.6.3.3+1.21.jar",
    "sha1": "13f9804713b57daf4b1f3a519dabd3225c51ef67",
    "size": 546125
+  },
+  {
+   "path": "mods/Patchouli-1.21.1-93-NEOFORGE.jar",
+   "sha1": "5413bb9b8fc35ebe46b06b48bf9afafbd8471140",
+   "size": 646777
   },
   {
    "path": "mods/Searchables-neoforge-1.21.1-1.0.2.jar",
@@ -214,6 +224,11 @@
    "size": 12478474
   },
   {
+   "path": "mods/additional_rpg_jewelry-neoforge-2.4.0+1.21.1.jar",
+   "sha1": "6b9e7cacb13dcbc0b0d8475ada71bd7d6277590b",
+   "size": 271165
+  },
+  {
    "path": "mods/alexsmobs-2.3.0-neoforge+1.21.1.jar",
    "sha1": "334e83466ebbe1f9261cbe0a313066142c283472",
    "size": 27476475
@@ -224,14 +239,34 @@
    "size": 75804
   },
   {
+   "path": "mods/archers-neoforge-3.1.3+1.21.1.jar",
+   "sha1": "75164980b2e88b5a1f1fffb7fdcffb51d2f7d8a4",
+   "size": 903289
+  },
+  {
+   "path": "mods/archers_expansion-neoforge-2.2.2-1.21.1.jar",
+   "sha1": "cb4a36e1495a08754d30576a2a53cda4c5aa0765",
+   "size": 1022189
+  },
+  {
    "path": "mods/architectury-13.0.12-neoforge.jar",
    "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
    "size": 584731
   },
   {
+   "path": "mods/armor_model_api-neoforge-1.1.0+1.21.1.jar",
+   "sha1": "616a2e4578b4b41af2752459fd12b970fa4809c6",
+   "size": 91856
+  },
+  {
    "path": "mods/ars_nouveau-1.21.1-5.14.0.jar",
    "sha1": "34172009aa3bdef9449e863c4223fdbe947a891d",
    "size": 19964709
+  },
+  {
+   "path": "mods/arsenal-neoforge-1.5.0+1.21.1.jar",
+   "sha1": "60a4017c070443fe2e18b3c7cfe0385923696346",
+   "size": 1224482
   },
   {
    "path": "mods/artifacts-neoforge-13.2.5.jar",
@@ -249,9 +284,24 @@
    "size": 786009
   },
   {
+   "path": "mods/bards_rpg-neoforge-1.2.2-1.21.1.jar",
+   "sha1": "4ab96b75a2e439bf4137967bed74855cc6bb24c8",
+   "size": 9708670
+  },
+  {
+   "path": "mods/berserker_rpg-neoforge-3.2.1-1.21.1.jar",
+   "sha1": "edfba930c853c4b6ee234a62ef14ce0dcc8743e6",
+   "size": 626797
+  },
+  {
    "path": "mods/bettercombat-neoforge-2.4.0+1.21.1.jar",
    "sha1": "bacbc8c86671663e9998b141c5732250c1f4d4fb",
    "size": 1045389
+  },
+  {
+   "path": "mods/bundle-api-neoforge-1.1.0.jar",
+   "sha1": "49ea32e2872c9738363eb76a97ce0553bd2ff756",
+   "size": 64124
   },
   {
    "path": "mods/caelus-neoforge-7.0.1+1.21.1.jar",
@@ -329,6 +379,11 @@
    "size": 215883
   },
   {
+   "path": "mods/elemental_wizards_rpg-neoforge-3.2.3-1.21.1.jar",
+   "sha1": "24e779249d2cfc4d2cfa02c29ee84d649f4be080",
+   "size": 1388214
+  },
+  {
    "path": "mods/elytraslot-neoforge-9.0.2+1.21.1.jar",
    "sha1": "8ac6cf959fe66399aa7e86b6e6f933e07d155b7e",
    "size": 65086
@@ -369,6 +424,11 @@
    "size": 121559
   },
   {
+   "path": "mods/forcemaster_rpg-neoforge-3.2.1-1.21.1.jar",
+   "sha1": "509c7cd8f5e9992539866c9131e3eebc79c2199b",
+   "size": 677070
+  },
+  {
    "path": "mods/forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar",
    "sha1": "1fe1ca9f440cd30c86186e42505694b70ececc11",
    "size": 5612888
@@ -394,9 +454,19 @@
    "size": 187227
   },
   {
+   "path": "mods/hands-on-alchemy-neoforge-mc1.21.1-1.1.0.jar",
+   "sha1": "3f31e5dfd5cad6f33b748b3cbc611023d1336187",
+   "size": 536731
+  },
+  {
    "path": "mods/handson_delight-neoforge-1.21.1-1.10.0.jar",
    "sha1": "7dc819842d54accc46e2d50a3a14c987bf1cded4",
    "size": 2200304
+  },
+  {
+   "path": "mods/handson_fishing-neoforge-1.21.1-1.1.6.jar",
+   "sha1": "729e3b25cb1b987a9f5b53fdead3d1cfd9c982b9",
+   "size": 1360908
   },
   {
    "path": "mods/handson_letsdo-neoforge-1.21.1-1.3.4.jar",
@@ -407,6 +477,11 @@
    "path": "mods/handson_vanilla-neoforge-1.21.1-1.4.1.jar",
    "sha1": "47f10e15f2fccd3ab698d48ad8376c8c8ff90cd8",
    "size": 878008
+  },
+  {
+   "path": "mods/handsonpenchant-neoforge-1.21.1-1.0.jar",
+   "sha1": "5be25507f1951734021189e98eec3c94940c1b39",
+   "size": 19747
   },
   {
    "path": "mods/iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
@@ -424,9 +499,19 @@
    "size": 13900016
   },
   {
+   "path": "mods/item_descriptions-2.8.0+1.21.1-neoforge.jar",
+   "sha1": "fd8df1a7398539d66ecbcf406d22b8408d2d4808",
+   "size": 579297
+  },
+  {
    "path": "mods/jamlib-neoforge-1.3.6+1.21.1.jar",
    "sha1": "0e422dd29b3f82eaf2a450a0370ace82b8d00f82",
    "size": 188553
+  },
+  {
+   "path": "mods/jewelry-neoforge-2.5.1+1.21.1.jar",
+   "sha1": "b284c9b53ada2912ed49728d7e6846f8d2f89b1f",
+   "size": 628210
   },
   {
    "path": "mods/kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar",
@@ -494,9 +579,24 @@
    "size": 36042925
   },
   {
+   "path": "mods/mrpg-lib-neoforge-2.8.4-1.21.1.jar",
+   "sha1": "2b54a029df1a7f4a20e4e66c5e7e115761ff93e6",
+   "size": 2477840
+  },
+  {
    "path": "mods/neobackslot-neoforge-1.21.1-1.1.1.jar",
    "sha1": "f3e44608be278d31e9f3042d309484a6c1939bf7",
    "size": 167090
+  },
+  {
+   "path": "mods/paladins-neoforge-3.1.3+1.21.1.jar",
+   "sha1": "0491f4e5c30c15c1aba0a82055ea60ff3b9805e1",
+   "size": 3115770
+  },
+  {
+   "path": "mods/penchant-neoforge-1.21.1-1.9.1.jar",
+   "sha1": "571a812d8414eafb830fac85d04c70fbef5ec877",
+   "size": 1420430
   },
   {
    "path": "mods/player-animation-lib-forge-2.0.4+1.21.1.jar",
@@ -512,6 +612,11 @@
    "path": "mods/questline-1.0.9.jar",
    "sha1": "0ef2757b744ea366e4f8b527c023e49f58fae26f",
    "size": 222378
+  },
+  {
+   "path": "mods/ranged_weapon_api-neoforge-3.0.0+1.21.1.jar",
+   "sha1": "74a47fd693e7eb45d9fc0fe8e9058c5d02e610b2",
+   "size": 163099
   },
   {
    "path": "mods/rarcompat-1.21-0.9.7.jar",
@@ -534,9 +639,19 @@
    "size": 288106
   },
   {
+   "path": "mods/rogues-neoforge-3.1.3+1.21.1.jar",
+   "sha1": "3d1071bc13298dba6142b7c39395e9bb73cca100",
+   "size": 1751945
+  },
+  {
    "path": "mods/sg_economy-1.0.5.jar",
    "sha1": "c27566c8307fe7f2d111fb2ec0da8b1b6b7d4f8b",
    "size": 55580
+  },
+  {
+   "path": "mods/shield_api-neoforge-2.2.0.jar",
+   "sha1": "dfbb73a2a92bac5c06f6b0a747a6660a3e04ed0b",
+   "size": 45428
   },
   {
    "path": "mods/simplyswords-neoforge-1.70.2-1.21.1.jar",
@@ -569,6 +684,21 @@
    "size": 244644
   },
   {
+   "path": "mods/spell_engine-neoforge-1.10.9+1.21.1.jar",
+   "sha1": "ca6deb6ee834f53b05bc09822ad706199c810da6",
+   "size": 4629624
+  },
+  {
+   "path": "mods/spell_power-neoforge-1.6.0+1.21.1.jar",
+   "sha1": "29a1f6bf29db1868b3b22f3a8cf287b26a429ab2",
+   "size": 222955
+  },
+  {
+   "path": "mods/structure_pool_api-neoforge-1.2.1+1.21.1.jar",
+   "sha1": "5150191b29de8462705e5aa715c2554a5744dc7b",
+   "size": 140459
+  },
+  {
    "path": "mods/tectonic-3.0.28-neoforge-21.1.jar",
    "sha1": "db15156eec4320c2997c4dd4948119472de01224",
    "size": 451757
@@ -589,6 +719,11 @@
    "size": 12332159
   },
   {
+   "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",
+   "sha1": "58204c60c8f8b983dcb184b6104193ebf488b79f",
+   "size": 353558
+  },
+  {
    "path": "mods/voicechat-neoforge-1.21.1-2.6.22.jar",
    "sha1": "3b2001d8df61fe6dc03dcd5f5cd4a8f49821feb0",
    "size": 4918442
@@ -607,6 +742,21 @@
    "path": "mods/where_winds_blow-2.1.0.jar",
    "sha1": "952e0582d8bc640630b99ca33a96b2204d7d4626",
    "size": 2257734
+  },
+  {
+   "path": "mods/wishlist-0.1.1-neoforge1.21.1.jar",
+   "sha1": "190ac50b1abbda2ac95c5247179d44e43a28fdc0",
+   "size": 533861
+  },
+  {
+   "path": "mods/wizards-neoforge-3.1.3+1.21.1.jar",
+   "sha1": "be5513169318245e03a21a6e769ce347a4669bf4",
+   "size": 4519814
+  },
+  {
+   "path": "mods/worldedit-mod-7.3.8.jar",
+   "sha1": "924fe181a29bd66be6783f6d589968ab0ee02250",
+   "size": 6222854
   },
   {
    "path": "mods/yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",
