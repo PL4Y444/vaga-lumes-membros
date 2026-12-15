@@ -1082,11 +1082,13 @@ $('rel-abrir').onclick = async () => {
 };
 $('rel-cancelar').onclick = () => { $('rel').style.display = 'none'; };
 $('rel-enviar').onclick = async () => {
+  if (window._relEnviando) return; window._relEnviando = true; $('rel-enviar').disabled = true;
   $('rel-msg').textContent = 'Enviando...';
   const desc = $('rel-desc').value.trim();
   const corpo = (desc ? 'Descrição: ' + desc + '\n\n' : '') + $('rel-texto').textContent;
   const r = await api().enviar_relatorio(corpo);
   $('rel-msg').textContent = r.ok ? 'Relatório enviado. Obrigado!' : (r.motivo || 'Falhou ao enviar.');
+  window._relEnviando = false; $('rel-enviar').disabled = false;
 };
 </script>
 </body>
