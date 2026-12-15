@@ -30,6 +30,7 @@ DEFAULTS = {
     "width": 1920,
     "height": 1080,
     "fullscreen": False,
+    "termo_aceito": "",            # preenchido quando o jogador digita "li e aceito" no termo
     "close_on_launch": True,
     "optional": {"shaders": True, "minimap": True, "voicechat": True},
     "accounts": [{"name": "Jogador", "type": "offline"}],
@@ -83,6 +84,15 @@ class Api:
         return Path(self.cfg["source_dir"]), Path(self.cfg["game_dir"])
 
     # ------------------------------------------------------------ estado
+    def aceitar_termo(self, texto: str) -> dict:
+        """Só aceita se a pessoa digitou exatamente 'li e aceito'."""
+        if (texto or "").strip().lower() != "li e aceito":
+            return {"ok": False}
+        import datetime
+        self.cfg["termo_aceito"] = "v1 " + datetime.date.today().isoformat()
+        self._save()
+        return {"ok": True}
+
     def get_state(self) -> dict:
         """Só o que é instantâneo: a janela aparece pronta. Rede/arquivos vêm em server_status/check_state."""
         self._ajusta_ram()
