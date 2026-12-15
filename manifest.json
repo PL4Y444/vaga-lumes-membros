@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-15 01:38",
+ "versao": "2026-12-15 01:42",
  "app": [
   {
    "path": "main.py",
@@ -267,11 +267,6 @@
    "path": "mods/cpm-svc-compat-1.3.2.jar",
    "sha1": "8461351bc6ca9b5bd3d9853f0708e899928f9933",
    "size": 27257
-  },
-  {
-   "path": "mods/cpm_animator_utils-neoforge-1.1.0.jar",
-   "sha1": "6d40c767747996aab69fc24f62810aca399f60bc",
-   "size": 36333
   },
   {
    "path": "mods/create-1.21.1-6.0.10.jar",
