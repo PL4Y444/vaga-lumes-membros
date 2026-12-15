@@ -23,7 +23,18 @@ def atalho(lnk):
 
 def instalar():
     payload = os.path.join(sys._MEIPASS, "payload")   # pasta do launcher (onedir) embutida no instalador
-    shutil.copytree(payload, DEST, dirs_exist_ok=True)
+    # launcher aberto trava os arquivos: fecha antes de reinstalar
+    subprocess.run(["taskkill", "/f", "/im", "Vaga-Lumes.exe"], capture_output=True, creationflags=0x08000000)
+    time.sleep(1.5)
+    def copiar(a, b):
+        for _ in range(5):
+            try:
+                return shutil.copy2(a, b)
+            except PermissionError:
+                time.sleep(1)
+        if not os.path.exists(b):
+            raise PermissionError(f"arquivo em uso: {b}")
+    shutil.copytree(payload, DEST, dirs_exist_ok=True, copy_function=copiar)
     src = os.path.join(DEST, "_internal", "app")
     for raiz, _, arqs in os.walk(src):
         rel = os.path.relpath(raiz, src)

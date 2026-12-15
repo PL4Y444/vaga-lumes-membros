@@ -34,6 +34,11 @@ jobs:
           Get-Content "$env:LOCALAPPDATA\Vaga-Lumes\erro.txt" -ErrorAction SilentlyContinue
           Get-Process Vaga-Lumes | Select-Object Id,MainWindowTitle
           if (-not (Get-Process Vaga-Lumes -ErrorAction SilentlyContinue)) { exit 1 }
+          Start-Process dist\Instalar-Vaga-Lumes.exe
+          Start-Sleep 40
+          if (Get-Process Instalar-Vaga-Lumes -ErrorAction SilentlyContinue) { "REINSTALAR TRAVOU"; exit 1 }
+          if (-not (Get-Process Vaga-Lumes -ErrorAction SilentlyContinue)) { "NAO REABRIU"; exit 1 }
+          "reinstalar ok"
       - name: print
         if: always()
         shell: pwsh
