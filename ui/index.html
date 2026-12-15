@@ -578,7 +578,7 @@ function renderConfig() {
             <button class="btn" id="b-java-pick">Escolher...</button>
           </div>
           <div id="java-lista" style="margin-top:8px"><button class="btn sec" id="b-java-det">Detectar Java instalado</button></div>
-          <div class="nota">O Minecraft 1.21.1 precisa do Java 21 ou mais novo.</div>
+          <div class="nota">O Minecraft 1.21.1 precisa do Java 21. No automático, o launcher usa só o 21 (baixa se não tiver).</div>
         </div>
         <div class="campo-l"><label>Memória mínima: <b id="t-min">${c.ram_min_gb} GB</b></label>
           <input type="range" id="f-min" min="1" max="${maxRam}" value="${c.ram_min_gb}"></div>
@@ -655,7 +655,7 @@ function renderConfig() {
     const lista = await api().detect_java();
     $('java-lista').innerHTML = lista.length ? lista.map(j => `
       <div class="java-item" data-path="${esc(j.path)}">${esc(j.path)}
-        <small class="${j.version && j.version >= 21 ? '' : 'ruim'}">Java ${j.version ?? '?'}</small></div>`).join('')
+        <small class="${j.version === 21 ? '' : 'ruim'}">Java ${j.version ?? '?'}</small></div>`).join('')
       : '<span class="nota">Nenhum Java encontrado. Use "Escolher...".</span>';
     $('java-lista').querySelectorAll('.java-item').forEach(el => el.onclick = async () => {
       await salvar({ java_path: el.dataset.path }); $('f-java').value = el.dataset.path; toast('Java selecionado');

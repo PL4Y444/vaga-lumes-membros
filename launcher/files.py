@@ -55,6 +55,14 @@ def detect_java() -> list[dict]:
     return [{"path": p, "version": java_version(p)} for p in _java_candidates()]
 
 
+def escolher_java(lista: list[dict]) -> str | None:
+    """Modo automático: aceita SÓ o Java 21 exato (NeoForge 1.21.1 não roda no 22+)."""
+    for j in lista:
+        if j.get("version") == 21:
+            return j["path"]
+    return None
+
+
 # ---------------------------------------------------------------- modpack
 def _sha1(path: Path) -> str:
     h = hashlib.sha1()

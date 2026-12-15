@@ -1,10 +1,10 @@
 {
- "versao": "2026-12-15 19:07",
+ "versao": "2026-12-15 19:12",
  "app": [
   {
    "path": "main.py",
-   "sha1": "328b132edbb630a07ca86adfee8147229ba0cef9",
-   "size": 25784
+   "sha1": "684b76f1c08055cd59099e42fa4a7d1f63a85016",
+   "size": 25885
   },
   {
    "path": "requirements.txt",
@@ -33,8 +33,8 @@
   },
   {
    "path": "launcher/files.py",
-   "sha1": "595717945a436f47f25234d2cb0250260904fbf4",
-   "size": 7081
+   "sha1": "18601e5a2141fb2cf5ae390ff46127846c18fc84",
+   "size": 7326
   },
   {
    "path": "launcher/game.py",
@@ -48,8 +48,8 @@
   },
   {
    "path": "ui/index.html",
-   "sha1": "a17b49d1ed3a210f5f5d83c7c84f668a84bb0ffb",
-   "size": 71362
+   "sha1": "4aa83f2e8fb658353a877adb2345eae0f17e16f7",
+   "size": 71400
   },
   {
    "path": "assets/fundo.webp",

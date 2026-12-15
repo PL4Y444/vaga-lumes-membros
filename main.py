@@ -444,17 +444,19 @@ class Api:
         return self._run(job)
 
     def _java(self, game: Path) -> str:
-        """Java escolhido, ou o melhor encontrado (prefere o 21, que é o do Minecraft 1.21.1)."""
+        """Java 21 (exato, exigido pelo Minecraft 1.21.1). Config preenchido é respeitado; automático só usa o 21."""
         if self.cfg["java_path"]:
             ver = files.java_version(self.cfg["java_path"])
-            if ver is None or ver < 21:
-                raise RuntimeError(f"O Java escolhido é o {ver}. O Minecraft 1.21.1 precisa do Java 21.")
+            if ver is None:
+                raise RuntimeError("Não consegui rodar o Java escolhido. Troque em Java & Desempenho.")
+            aviso = "" if ver == 21 else " (aviso: o Minecraft 1.21.1 foi feito pro Java 21)"
+            self._progress(1, f"Usando Java {ver}{aviso}")
             return self.cfg["java_path"]
-        lista = [j for j in files.detect_java() if j["version"] and j["version"] >= 21]
-        if not lista:
+        achado = files.escolher_java(files.detect_java())
+        if achado is None:
             return game_mod.download_java(game, self._progress)
-        lista.sort(key=lambda j: (j["version"] != 21, j["version"]))
-        return lista[0]["path"]
+        self._progress(1, "Usando Java 21")
+        return achado
 
 
 def build_html() -> str:

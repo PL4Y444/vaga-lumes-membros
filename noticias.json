@@ -1,5 +1,13 @@
 [
  {
+  "data": "15/12/2026 19:12",
+  "titulo": "Atualização 15/12",
+  "itens": [
+   "Java: automático usa só Java 21 (corrige jogo que não abria com Java 25).",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "15/12/2026 19:07",
   "titulo": "Atualização 15/12",
   "itens": [
@@ -144,13 +152,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Mods novos: Carry On, CloudWorks API, Diet - AppleSeed Edition, Faewulf's Lib, Piggyback"
-  ]
- },
- {
-  "data": "15/12/2026 16:31",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Mods novos: Fast Suite, Fast Workbench, FastFurnace, Placebo"
   ]
  }
 ]
