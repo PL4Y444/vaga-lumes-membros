@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-15 12:59",
+ "versao": "2026-12-15 13:15",
  "app": [
   {
    "path": "main.py",
@@ -582,6 +582,11 @@
    "path": "mods/rightclickharvest-neoforge-4.7.2-1.21.1.jar",
    "sha1": "e3a13ebe2468dd0cfd8485a57287ee8b1db725eb",
    "size": 288106
+  },
+  {
+   "path": "mods/runes-neoforge-1.3.2+1.21.1.jar",
+   "sha1": "9eb165234592574db6d57cc6deb6d252f822e53e",
+   "size": 329875
   },
   {
    "path": "mods/sg_economy-1.0.5.jar",
