@@ -1,5 +1,13 @@
 [
  {
+  "data": "15/12/2026 20:00",
+  "titulo": "Atualização 15/12",
+  "itens": [
+   "Corrige jogo fechando ao abrir (flag experimental do Java)",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "15/12/2026 19:56",
   "titulo": "Atualização 15/12",
   "itens": [
@@ -144,14 +152,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Relatório de erro: limite de 1 a cada 5 min e 3 por dia.",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 18:22",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Relatório de erro ligado: você vê o texto antes e só envia se clicar.",
    "Launcher/tela inicial atualizados"
   ]
  }

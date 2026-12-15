@@ -573,7 +573,7 @@ function renderConfig() {
       <div class="cfg-sec" id="sec-java">
         <div class="campo-l"><label>Executável do Java</label>
           <div class="linha-f">
-            <input class="inp" id="f-java" value="${esc(c.java_path)}" placeholder="Automático (detectar sozinho)" readonly>
+            <input class="inp" id="f-java" value="${esc(c.java_path)}" placeholder="Java 21 próprio do launcher (fixo)" readonly>
             <button class="btn sec" id="b-java-auto">Automático</button>
             <button class="btn" id="b-java-pick">Escolher...</button>
           </div>
@@ -1088,7 +1088,7 @@ window.addEventListener('pywebviewready', recarregar);
     <ol>
       <li>O launcher <b>não coleta nada do seu PC sozinho</b> e não envia dados em segundo plano.</li>
       <li>Informações só são enviadas se você clicar em <b>"Enviar relatório de erro"</b>, e você vê o conteúdo antes de enviar.</li>
-      <li>O relatório tem: versão do launcher, sistema operacional, memória RAM, versão do Java e o texto do erro. <b>Não tem</b> nome real, e-mail, IP nem arquivos pessoais.</li>
+      <li>O relatório tem: versão do launcher, sistema operacional, memória RAM, versão do Java e as linhas de <b>erro e aviso</b> do log do jogo. <b>Não tem</b> chat, nome de jogador, IP, coordenadas, e-mail nem arquivos pessoais (caminhos com o nome do usuário viram <code>~</code>).</li>
       <li>Você pode recusar. O jogo funciona normalmente.</li>
       <li>Os relatórios servem só para corrigir problemas do launcher e do servidor.</li>
     </ol>

@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-15 19:55",
+ "versao": "2026-12-15 20:00",
  "app": [
   {
    "path": "main.py",
@@ -38,8 +38,8 @@
   },
   {
    "path": "launcher/game.py",
-   "sha1": "6404888bc6eb61ba08ce9e6f27d187ff15d39923",
-   "size": 16610
+   "sha1": "d9333a11cacd69ec7e820f6a95212edf50624459",
+   "size": 16824
   },
   {
    "path": "launcher/remoto.py",

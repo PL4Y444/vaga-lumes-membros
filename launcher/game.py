@@ -325,7 +325,9 @@ def build_command(game: Path, version: dict, java: str, cfg: dict) -> list[str]:
     cmd = [java, f"-Xms{int(cfg.get('ram_min_gb', 2))}G", f"-Xmx{int(cfg.get('ram_gb', 4))}G",
            f"-Dvagalumes.edicao={EDICAO}"]
     # personagem (nome/espécie/história) agora é criado dentro do servidor, na 1ª entrada
-    cmd += shlex.split(cfg.get("jvm_args", "") or "")
+    # G1NewSizePercent & cia são experimentais: o unlock tem que vir ANTES (config salva antiga não tem)
+    cmd.append("-XX:+UnlockExperimentalVMOptions")
+    cmd += [a for a in shlex.split(cfg.get("jvm_args", "") or "") if a != "-XX:+UnlockExperimentalVMOptions"]
     cmd += expand(version["arguments"]["jvm"])
     cmd.append(version["mainClass"])
     cmd += expand(version["arguments"]["game"])
