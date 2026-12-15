@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-15 13:17",
+ "versao": "2026-12-15 13:33",
  "app": [
   {
    "path": "main.py",
@@ -132,6 +132,11 @@
    "path": "mods/AmbientSounds_NEOFORGE_v6.3.12_mc1.21.1.jar",
    "sha1": "a42d4acc12584c8c3ffffcf02c9c4cc32bc60c6e",
    "size": 84815916
+  },
+  {
+   "path": "mods/Clumps-neoforge-1.21.1-19.0.0.1.jar",
+   "sha1": "fa2576297c7bd12b28aa7070e8141792bd66da4c",
+   "size": 18382
   },
   {
    "path": "mods/ColdSweat-2.4.5.jar",
@@ -379,6 +384,11 @@
    "size": 215883
   },
   {
+   "path": "mods/dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar",
+   "sha1": "35b17e95b2b65930116ccc83e0cc358ac1bfcf9e",
+   "size": 220193
+  },
+  {
    "path": "mods/elemental_wizards_rpg-neoforge-3.2.3-1.21.1.jar",
    "sha1": "24e779249d2cfc4d2cfa02c29ee84d649f4be080",
    "size": 1388214
@@ -589,6 +599,11 @@
    "size": 167090
   },
   {
+   "path": "mods/noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+   "sha1": "1bea6b61378ba80f038256c4345d9ff3b67928c4",
+   "size": 60296
+  },
+  {
    "path": "mods/paladins-neoforge-3.1.3+1.21.1.jar",
    "sha1": "0491f4e5c30c15c1aba0a82055ea60ff3b9805e1",
    "size": 3115770
@@ -622,6 +637,11 @@
    "path": "mods/rarcompat-1.21-0.9.7.jar",
    "sha1": "55c301ea622fc5a613531715c99b7d1d66f2e1d6",
    "size": 451470
+  },
+  {
+   "path": "mods/reeses-sodium-options-neoforge-2.2.9+mc1.21.1.jar",
+   "sha1": "baa73ea3ddfce10072d1a5f6aea91b23aa207e90",
+   "size": 266884
   },
   {
    "path": "mods/relics-1.21.1-0.10.7.8.jar",
@@ -667,6 +687,11 @@
    "path": "mods/skinlayers3d-neoforge-1.12.0-mc1.21.1.jar",
    "sha1": "622a10b253360e032aacfc8fef2cab161547b737",
    "size": 1905793
+  },
+  {
+   "path": "mods/sodium-extra-neoforge-0.9.7+mc1.21.1.jar",
+   "sha1": "0aec371cd06c476d8983ef9111ef0ae6a35a2c71",
+   "size": 483383
   },
   {
    "path": "mods/sodium-neoforge-0.8.15+mc1.21.1.jar",
@@ -1515,8 +1540,8 @@
   },
   {
    "path": "config/iris.properties",
-   "sha1": "a631355cf43372758173ee7a2c6a1d01b6c03aee",
-   "size": 296
+   "sha1": "b1b199cee2a397a34f84d51daace992ac8ba00cc",
+   "size": 280
   },
   {
    "path": "config/irons_spellbooks-client.toml",
