@@ -23,8 +23,7 @@
   .tela { position: absolute; left: 50%; top: 50%; width: 1344px; height: 756px; margin: -378px 0 0 -672px;
     transform: scale(var(--s, 1)); transform-origin: 50% 50%; background: #0d0616 url('../assets/roxo-fundo.webp') 0 0 / 100% 100% no-repeat; }
   /* tela cheia: a arte (1344x756) escala para caber na tela, centralizada; --vw segue o tamanho da arte */
-  :root { --vw: 100vw; --s: 1; }
-  body.tela-cheia { --vw: 1344px; }
+  :root { --vw: 1344px; --s: 1; }
   .p { position: absolute; left: calc(var(--x) * 100% / 1672); top: calc(var(--y) * 100% / 941);
     width: calc(var(--w) * 100% / 1672); height: calc(var(--h) * 100% / 941); }
   .fs { font-size: calc(var(--f) * var(--vw) / 1672); }
@@ -402,6 +401,7 @@ function toast(msg) {
 async function recarregar() {
   const velho = S;
   S = await api().get_state();
+  document.body.classList.toggle('tela-cheia', !!S.cfg.fullscreen);
   if (velho) { S.server = velho.server; S.check = velho.check; S.optional = velho.optional; S.appUpdate = velho.appUpdate; }
   render();
   if (!S.cfg.termo_aceito) mostrarTermo();
@@ -647,7 +647,7 @@ function renderConfig() {
   $('sec-' + abaCfg).classList.add('vis');
   pintarProg('prog-cfg');
 
-  const salvar = async dados => { S.cfg = await api().save(dados); };
+  const salvar = async dados => { S.cfg = await api().save(dados); document.body.classList.toggle('tela-cheia', !!S.cfg.fullscreen); escala(); };
   $('b-java-auto').onclick = async () => { await salvar({ java_path: '' }); $('f-java').value = ''; toast('Java automático'); };
   $('b-java-pick').onclick = async () => { const p = await api().pick_java(); if (p) { $('f-java').value = p; S.cfg.java_path = p; } };
   $('b-java-det').onclick = async () => {
@@ -744,12 +744,13 @@ document.querySelectorAll('[data-link]').forEach(b => b.onclick = async () => {
 $('w-min').onclick = $('c-min').onclick = () => api().minimize();
 $('w-fechar').onclick = $('c-fechar').onclick = () => api().quit();
 function escala() {
-  const cheia = document.body.classList.contains('tela-cheia');
-  document.documentElement.style.setProperty('--s', cheia ? Math.min(innerWidth / 1344, innerHeight / 756) : 1);
+  // a arte (1344x756) sempre escala para caber na janela, qualquer tamanho salvo ou tela cheia
+  document.documentElement.style.setProperty('--s', Math.min(innerWidth / 1344, innerHeight / 756));
 }
 window.addEventListener('resize', escala);
 $('w-max').onclick = async () => {
   const cheia = await api().toggle_tela_cheia();
+  if (S.cfg) S.cfg.fullscreen = !!cheia;
   document.body.classList.toggle('tela-cheia', !!cheia);
   escala();
 };

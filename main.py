@@ -50,10 +50,10 @@ class Api:
     def __init__(self):
         self.window = None
         self.busy = False
-        self.tela_cheia = False
         self.cfg = core.load_config()
         for k, v in DEFAULTS.items():
             self.cfg.setdefault(k, v)
+        self.tela_cheia = bool(self.cfg.get("fullscreen"))
         remoto.set_token(self.cfg.get("github_token", ""))
 
     # ------------------------------------------------------------ util
@@ -206,6 +206,8 @@ class Api:
                 self.cfg[k] = v
         self._ajusta_ram()
         self._save()
+        if {"width", "height", "fullscreen"} & set((data or {}).keys()):
+            self._aplica_janela(bool(self.cfg.get("fullscreen")))
         return self.cfg
 
     # ------------------------------------------------------------ personagem
@@ -294,24 +296,37 @@ class Api:
     def minimize(self) -> None:
         self.window.minimize()
 
+    def _aplica_janela(self, full: bool) -> None:
+        """Põe a janela em tela cheia ou no tamanho salvo (width/height). Roda na thread da API."""
+        if not self.window:
+            return
+        # a janela é criada com resizable=False; sem isso o resize/fullscreen pode ser ignorado
+        try:
+            self.window.resizable = True
+        except Exception:
+            pass
+        try:
+            if full != self.tela_cheia:
+                self.window.toggle_fullscreen()
+            self.tela_cheia = full
+            if not full:
+                w = max(640, int(self.cfg.get("width") or 1344))
+                h = max(480, int(self.cfg.get("height") or 756))
+                self.window.resize(w, h)
+        finally:
+            try:
+                self.window.resizable = False
+            except Exception:
+                pass
+
     def toggle_tela_cheia(self) -> bool:
         """Alterna tela cheia / janela (o botão □ do topo). Devolve True se ficou em tela cheia."""
         if not self.window:
             return False
         entrando = not self.tela_cheia
-        if entrando:
-            # a janela é criada com resizable=False; sem isso o modo tela cheia pode ser ignorado
-            try:
-                self.window.resizable = True
-            except Exception:
-                pass
-        self.window.toggle_fullscreen()
-        self.tela_cheia = entrando
-        if not entrando:
-            try:
-                self.window.resizable = False
-            except Exception:
-                pass
+        self._aplica_janela(entrando)
+        self.cfg["fullscreen"] = entrando
+        self._save()
         return self.tela_cheia
 
     # ------------------------------------------------------------ verificar / jogar
@@ -486,9 +501,10 @@ def main():
         "Vaga-Lumes",
         url=pagina(),
         js_api=api,
-        width=1344,   # tamanho exato da arte; a arte já tem barra de título e botões
-        height=756,
-        resizable=False,
+        width=max(640, int(api.cfg.get("width") or 1344)),   # tamanho salvo; a arte escala para caber
+        height=max(480, int(api.cfg.get("height") or 756)),
+        fullscreen=bool(api.cfg.get("fullscreen")),
+        resizable=True,   # precisa ser True pra tela cheia e resolução funcionarem
         frameless=True,
         easy_drag=False,
     )
