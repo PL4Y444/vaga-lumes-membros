@@ -50,6 +50,7 @@ class Api:
     def __init__(self):
         self.window = None
         self.busy = False
+        self.tela_cheia = False
         self.cfg = core.load_config()
         for k, v in DEFAULTS.items():
             self.cfg.setdefault(k, v)
@@ -293,9 +294,25 @@ class Api:
     def minimize(self) -> None:
         self.window.minimize()
 
-    def toggle_tela_cheia(self) -> None:
-        """Alterna tela cheia / janela (o botão □ do topo)."""
+    def toggle_tela_cheia(self) -> bool:
+        """Alterna tela cheia / janela (o botão □ do topo). Devolve True se ficou em tela cheia."""
+        if not self.window:
+            return False
+        entrando = not self.tela_cheia
+        if entrando:
+            # a janela é criada com resizable=False; sem isso o modo tela cheia pode ser ignorado
+            try:
+                self.window.resizable = True
+            except Exception:
+                pass
         self.window.toggle_fullscreen()
+        self.tela_cheia = entrando
+        if not entrando:
+            try:
+                self.window.resizable = False
+            except Exception:
+                pass
+        return self.tela_cheia
 
     # ------------------------------------------------------------ verificar / jogar
     def _run(self, job) -> dict:

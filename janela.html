@@ -34,6 +34,7 @@
   /* ---------------- janela ---------------- */
   #arrastar { --x: 40; --y: 0; --w: 1480; --h: 40; }
   #w-min { --x: 1536; --y: 8; --w: 36; --h: 34; }
+  #w-max { --x: 1580; --y: 8; --w: 36; --h: 34; }
   #w-fechar { --x: 1626; --y: 2; --w: 44; --h: 42; }
 
   /* ---------------- menu lateral (texto e ícones são da arte) ---------------- */
@@ -166,6 +167,8 @@
 
   #toast { position: fixed; left: 50%; bottom: 12%; transform: translateX(-50%); padding: 10px 18px; display: none; z-index: 60; }
   #toast.vis { display: block; }
+  #splash { position: fixed; inset: 0; z-index: 9500; background: #0d0616; display: flex; align-items: center; justify-content: center; }
+  #splash span { font-family: 'Pixel', monospace; font-size: 16px; color: var(--ouro); }
 
   /* =============== criação de personagem ("Seu início, sua história") =============== */
   #criar { display: none; z-index: 30; background: #0d0616 url('assets/roxo-personagem.webp') 0 0 / 100% 100% no-repeat; }
@@ -271,6 +274,7 @@
   <!-- janela -->
   <div id="arrastar" class="p pywebview-drag-region"></div>
   <button id="w-min" class="p hot" title="Minimizar"></button>
+  <button id="w-max" class="p hot" title="Tela cheia / Restaurar"></button>
   <button id="w-fechar" class="p hot" title="Fechar"></button>
 
   <!-- menu lateral -->
@@ -289,7 +293,7 @@
   </div>
 
   <!-- início -->
-  <button id="jogar" class="p hot"><span class="upd">ATUALIZAR <b>⟳</b></span></button>
+  <button id="jogar" class="p hot" disabled><span class="upd">ATUALIZAR <b>⟳</b></span></button>
   <div id="prog-home" class="p moldura progresso"><div class="barra-p"><i></i></div><div class="prog-txt"></div></div>
   <div id="noticias" class="p fs"><div class="vazio">Nenhuma notícia por enquanto.<br>Volte mais tarde, vaga-lume!</div></div>
 
@@ -345,6 +349,7 @@
     <div style="text-align:center;margin-top:14px"><button class="btn" id="comp-fechar">Fechar</button></div></div></div>
 </div>
 
+<div id="splash"><span>Carregando Vaga-Lumes...</span></div>
 <div id="toast" class="moldura"></div>
 
 <script>
@@ -401,8 +406,27 @@ async function recarregar() {
   api().check_state().then(r => {
     S.check = r.check; S.optional = r.optional; S.appUpdate = r.app_update; renderCheck(); renderBotao();
     if (abaAtual === 'config' && abaCfg === 'modpack') renderConfig();
+    tentarLiberar(false);
   });
 }
+/* splash: some só com 5 s passados E S.check carregado; trava de segurança em 15 s */
+const SPLASH_MIN = 5000, SPLASH_MAX = 15000;
+const T_INICIO = Date.now();
+let liberado = false;
+function atualizaJogar() {
+  $('jogar').disabled = !liberado || !!(ultimoProg && ultimoProg[2] === 'run');
+}
+function tentarLiberar(forcar) {
+  if (liberado) return;
+  const essencialOk = !!(S && S.check);
+  if (!forcar && !(Date.now() - T_INICIO >= SPLASH_MIN && essencialOk)) return;
+  liberado = true;
+  $('splash').style.display = 'none';
+  if (!essencialOk) toast('Alguns dados não carregaram. Verifique a conexão.');
+  renderBotao(); atualizaJogar();
+}
+setTimeout(() => tentarLiberar(false), SPLASH_MIN);
+setTimeout(() => tentarLiberar(true), SPLASH_MAX);
 document.addEventListener('visibilitychange', () => document.body.classList.toggle('parado', document.hidden));
 
 function vidasHtml(n) {
@@ -689,7 +713,7 @@ function pintarProg(id) {
 function setProgress(pct, msg, estado) {
   ultimoProg = [pct, msg, estado || 'run'];
   pintarProg('prog-home'); pintarProg('prog-cfg');
-  $('jogar').disabled = ultimoProg[2] === 'run';
+  atualizaJogar();
   if (ultimoProg[2] !== 'run') recarregar();
 }
 function precisaAtualizar() {
@@ -702,6 +726,7 @@ function renderBotao() {
 }
 function atualizou() { S.appUpdate = 0; S.check = { ok: true, missing: 0 }; renderBotao(); }
 $('jogar').onclick = async () => {
+  if (!liberado) return;
   if (precisaAtualizar()) {
     setProgress(0, 'Procurando atualizações', 'run'); const r = await api().update(); if (!r.ok) toast(r.msg);
   } else {
@@ -714,6 +739,7 @@ document.querySelectorAll('[data-link]').forEach(b => b.onclick = async () => {
 });
 $('w-min').onclick = $('c-min').onclick = () => api().minimize();
 $('w-fechar').onclick = $('c-fechar').onclick = () => api().quit();
+$('w-max').onclick = () => api().toggle_tela_cheia();
 
 /* =================================================================================
    CRIAÇÃO DE PERSONAGEM — espécies definidas pelo dono (referencias-roxo/especies.md)
@@ -1059,7 +1085,7 @@ $('termo-ok').onclick = async () => {
   else $('termo-erro').textContent = 'Digite exatamente: li e aceito';
 };
 </script>
-<button id="rel-abrir" title="Enviar relatório de erro" style="position:fixed;right:12px;bottom:12px;z-index:9000;padding:6px 10px;font-size:13px;background:#2a1f3d;color:#d9c2ff;border:1px solid #b68cff;border-radius:6px;cursor:pointer">Relatório de erro</button>
+<button id="rel-abrir" title="Enviar relatório de erro" style="position:fixed;left:12px;bottom:12px;z-index:9000;padding:6px 10px;font-size:13px;background:#2a1f3d;color:#d9c2ff;border:1px solid #b68cff;border-radius:6px;cursor:pointer">Relatório de erro</button>
 <div id="rel" style="position:fixed;inset:0;z-index:99998;background:rgba(10,6,18,.94);display:none;align-items:center;justify-content:center;color:#fff">
   <div style="max-width:640px;width:90%;max-height:88vh;overflow:auto;background:#1b1426;border:2px solid #b68cff;border-radius:10px;padding:22px 26px">
     <h2 style="margin:0 0 10px;font-size:20px;color:#d9c2ff">Relatório de erro</h2>
@@ -1079,11 +1105,13 @@ $('rel-abrir').onclick = async () => {
 };
 $('rel-cancelar').onclick = () => { $('rel').style.display = 'none'; };
 $('rel-enviar').onclick = async () => {
+  if (window._relEnviando) return; window._relEnviando = true; $('rel-enviar').disabled = true;
   $('rel-msg').textContent = 'Enviando...';
   const desc = $('rel-desc').value.trim();
   const corpo = (desc ? 'Descrição: ' + desc + '\n\n' : '') + $('rel-texto').textContent;
   const r = await api().enviar_relatorio(corpo);
   $('rel-msg').textContent = r.ok ? 'Relatório enviado. Obrigado!' : (r.motivo || 'Falhou ao enviar.');
+  window._relEnviando = false; $('rel-enviar').disabled = false;
 };
 </script>
 </body>

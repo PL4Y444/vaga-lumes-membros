@@ -1,5 +1,13 @@
 [
  {
+  "data": "15/12/2026 18:49",
+  "titulo": "Atualização 15/12",
+  "itens": [
+   "Tela cheia do botão □ corrigida; botão de relatório movido.",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "15/12/2026 18:45",
   "titulo": "Atualização 15/12",
   "itens": [
@@ -140,15 +148,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Mods novos: Hands-On Vanilla",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 03:26",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Mods novos: Vaga-Lumes Especies",
-   "Mods atualizados: 1",
    "Launcher/tela inicial atualizados"
   ]
  }
