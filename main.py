@@ -45,6 +45,51 @@ EDITABLE = {"java_path", "ram_min_gb", "ram_gb", "jvm_args", "width", "height", 
 ESPECIES = ("humano", "elfo", "golemo", "bestial", "driade")
 NICK = re.compile(r"^[A-Za-z0-9_]{3,16}$")
 
+# relatório de erro: nada de IP, UUID, coordenada, chat ou nome (ver preparar_relatorio)
+RE_IP = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}(?::\d{1,5})?\b|\b[\w-]+(?:\.[\w-]+)+:\d{2,5}\b")
+RE_UUID = re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b")
+RE_COORD = re.compile(r"-?\d+(?:\.\d+)?(?:\s*,\s*|\s+)-?\d+(?:\.\d+)?(?:\s*,\s*|\s+)-?\d+(?:\.\d+)?")
+RE_LOG_NIVEL = re.compile(r"(?:ERROR|FATAL|WARN)\]|Caused by|Exception")
+LOG_EXCLUI = ("[CHAT]", "ChatComponent", "Setting user", "logged in", "joined the game", "left the game")
+LOG_MAX_LINHAS = 15
+
+
+def _usuario_sistema() -> str:
+    try:
+        import getpass
+        return getpass.getuser()
+    except Exception:
+        return os.environ.get("USER") or os.environ.get("USERNAME") or ""
+
+
+def limpa_relatorio(texto: str, nomes=()) -> str:
+    """Troca home por ~, mascara IP, UUID e nomes de jogador/usuário."""
+    t = texto.replace(str(Path.home()), "~")
+    t = RE_UUID.sub("[uuid]", t)
+    t = RE_IP.sub("[ip]", t)
+    for nome in nomes:
+        if nome and len(nome) >= 3:
+            t = re.sub(r"\b" + re.escape(nome) + r"\b", "[nome]", t, flags=re.IGNORECASE)
+    return t
+
+
+def filtra_log(texto: str, nomes=(), limite: int = LOG_MAX_LINHAS) -> list[str]:
+    """Só linhas de ERROR/FATAL/WARN ou exceções, sem chat, IP, coordenada, UUID ou nome. Últimas N."""
+    nomes = [n for n in nomes if n and len(n) >= 3]
+    saida = []
+    for linha in texto.splitlines():
+        if not RE_LOG_NIVEL.search(linha):
+            continue
+        if any(x in linha for x in LOG_EXCLUI):
+            continue
+        sem_home = linha.replace(str(Path.home()), "~")  # /home/<usuario> não conta como nome
+        if any(re.search(r"\b" + re.escape(n) + r"\b", sem_home, re.IGNORECASE) for n in nomes):
+            continue
+        if RE_IP.search(linha) or RE_UUID.search(linha) or RE_COORD.search(linha):
+            continue
+        saida.append(linha)
+    return saida[-limite:]
+
 
 class Api:
     def __init__(self):
@@ -88,11 +133,11 @@ class Api:
 
     # ------------------------------------------------------------ estado
     def preparar_relatorio(self) -> str:
-        """Texto que será enviado. Mostrado antes pra pessoa ver. Caminhos do usuário são trocados por ~."""
+        """Texto que será enviado. Mostrado antes pra pessoa ver. Sem IP, UUID, chat, coordenada ou nome."""
         import platform
-        home = str(Path.home())
+        nomes = [_usuario_sistema(), self.cfg.get("nick")]
         def limpa(t: str) -> str:
-            return t.replace(home, "~")
+            return limpa_relatorio(t, nomes)
         linhas = [
             "Relatório Vaga-Lumes",
             f"Sistema: {platform.system()} {platform.release()} ({platform.machine()})",
@@ -105,8 +150,10 @@ class Api:
             linhas += ["", "--- erro.txt (fim) ---", limpa(erro.read_text(encoding="utf-8", errors="replace")[-1200:])]
         log = Path(self.cfg["game_dir"]) / "logs" / "latest.log"
         if log.exists():
-            linhas += ["", "--- latest.log (últimas linhas) ---", limpa("\n".join(log.read_text(encoding="utf-8", errors="replace").splitlines()[-25:]))]
-        return "\n".join(linhas)[:1900]
+            trechos = filtra_log(log.read_text(encoding="utf-8", errors="replace"), nomes)
+            if trechos:
+                linhas += ["", "--- latest.log (erros e avisos) ---", limpa("\n".join(trechos))]
+        return limpa("\n".join(linhas))[:1900]
 
     def enviar_relatorio(self, texto: str, descricao: str = "") -> dict:
         """Envia SÓ quando a pessoa clicou em enviar e viu o texto. Destino vem da config."""
@@ -121,9 +168,9 @@ class Api:
         # limite: no máx. 1 relatório por dia (24 h) neste PC
         import time as _t
         agora = _t.time()
-        usados = [t for t in self.cfg.get("relatorios_enviados", []) if agora - t < 86400]
-        if usados:
-            return {"ok": False, "motivo": "Você já enviou um relatório hoje neste PC. Tente de novo amanhã."}
+        usados = [t for t in self.cfg.get("relatorios_enviados", []) if agora - t < 3600][-20:]
+        if usados and agora - usados[-1] < 30:
+            return {"ok": False, "motivo": "Espere 30 segundos entre um relatório e outro."}
         import json, urllib.request
         body = json.dumps({"content": (texto or "")[:1900]}).encode("utf-8")
         req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "User-Agent": "VagaLumes-Launcher"})
