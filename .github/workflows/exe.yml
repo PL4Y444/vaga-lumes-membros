@@ -17,10 +17,10 @@ jobs:
           cp main.py requirements.txt app/
           cp launcher/*.py app/launcher/
           cp ui/index.html app/ui/
-          cp assets/* app/assets/
+          cp assets/* app/assets/ || true
           echo ${{ matrix.edicao }} > app/edicao.txt
-      - run: pyinstaller --onedir --noconsole --collect-all webview --collect-all clr_loader --collect-all pythonnet --hidden-import _cffi_backend --collect-all cffi --name Vaga-Lumes --add-data "app;app" tools/boot.py
-      - run: pyinstaller --onefile --noconsole --collect-all webview --collect-all clr_loader --collect-all pythonnet --hidden-import _cffi_backend --collect-all cffi --name Instalar-Vaga-Lumes --add-data "dist/Vaga-Lumes;payload" --workpath build2 tools/boot.py
+      - run: pyinstaller --onedir --icon assets/lampiao.ico --noconsole --collect-all webview --collect-all clr_loader --collect-all pythonnet --hidden-import _cffi_backend --collect-all cffi --name Vaga-Lumes --add-data "app;app" tools/boot.py
+      - run: pyinstaller --onefile --icon assets/lampiao.ico --noconsole --collect-all webview --collect-all clr_loader --collect-all pythonnet --hidden-import _cffi_backend --collect-all cffi --name Instalar-Vaga-Lumes --add-data "dist/Vaga-Lumes;payload" --workpath build2 tools/boot.py
       - uses: actions/upload-artifact@v4
         with: {name: "exe-${{ matrix.edicao }}", path: dist/Instalar-Vaga-Lumes.exe}
       - name: teste
