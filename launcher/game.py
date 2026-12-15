@@ -321,7 +321,7 @@ def build_command(game: Path, version: dict, java: str, cfg: dict) -> list[str]:
 
 
 # pacotes de recursos do modpack (o botão de pacotes foi tirado do jogo)
-PACKS = 'resourcePacks:["serilum_mod_translations","vanilla","fabric","mod_resources","moonlight:merged_pack","vinery:bushy_leaves","continuity:glass_pane_culling_fix","file/Excalibur_V26.3_01.zip","file/Better-Leaves-9.6.zip","file/FA+All_Extensions-v1.10.2.zip","file/FA+Player-v1.1.zip","file/FreshAnimations_v1.11.2_1.20+.zip","continuity:default","black_icons","classic_icons","white_icons"]'
+PACKS = 'resourcePacks:["serilum_mod_translations","vanilla","fabric","mod_resources","moonlight:merged_pack","vinery:bushy_leaves","continuity:glass_pane_culling_fix","file/Excalibur_V26.3_01.zip","file/Better-Leaves-9.6.zip","file/FA+All_Extensions-v1.10.2.zip","file/FA+Player-v1.1.zip","file/FreshAnimations_v1.11.2_1.20+.zip","file/VagaLumes-Ajustes.zip","continuity:default","black_icons","classic_icons","white_icons"]'
 
 
 def aplicar_packs(game: Path) -> None:
@@ -330,6 +330,12 @@ def aplicar_packs(game: Path) -> None:
     op = game / "options.txt"
     linhas = op.read_text(encoding="utf-8").splitlines() if op.exists() else []
     if EDICAO == "adm" and any(l.startswith("resourcePacks:") for l in linhas):
+        # adm escolhe os pacotes, mas o de ajustes do Vaga-Lumes vai sempre
+        aj = '"file/VagaLumes-Ajustes.zip"'
+        novas = [l[:-1] + ("," if l.rstrip().endswith('"]') else "") + aj + "]"
+                 if l.startswith("resourcePacks:") and aj not in l else l for l in linhas]
+        if novas != linhas:
+            op.write_text("\n".join(novas) + "\n", encoding="utf-8")
         return
     linhas = [l for l in linhas if not l.startswith(("resourcePacks:", "incompatibleResourcePacks:"))]
     linhas += [PACKS, "incompatibleResourcePacks:[]"]
