@@ -1,16 +1,51 @@
-"""Vaga-Lumes.exe: Python embutido que roda o main.py da pasta do exe (assim o launcher continua se atualizando sozinho)."""
-import os, sys, runpy
+"""Vaga-Lumes.exe: na 1ª vez instala em %LOCALAPPDATA%\\Vaga-Lumes, cria atalhos e abre.
+Depois roda o main.py da pasta instalada (o launcher continua se atualizando sozinho)."""
+import os, sys, runpy, shutil, subprocess
 # módulos usados pelo launcher (o PyInstaller precisa ver para embutir)
-import base64, glob, hashlib, json, platform, re, shlex, shutil, socket, subprocess, tarfile, zipfile
-import threading, time, urllib.parse, urllib.request, webbrowser, ctypes, ssl, pathlib
+import base64, glob, hashlib, json, platform, re, shlex, socket, tarfile, zipfile  # noqa
+import threading, time, urllib.parse, urllib.request, webbrowser, ctypes, ssl, pathlib  # noqa
 import concurrent.futures, webview  # noqa
 
-pasta = os.path.dirname(os.path.abspath(sys.executable))
-os.chdir(pasta)
-sys.path.insert(0, pasta)
-alvo = os.path.join(pasta, "main.py")
-if not os.path.exists(alvo):
-    ctypes.windll.user32.MessageBoxW(0, "Extraia o zip inteiro e abra o Vaga-Lumes.exe de dentro da pasta.", "Vaga-Lumes", 0x10)
-    sys.exit(1)
+DEST = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "Vaga-Lumes")
+EXE = os.path.join(DEST, "Vaga-Lumes.exe")
+aqui = os.path.dirname(os.path.abspath(sys.executable))
+
+
+def atalho(lnk):
+    ps = (f"$s=(New-Object -ComObject WScript.Shell).CreateShortcut('{lnk}');"
+          f"$s.TargetPath='{EXE}';$s.WorkingDirectory='{DEST}';$s.Save()")
+    subprocess.run(["powershell", "-NoProfile", "-Command", ps], creationflags=0x08000000)
+
+
+def instalar():
+    src = os.path.join(sys._MEIPASS, "app")
+    for raiz, _, arqs in os.walk(src):
+        rel = os.path.relpath(raiz, src)
+        os.makedirs(os.path.join(DEST, rel), exist_ok=True)
+        for a in arqs:
+            shutil.copy2(os.path.join(raiz, a), os.path.join(DEST, rel, a))
+    shutil.copy2(sys.executable, EXE)
+    home = os.path.expanduser("~")
+    desk = subprocess.run(["powershell", "-NoProfile", "-Command", "[Environment]::GetFolderPath('Desktop')"],
+                          capture_output=True, text=True, creationflags=0x08000000).stdout.strip() or os.path.join(home, "Desktop")
+    menu = os.path.join(os.environ.get("APPDATA", home), r"Microsoft\Windows\Start Menu\Programs")
+    for d in (desk, menu):
+        try:
+            atalho(os.path.join(d, "Vaga-Lumes.lnk"))
+        except Exception:
+            pass
+    subprocess.Popen([EXE], cwd=DEST)
+
+
+if os.path.normcase(aqui) != os.path.normcase(DEST):
+    try:
+        instalar()
+    except Exception as e:
+        ctypes.windll.user32.MessageBoxW(0, f"Erro ao instalar: {e}", "Vaga-Lumes", 0x10)
+    sys.exit(0)
+
+os.chdir(DEST)
+sys.path.insert(0, DEST)
+alvo = os.path.join(DEST, "main.py")
 sys.argv = [alvo]
 runpy.run_path(alvo, run_name="__main__")
