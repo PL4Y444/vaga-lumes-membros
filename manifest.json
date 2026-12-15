@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-14 23:30",
+ "versao": "2026-12-14 23:32",
  "app": [
   {
    "path": "main.py",
@@ -232,6 +232,11 @@
    "path": "mods/elytraslot-neoforge-9.0.2+1.21.1.jar",
    "sha1": "8ac6cf959fe66399aa7e86b6e6f933e07d155b7e",
    "size": 65086
+  },
+  {
+   "path": "mods/entity_model_features-3.3.16-1.21-neoforge.jar",
+   "sha1": "9dc39cdc82d9aafc873674f066031eaa0da6da48",
+   "size": 675554
   },
   {
    "path": "mods/entity_texture_features-7.2.9-1.21-neoforge.jar",
