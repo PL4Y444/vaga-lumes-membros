@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-15 01:42",
+ "versao": "2026-12-15 01:52",
  "app": [
   {
    "path": "main.py",
@@ -164,11 +164,6 @@
    "size": 12478474
   },
   {
-   "path": "mods/alexsmobs-1.22.17.jar",
-   "sha1": "5070e8070f60650d773bfd9f1d031496f8f50259",
-   "size": 26620546
-  },
-  {
    "path": "mods/alexsmobs-2.3.0-neoforge+1.21.1.jar",
    "sha1": "334e83466ebbe1f9261cbe0a313066142c283472",
    "size": 27476475
@@ -217,11 +212,6 @@
    "path": "mods/citadel-1.21.1-2.7.6.jar",
    "sha1": "e0392370117ec16a721f8d65728944398de77607",
    "size": 3028943
-  },
-  {
-   "path": "mods/citadel-2.7.1-1.21.1.jar",
-   "sha1": "9d7873f74b418f4f83adf2ae41af75d2e8217cd6",
-   "size": 3033076
   },
   {
    "path": "mods/claimbound-neoforge-1.21.1-1.1.jar",
