@@ -1170,8 +1170,8 @@
   },
   {
    "path": "config/irons_spellbooks-client.toml",
-   "sha1": "2c4f69fd310f6dc5b635637729d5e5b2c1304085",
-   "size": 3571
+   "sha1": "b146c8843cb821e906c9d2226e2004090e76f95c",
+   "size": 3566
   },
   {
    "path": "config/irons_spellbooks-server.toml",
