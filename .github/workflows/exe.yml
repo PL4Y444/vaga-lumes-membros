@@ -30,5 +30,6 @@ jobs:
           Test-Path "$env:LOCALAPPDATA\Vaga-Lumes\main.py"
           Test-Path "$env:LOCALAPPDATA\Vaga-Lumes\Vaga-Lumes.exe"
           Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Vaga-Lumes.lnk"
+          Get-Content "$env:LOCALAPPDATA\Vaga-Lumes\erro.txt" -ErrorAction SilentlyContinue
           Get-Process Vaga-Lumes | Select-Object Id,MainWindowTitle
           if (-not (Get-Process Vaga-Lumes -ErrorAction SilentlyContinue)) { exit 1 }

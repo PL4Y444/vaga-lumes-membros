@@ -48,4 +48,11 @@ os.chdir(DEST)
 sys.path.insert(0, DEST)
 alvo = os.path.join(DEST, "main.py")
 sys.argv = [alvo]
-runpy.run_path(alvo, run_name="__main__")
+try:
+    runpy.run_path(alvo, run_name="__main__")
+except SystemExit:
+    raise
+except BaseException:
+    import traceback
+    open(os.path.join(DEST, "erro.txt"), "w", encoding="utf-8").write(traceback.format_exc())
+    ctypes.windll.user32.MessageBoxW(0, "O launcher deu erro. Mande o arquivo erro.txt da pasta:\n" + DEST, "Vaga-Lumes", 0x10)
