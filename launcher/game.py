@@ -9,6 +9,7 @@ import platform
 import shlex
 import shutil
 import subprocess
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -26,10 +27,18 @@ UA = {"User-Agent": "VagaLumesLauncher/1.0"}
 def _download(url: str, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_name(dest.name + ".part")
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
-        shutil.copyfileobj(r, f)
-    tmp.replace(dest)
+    ultimo = None
+    for i in range(4):  # rede ruim / antivírus segurando o arquivo: tenta de novo
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
+                shutil.copyfileobj(r, f)
+            tmp.replace(dest)
+            return
+        except Exception as e:
+            ultimo = e
+            time.sleep(1 + i * 2)
+    raise RuntimeError(f"Falha ao baixar {dest.name}: {type(ultimo).__name__} {ultimo}")
 
 
 def _sha1(path: Path) -> str:
@@ -145,7 +154,11 @@ def install_neoforge(game: Path, java: str, progress) -> None:
         if p.returncode == 0 and installed(game):
             return
     if p.returncode != 0 or not installed(game):
-        raise RuntimeError(f"Falha ao instalar o NeoForge. Veja {log}")
+        try:
+            fim = [l for l in log.read_text(encoding="utf-8", errors="replace").splitlines() if l.strip()][-3:]
+        except OSError:
+            fim = []
+        raise RuntimeError(f"Falha ao instalar o NeoForge (código {p.returncode}). Veja {log}. " + " | ".join(fim))
 
 
 def _load(game: Path, vid: str) -> dict:
@@ -355,7 +368,7 @@ def launch(game: Path, java: str, cfg: dict, progress) -> subprocess.Popen:
     cmd = build_command(game, version, java, cfg)
     logs = game / "logs"
     logs.mkdir(exist_ok=True)
-    out = open(logs / "launcher-saida.log", "w")
+    out = open(logs / "launcher-saida.log", "w", encoding="utf-8", errors="replace")
     (logs / "launcher-comando.txt").write_text("\n".join(cmd), encoding="utf-8")
     # Windows limita a linha de comando a 32 mil caracteres: os argumentos vão num arquivo (java @arquivo)
     argfile = logs / "launcher-args.txt"

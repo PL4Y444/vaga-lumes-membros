@@ -12,6 +12,7 @@ from pathlib import Path
 import webview
 
 from launcher import core, files, remoto
+from launcher import log as vlog
 from launcher import game as game_mod
 
 ROOT = Path(__file__).resolve().parent
@@ -40,7 +41,7 @@ DEFAULTS = {
     "lives": 5,
     "links": {"discord": "", "youtube": "", "tiktok": "", "site": ""},
 }
-EDITABLE = {"java_path", "ram_min_gb", "ram_gb", "jvm_args", "width", "height", "fullscreen",
+EDITABLE = {"ram_min_gb", "ram_gb", "jvm_args", "width", "height", "fullscreen",
             "close_on_launch", "optional", "source_dir"}
 ESPECIES = ("humano", "elfo", "golemo", "bestial", "driade")
 NICK = re.compile(r"^[A-Za-z0-9_]{3,16}$")
@@ -52,6 +53,14 @@ RE_COORD = re.compile(r"-?\d+(?:\.\d+)?(?:\s*,\s*|\s+)-?\d+(?:\.\d+)?(?:\s*,\s*|
 RE_LOG_NIVEL = re.compile(r"(?:ERROR|FATAL|WARN)\]|Caused by|Exception")
 LOG_EXCLUI = ("[CHAT]", "ChatComponent", "Setting user", "logged in", "joined the game", "left the game")
 LOG_MAX_LINHAS = 15
+
+
+def versao_launcher() -> str:
+    try:
+        import hashlib
+        return hashlib.sha1((ROOT / "main.py").read_bytes()).hexdigest()[:7]
+    except Exception:
+        return "?"
 
 
 def _usuario_sistema() -> str:
@@ -122,6 +131,8 @@ class Api:
             self.cfg.setdefault(k, v)
         self.tela_cheia = bool(self.cfg.get("fullscreen"))
         remoto.set_token(self.cfg.get("github_token", ""))
+        vlog.init(self.cfg.get("game_dir") or "")
+        self._passo = ""
 
     # ------------------------------------------------------------ util
     def _js(self, code: str) -> None:
@@ -132,6 +143,10 @@ class Api:
     def _progress(self, pct: int, msg: str, state: str = "run") -> None:
         # cada evaluate_js passa pela thread da janela: limita a ~12 por segundo (sync manda 1 por arquivo)
         agora = time.monotonic()
+        self._passo = msg
+        if state != "run" or re.sub(r"[\d/]+", "", msg) != getattr(self, "_passo_log", None):
+            self._passo_log = re.sub(r"[\d/]+", "", msg)
+            vlog.log(f"[{state}] {pct}% {msg}")
         if state == "run" and agora - getattr(self, "_ult_prog", 0) < 0.08:
             return
         self._ult_prog = agora
@@ -165,8 +180,10 @@ class Api:
             "Relatório Vaga-Lumes",
             f"Sistema: {platform.system()} {platform.release()} ({platform.machine()})",
             f"Memória: {files.total_ram_gb()} GB",
-            f"Java: {self.cfg.get('java_path') or 'automático'}",
+            "Java: 21 próprio do launcher",
             f"Versão do Python: {platform.python_version()}",
+            f"Launcher: {versao_launcher()} ({core.EDICAO})",
+            f"Último passo: {getattr(self, '_passo', '') or '(nenhum)'}",
         ]
         erro = Path(str(self.cfg.get("game_dir") or "")) / "erro.txt"
         if erro.is_file():
@@ -180,6 +197,21 @@ class Api:
             trechos = [limpa(t)[:LOG_LINHA_MAX] for t in trechos]
             corpo_log = trechos or ["(nenhum erro ou aviso no log)"]
         bloco_log = ["", "--- latest.log (erros e avisos) ---"]
+        if log is None:  # jogo nem gerou log: mostra o log do launcher e a saída do java
+            game = Path(str(self.cfg.get("game_dir") or ""))
+            extra = []
+            for rot, arq in (("launcher.log", vlog.caminho()), ("launcher-saida.log", game / "logs" / "launcher-saida.log"),
+                             ("neoforge-install.log", game / ".cache" / "neoforge-install.log")):
+                try:
+                    ls = [l for l in arq.read_text(encoding="utf-8", errors="replace").splitlines() if l.strip()]
+                except OSError:
+                    continue
+                if rot != "launcher.log":
+                    ls = [l for l in ls if RE_LOG_NIVEL.search(l) or "rror" in l or "xception" in l] or ls
+                    ls = [l for l in ls if not RE_IP.search(l) and not RE_UUID.search(l)]
+                extra += [f"--- {rot} (fim) ---"] + [limpa(l)[:LOG_LINHA_MAX] for l in ls[-6:]]
+            if extra:
+                linhas += [""] + extra
         cabeca = "\n".join(linhas) + "\n"
         teto = 1900 - len(cabeca) - len("\n".join(bloco_log)) - 1
         # corta as linhas mais antigas do log até caber (fica com as últimas)
@@ -423,6 +455,7 @@ class Api:
             try:
                 job()
             except Exception as e:  # mostra a causa em linguagem simples
+                vlog.exc("Erro na tarefa")
                 self._progress(100, f"Erro: {e}", "erro")
             finally:
                 self.busy = False
@@ -477,23 +510,20 @@ class Api:
         return self._run(job)
 
     def _java(self, game: Path) -> str:
-        """Java 21 (exato, exigido pelo Minecraft 1.21.1). Config preenchido é respeitado; automático só usa o 21."""
-        aviso = ""
-        if self.cfg["java_path"]:
-            ver = files.java_version(self.cfg["java_path"])
-            if ver == 21:
-                self._progress(1, "Usando Java 21")
-                return self.cfg["java_path"]
-            # Caminho salvo que não é Java 21 (ex.: 25 detectado antes): ignora e limpa a config.
+        """Sempre o Java 21 próprio (pasta do jogo). Ignora Java do sistema, PATH, JAVA_HOME e o caminho salvo."""
+        if self.cfg.get("java_path"):
             self.cfg["java_path"] = ""
             self._save()
-            aviso = "Java salvo não era 21; "
-        achado = files.escolher_java(files.detect_java())
-        if achado is None:
-            self._progress(1, aviso + "baixando Java 21" if aviso else "Baixando Java 21")
-            return game_mod.download_java(game, self._progress)
-        self._progress(1, aviso + "usando Java 21" if aviso else "Usando Java 21")
-        return achado
+        self._progress(1, "Preparando o Java 21 do launcher")
+        exe = game_mod.download_java(game, self._progress)
+        if files.java_version(exe) != 21:  # extração cortada/corrompida: apaga e baixa de novo uma vez
+            import shutil
+            shutil.rmtree(game / "java21", ignore_errors=True)
+            exe = game_mod.download_java(game, self._progress)
+        if files.java_version(exe) != 21:
+            raise RuntimeError("O Java 21 do launcher não funcionou (antivírus pode ter bloqueado). Apague a pasta java21 e tente de novo.")
+        vlog.log(f"Java: {exe}")
+        return exe
 
 
 def build_html() -> str:
@@ -543,7 +573,7 @@ def auto_update() -> None:
             os.environ[_FLAG_REABERTO] = "1"
             os.execv(sys.executable, [sys.executable] + sys.argv)
     except Exception:
-        pass  # sem internet: abre a versão que já tem
+        vlog.exc("auto_update falhou")  # sem internet: abre a versão que já tem
 
 
 def garantir_webview2() -> None:
@@ -596,6 +626,8 @@ def _ajusta_inicio(api) -> None:
 
 
 def main():
+    import sys
+    sys.excepthook = lambda *a: vlog.log("Erro não tratado: " + "".join(__import__("traceback").format_exception(*a)))
     auto_update()
     import sys
     if sys.platform == "win32":
@@ -603,8 +635,10 @@ def main():
         try:
             garantir_webview2()
         except Exception:
-            pass
+            vlog.exc("WebView2 falhou")
     api = Api()
+    import platform
+    vlog.log(f"Launcher {versao_launcher()} ({core.EDICAO}) | {platform.platform()} | Python {platform.python_version()} | RAM {files.total_ram_gb()} GB | game_dir={api.cfg.get('game_dir')}")
     api.window = webview.create_window(
         "Vaga-Lumes",
         url=pagina(),

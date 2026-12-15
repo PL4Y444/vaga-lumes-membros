@@ -1,5 +1,13 @@
 [
  {
+  "data": "15/12/2026 19:56",
+  "titulo": "Atualização 15/12",
+  "itens": [
+   "Launcher: Java 21 próprio fixo, log do launcher, relatório com mais info, downloads com retry",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "15/12/2026 19:51",
   "titulo": "Atualização 15/12",
   "itens": [
@@ -144,14 +152,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Relatório de erro ligado: você vê o texto antes e só envia se clicar.",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 18:16",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Botão 'Relatório de erro': você vê o texto antes e só envia se clicar.",
    "Launcher/tela inicial atualizados"
   ]
  }

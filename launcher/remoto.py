@@ -94,12 +94,20 @@ def fetch(url: str, timeout: float = 15, max_idade: float = 0) -> dict:
 def _baixar(url: str, dest: Path, sha1: str) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_name(dest.name + ".part")
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(tmp, "wb") as f:
-        shutil.copyfileobj(r, f)
-    if _sha1_real(tmp) != sha1:
-        tmp.unlink(missing_ok=True)
-        raise RuntimeError(f"arquivo corrompido no download: {dest.name}")
-    tmp.replace(dest)
+    ultimo = None
+    for i in range(4):  # rede ruim / antivírus segurando o arquivo: tenta de novo
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(tmp, "wb") as f:
+                shutil.copyfileobj(r, f)
+            if _sha1_real(tmp) != sha1:
+                tmp.unlink(missing_ok=True)
+                raise RuntimeError(f"arquivo corrompido no download: {dest.name}")
+            tmp.replace(dest)
+            return
+        except Exception as e:
+            ultimo = e
+            time.sleep(1 + i * 2)
+    raise RuntimeError(f"Falha ao baixar {dest.name}: {type(ultimo).__name__} {ultimo}")
 
 
 def _url(base: str, pasta: str, path: str) -> str:
