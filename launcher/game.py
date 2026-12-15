@@ -89,6 +89,27 @@ def installed(game: Path) -> bool:
     return all(_jar_ok(pasta / f"neoforge-{NEOFORGE_VERSION}-{t}.jar") for t in ("universal", "client"))
 
 
+def _prefetch_client(game: Path) -> None:
+    """Baixa o client.jar do Minecraft com checagem SHA1 (o instalador do NeoForge desiste no 1º timeout)."""
+    vdir = game / "versions" / MC_VERSION
+    vj = vdir / f"{MC_VERSION}.json"
+    if not vj.exists():
+        req = urllib.request.Request("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json", headers=UA)
+        with urllib.request.urlopen(req, timeout=60) as r:
+            man = json.load(r)
+        url = next(v["url"] for v in man["versions"] if v["id"] == MC_VERSION)
+        _download(url, vj)
+    cli = json.loads(vj.read_text(encoding="utf-8"))["downloads"]["client"]
+    jar = vdir / f"{MC_VERSION}.jar"
+    for _ in range(4):
+        if jar.exists() and _sha1(jar) == cli["sha1"]:
+            return
+        try:
+            _download(cli["url"], jar)
+        except Exception:
+            pass
+
+
 def install_neoforge(game: Path, java: str, progress) -> None:
     if installed(game):
         return
@@ -100,19 +121,29 @@ def install_neoforge(game: Path, java: str, progress) -> None:
     if not _jar_ok(inst):
         progress(3, "Baixando o NeoForge")
         _download(INSTALLER_URL, inst)
-    progress(5, "Instalando o NeoForge (só na primeira vez, demora alguns minutos)")
+    progress(4, "Baixando o Minecraft base")
+    try:
+        _prefetch_client(game)
+    except Exception:
+        pass  # o instalador tenta baixar sozinho
     log = game / ".cache" / "neoforge-install.log"
-    with open(log, "w") as out:
-        extra = {"creationflags": 0x08000000} if platform.system() == "Windows" else {}
-        p = subprocess.Popen([java, "-jar", str(inst), "--installClient", str(game)],
-                             cwd=game, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, **extra)
-        n = 0
-        for line in p.stdout:
-            out.write(line)
-            n += 1
-            if n % 40 == 0:
-                progress(min(5 + n // 40, 35), "Instalando o NeoForge (só na primeira vez)")
-        p.wait()
+    extra = {"creationflags": 0x08000000} if platform.system() == "Windows" else {}
+    for tentativa in range(3):  # download da Mojang às vezes dá timeout: tenta de novo
+        progress(5, "Instalando o NeoForge (só na primeira vez, demora alguns minutos)"
+                 + (f" - tentativa {tentativa + 1}" if tentativa else ""))
+        with open(log, "w", encoding="utf-8", errors="replace") as out:
+            p = subprocess.Popen([java, "-jar", str(inst), "--installClient", str(game)],
+                                 cwd=game, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                 text=True, errors="replace", **extra)
+            n = 0
+            for line in p.stdout:
+                out.write(line)
+                n += 1
+                if n % 40 == 0:
+                    progress(min(5 + n // 40, 35), "Instalando o NeoForge (só na primeira vez)")
+            p.wait()
+        if p.returncode == 0 and installed(game):
+            return
     if p.returncode != 0 or not installed(game):
         raise RuntimeError(f"Falha ao instalar o NeoForge. Veja {log}")
 
