@@ -19,7 +19,7 @@ jobs:
           cp ui/index.html app/ui/
           cp assets/* app/assets/
           echo ${{ matrix.edicao }} > app/edicao.txt
-      - run: pyinstaller --onefile --noconsole --name Vaga-Lumes --collect-all webview --add-data "app;app" tools/boot.py
+      - run: pyinstaller --onefile --noconsole --name Vaga-Lumes --collect-all webview --collect-all clr_loader --collect-all pythonnet --hidden-import _cffi_backend --collect-all cffi --add-data "app;app" tools/boot.py
       - uses: actions/upload-artifact@v4
         with: {name: "exe-${{ matrix.edicao }}", path: dist/Vaga-Lumes.exe}
       - name: teste
