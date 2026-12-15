@@ -110,7 +110,8 @@ class Api:
 
     def enviar_relatorio(self, texto: str, descricao: str = "") -> dict:
         """Envia SÓ quando a pessoa clicou em enviar e viu o texto. Destino vem da config."""
-        url = (self.cfg.get("report_url") or "").strip()
+        # sempre a URL atual do código (config salva em PCs antigos pode ter URL de webhook apagado)
+        url = (DEFAULTS.get("report_url") or "").strip()
         if not url:
             return {"ok": False, "motivo": "Envio de relatório ainda não está configurado."}
         # descrição obrigatória: validada aqui (o JS é só atalho de UX)
@@ -135,7 +136,8 @@ class Api:
                 self._save()
             return {"ok": ok}
         except Exception as e:
-            return {"ok": False, "motivo": f"Não deu pra enviar: {type(e).__name__}"}
+            codigo = getattr(e, "code", None)
+            return {"ok": False, "motivo": f"Não deu pra enviar (erro {codigo or type(e).__name__})."}
 
     def aceitar_termo(self, texto: str) -> dict:
         """Só aceita se a pessoa digitou exatamente 'li e aceito'."""
@@ -489,6 +491,13 @@ def icone_atalhos() -> None:
         pass
 
 
+def _ajusta_inicio(api) -> None:
+    """Windows: a janela criada abre um pouco menor que o tamanho salvo (moldura do frameless).
+    Depois que a janela aparece, reaplica o tamanho salvo (quando não está em tela cheia)."""
+    if not api.cfg.get("fullscreen"):
+        api._aplica_janela(False)
+
+
 def main():
     auto_update()
     import sys
@@ -511,7 +520,7 @@ def main():
         easy_drag=False,
     )
     if sys.platform == "win32":
-        webview.start(debug=False, gui="edgechromium")
+        webview.start(_ajusta_inicio, api, debug=False, gui="edgechromium")
     else:   # ícone da janela só vale em GTK/Qt
         png = ROOT / "assets" / "lampiao.png"
         webview.start(debug=False, icon=str(png) if png.exists() else None)
