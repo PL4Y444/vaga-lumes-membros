@@ -1,10 +1,10 @@
 {
- "versao": "2026-12-15 20:08",
+ "versao": "2026-12-15 20:45",
  "app": [
   {
    "path": "main.py",
-   "sha1": "8e1f296d43e820e7c34c85557c39169979de2f96",
-   "size": 32101
+   "sha1": "d33e3510b58067332749c65b9f71bcc4d7a8c5cb",
+   "size": 32443
   },
   {
    "path": "requirements.txt",
@@ -28,23 +28,23 @@
   },
   {
    "path": "launcher/core.py",
-   "sha1": "a1d701af201544d55aeb277c14099b454dff5b6f",
-   "size": 6261
+   "sha1": "a30dfaeaab4b22952e02342c36f3b3418cb2b963",
+   "size": 3210
   },
   {
    "path": "launcher/files.py",
-   "sha1": "18601e5a2141fb2cf5ae390ff46127846c18fc84",
-   "size": 7326
+   "sha1": "3c66b14083d0690a4320c7d8aabf4d000f377607",
+   "size": 7551
   },
   {
    "path": "launcher/game.py",
-   "sha1": "d9333a11cacd69ec7e820f6a95212edf50624459",
-   "size": 16824
+   "sha1": "6580b3bd4cff494114b0d464f9770ea82814920b",
+   "size": 17905
   },
   {
    "path": "launcher/remoto.py",
-   "sha1": "91de191dbb8e3bdee98607552cb93d3e3876139f",
-   "size": 8182
+   "sha1": "c081dcbe05d836580a0fd22a0e57c510b5fa1197",
+   "size": 8444
   },
   {
    "path": "launcher/log.py",
@@ -53,8 +53,8 @@
   },
   {
    "path": "ui/index.html",
-   "sha1": "a647b11740c6d3afa9e484125450bd763190d99d",
-   "size": 73089
+   "sha1": "48d35f0f5d48146466eff00fa61236fa17c8f18a",
+   "size": 73165
   },
   {
    "path": "assets/fundo.webp",

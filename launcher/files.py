@@ -41,7 +41,9 @@ def _java_candidates() -> list[str]:
 
 def java_version(path: str) -> int | None:
     try:
-        r = subprocess.run([path, "-version"], capture_output=True, text=True, timeout=5)
+        # 1ª execução depois de extrair pode demorar (antivírus); no Windows não abre janela de console
+        extra = {"creationflags": 0x08000000} if platform.system() == "Windows" else {}
+        r = subprocess.run([path, "-version"], capture_output=True, text=True, errors="replace", timeout=40, **extra)
         m = re.search(r'version "(\d+)(?:\.(\d+))?', r.stderr + r.stdout)
         if not m:
             return None

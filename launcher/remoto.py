@@ -40,7 +40,7 @@ def _cache_load() -> dict:
     global _cache
     if _cache is None:
         try:
-            _cache = json.loads(_CACHE_ARQ.read_text())
+            _cache = json.loads(_CACHE_ARQ.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             _cache = {}
     return _cache
@@ -51,7 +51,7 @@ def salvar_cache() -> None:
     with _cache_lock:
         if _cache_sujo and _cache is not None:
             try:
-                _CACHE_ARQ.write_text(json.dumps(_cache))
+                _CACHE_ARQ.write_text(json.dumps(_cache), encoding="utf-8")
                 _cache_sujo = False
             except OSError:
                 pass
@@ -93,7 +93,7 @@ def fetch(url: str, timeout: float = 15, max_idade: float = 0) -> dict:
 
 def _baixar(url: str, dest: Path, sha1: str) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest.with_name(dest.name + ".part")
+    tmp = dest.with_name(f"{dest.name}.{threading.get_ident()}.part")
     ultimo = None
     for i in range(4):  # rede ruim / antivírus segurando o arquivo: tenta de novo
         try:
@@ -180,7 +180,10 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
     estado = game / ESTADO
     antes = {}
     if estado.exists():
-        antes = {f["path"]: f["sha1"] for f in json.loads(estado.read_text()).get("modpack", [])}
+        try:
+            antes = {f["path"]: f["sha1"] for f in json.loads(estado.read_text(encoding="utf-8")).get("modpack", [])}
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            antes = {}   # estado corrompido não pode travar a atualização
     agora = {f["path"]: f for f in man.get("modpack", [])}
 
     # remove o que você tirou do modpack (só arquivos que vieram dele)
@@ -221,7 +224,7 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
             _baixar(_url(base, "modpack", p), dest, f["sha1"])
             repaired += 1
     game.mkdir(parents=True, exist_ok=True)
-    estado.write_text(json.dumps(man))
+    estado.write_text(json.dumps(man), encoding="utf-8")
     salvar_cache()
     return {"copied": copied, "repaired": repaired, "total": total}
 

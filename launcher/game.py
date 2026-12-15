@@ -9,6 +9,7 @@ import platform
 import shlex
 import shutil
 import subprocess
+import threading
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -26,7 +27,7 @@ UA = {"User-Agent": "VagaLumesLauncher/1.0"}
 # ---------------------------------------------------------------- util
 def _download(url: str, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest.with_name(dest.name + ".part")
+    tmp = dest.with_name(f"{dest.name}.{threading.get_ident()}.part")  # um .part por thread
     ultimo = None
     for i in range(4):  # rede ruim / antivírus segurando o arquivo: tenta de novo
         try:
@@ -215,14 +216,20 @@ def _libraries(version: dict, features: dict) -> list[tuple[str, str]]:
 
 def download_files(game: Path, version: dict, features: dict, progress) -> None:
     libs = _libraries(version, features)
-    jobs = []
+    jobs, vistos = [], set()
+
+    def add(url, dest):
+        if dest not in vistos:   # assets repetem hash: duas threads no mesmo arquivo corrompem o download
+            vistos.add(dest)
+            jobs.append((url, dest))
+
     for rel, url in libs:
         dest = game / "libraries" / rel
         if not dest.exists() and url:
-            jobs.append((url, dest))
+            add(url, dest)
     client = game / "versions" / version["_parent"] / f"{version['_parent']}.jar"
     if not client.exists():
-        jobs.append((version["_parent_downloads"]["client"]["url"], client))
+        add(version["_parent_downloads"]["client"]["url"], client)
 
     # assets
     idx = version["assetIndex"]
@@ -234,7 +241,7 @@ def download_files(game: Path, version: dict, features: dict, progress) -> None:
         h = obj["hash"]
         dest = game / "assets" / "objects" / h[:2] / h
         if not dest.exists():
-            jobs.append((f"{ASSETS_URL}/{h[:2]}/{h}", dest))
+            add(f"{ASSETS_URL}/{h[:2]}/{h}", dest)
 
     if not jobs:
         return
@@ -266,10 +273,14 @@ def download_java(game: Path, progress) -> str:
     _download(url, arq)
     base.mkdir(parents=True, exist_ok=True)
     if sistema == "windows":
-        zipfile.ZipFile(arq).extractall(base)
+        with zipfile.ZipFile(arq) as z:
+            z.extractall(base)
     else:
         with tarfile.open(arq) as t:
-            t.extractall(base, filter="data")
+            try:
+                t.extractall(base, filter="data")
+            except TypeError:   # Python antigo sem o parâmetro filter
+                t.extractall(base)
     arq.unlink(missing_ok=True)
     achado = next(base.rglob(f"bin/{exe}"), None)
     if not achado:
@@ -327,7 +338,12 @@ def build_command(game: Path, version: dict, java: str, cfg: dict) -> list[str]:
     # personagem (nome/espécie/história) agora é criado dentro do servidor, na 1ª entrada
     # G1NewSizePercent & cia são experimentais: o unlock tem que vir ANTES (config salva antiga não tem)
     cmd.append("-XX:+UnlockExperimentalVMOptions")
-    cmd += [a for a in shlex.split(cfg.get("jvm_args", "") or "") if a != "-XX:+UnlockExperimentalVMOptions"]
+    try:
+        extras = shlex.split(cfg.get("jvm_args", "") or "", posix=platform.system() != "Windows")
+    except ValueError:   # aspas desbalanceadas digitadas nas configurações
+        extras = (cfg.get("jvm_args", "") or "").split()
+    cmd += [a for a in extras if a != "-XX:+UnlockExperimentalVMOptions"
+            and not a.startswith(("-Xmx", "-Xms"))]   # RAM vem só dos campos de RAM (Xms > Xmx impede o jogo de abrir)
     cmd += expand(version["arguments"]["jvm"])
     cmd.append(version["mainClass"])
     cmd += expand(version["arguments"]["game"])
@@ -372,10 +388,17 @@ def launch(game: Path, java: str, cfg: dict, progress) -> subprocess.Popen:
     logs.mkdir(exist_ok=True)
     out = open(logs / "launcher-saida.log", "w", encoding="utf-8", errors="replace")
     (logs / "launcher-comando.txt").write_text("\n".join(cmd), encoding="utf-8")
-    # Windows limita a linha de comando a 32 mil caracteres: os argumentos vão num arquivo (java @arquivo)
-    argfile = logs / "launcher-args.txt"
-    argfile.write_text("\n".join('"' + a.replace("\\", "\\\\").replace('"', '\\"') + '"' for a in cmd[1:]),
-                       encoding="utf-8")
     extra = ({"creationflags": 0x08000000 | 0x00000200} if platform.system() == "Windows"  # sem janela + grupo próprio
              else {"start_new_session": True})
-    return subprocess.Popen([cmd[0], f"@{argfile}"], cwd=game, stdout=out, stderr=subprocess.STDOUT, **extra)
+    args = cmd
+    # Windows limita a linha de comando a 32 mil caracteres: só nesse caso os argumentos vão num arquivo (java @arquivo).
+    # Por padrão vai direto (unicode): o @arquivo lê no código ANSI e estraga caminho com acento (C:\Users\João).
+    if platform.system() == "Windows" and len(subprocess.list2cmdline(cmd)) > 30000:
+        argfile = logs / "launcher-args.txt"
+        argfile.write_text("\n".join('"' + a.replace("\\", "\\\\").replace('"', '\\"') + '"' for a in cmd[1:]),
+                           encoding="utf-8")
+        args = [cmd[0], f"@{argfile}"]
+    try:
+        return subprocess.Popen(args, cwd=game, stdout=out, stderr=subprocess.STDOUT, **extra)
+    finally:
+        out.close()   # o processo filho já herdou o arquivo

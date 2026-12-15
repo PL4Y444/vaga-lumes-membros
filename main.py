@@ -138,6 +138,7 @@ class Api:
     def __init__(self):
         self.window = None
         self.busy = False
+        self._trava = threading.Lock()
         self.cfg = core.load_config()
         for k, v in DEFAULTS.items():
             self.cfg.setdefault(k, v)
@@ -185,9 +186,10 @@ class Api:
         """Texto que será enviado. Mostrado antes pra pessoa ver. Sem IP, UUID, chat, coordenada ou nome."""
         import platform
         # nick do jogo é o que some do texto; nome do usuário do sistema já sai pelo caminho (C:\Users\<nome> -> ~)
-        nomes = [self.cfg.get("nick")]
+        nomes = [a.get("name") for a in self.cfg.get("accounts", []) if isinstance(a, dict)] + [self.cfg.get("active")]
+        usuario = _usuario_sistema()
         def limpa(t: str) -> str:
-            return limpa_relatorio(t, nomes)
+            return limpa_relatorio(t, nomes + [usuario])
         linhas = [
             "Relatório Vaga-Lumes",
             f"Sistema: {platform.system()} {platform.release()} ({platform.machine()})",
@@ -248,7 +250,7 @@ class Api:
         if usados and agora - usados[-1] < 30:
             return {"ok": False, "motivo": "Espere 30 segundos entre um relatório e outro."}
         import json, urllib.request
-        body = json.dumps({"content": (texto or "")[:1900]}).encode("utf-8")
+        body = json.dumps({"content": (texto or "")[:1900], "allowed_mentions": {"parse": []}}).encode("utf-8")
         req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "User-Agent": "VagaLumes-Launcher"})
         try:
             with urllib.request.urlopen(req, timeout=15) as r:
@@ -459,11 +461,12 @@ class Api:
 
     # ------------------------------------------------------------ verificar / jogar
     def _run(self, job) -> dict:
-        if self.busy:
-            return {"ok": False, "msg": "Já tem uma tarefa em andamento."}
+        with self._trava:   # teste e marca juntos: dois cliques seguidos não abrem duas tarefas
+            if self.busy:
+                return {"ok": False, "msg": "Já tem uma tarefa em andamento."}
+            self.busy = True
 
         def wrapper():
-            self.busy = True
             try:
                 job()
             except Exception as e:  # mostra a causa em linguagem simples
@@ -591,7 +594,6 @@ def reabrir() -> None:
 def auto_update() -> None:
     """Atualiza o próprio launcher pelo GitHub e reabre (não roda numa cópia git, ex.: PC do dono).
     No máximo um reinício por execução: a cópia que nasce do reinício não reinicia de novo."""
-    import os, sys
     if (ROOT / ".git").exists() or os.environ.get(_FLAG_REABERTO):
         return
     try:
@@ -599,8 +601,7 @@ def auto_update() -> None:
         remoto.set_token(cfg.get("github_token", ""))
         url = cfg.get("manifest_url")
         if url and remoto.atualizar_app(url, ROOT):
-            os.environ[_FLAG_REABERTO] = "1"
-            os.execv(sys.executable, [sys.executable] + sys.argv)
+            reabrir()   # os.execv no Windows quebra caminho com espaço/acento e duplica argv no .exe
     except Exception:
         vlog.exc("auto_update falhou")  # sem internet: abre a versão que já tem
 
@@ -631,7 +632,7 @@ def icone_atalhos() -> None:
     ico = ROOT / "assets" / "lampiao.ico"
     if not ico.exists():
         return
-    alvo = f"{ico},0"
+    alvo = f"{ico},0".replace("'", "''")   # apóstrofo no nome da pasta quebraria o PowerShell
     ps = (
         "$s=New-Object -ComObject WScript.Shell;"
         "$d=@([Environment]::GetFolderPath('Desktop'), (Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs'));"
@@ -658,7 +659,6 @@ def main():
     import sys
     sys.excepthook = lambda *a: vlog.log("Erro não tratado: " + "".join(__import__("traceback").format_exception(*a)))
     auto_update()
-    import sys
     if sys.platform == "win32":
         threading.Thread(target=icone_atalhos, daemon=True).start()
         try:

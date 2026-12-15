@@ -1,5 +1,13 @@
 [
  {
+  "data": "15/12/2026 20:45",
+  "titulo": "Atualização 15/12",
+  "itens": [
+   "Correções internas do launcher",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "15/12/2026 20:08",
   "titulo": "Atualização 15/12",
   "itens": [
@@ -144,14 +152,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Botão □ no topo: alterna tela cheia.",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 18:30",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Relatório de erro: agora você pode descrever o problema antes de enviar.",
    "Launcher/tela inicial atualizados"
   ]
  }
