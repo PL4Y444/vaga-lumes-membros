@@ -293,6 +293,10 @@ class Api:
     def minimize(self) -> None:
         self.window.minimize()
 
+    def toggle_tela_cheia(self) -> None:
+        """Alterna tela cheia / janela (o botão □ do topo)."""
+        self.window.toggle_fullscreen()
+
     # ------------------------------------------------------------ verificar / jogar
     def _run(self, job) -> dict:
         if self.busy:

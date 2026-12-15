@@ -256,6 +256,15 @@
   .comp .bom { color: #8fe27a; } .comp .ruim { color: #ff8a7a; }
   .comp tr.sel1 td { background: rgba(160,90,240,.16); }
 </style>
+<style>
+#termo{position:fixed;inset:0;z-index:99999;background:rgba(10,6,18,.94);display:none;align-items:center;justify-content:center;font-family:inherit;color:#fff}
+#termo .caixa{max-width:640px;width:90%;max-height:88vh;overflow:auto;background:#1b1426;border:2px solid #b68cff;border-radius:10px;padding:22px 26px;line-height:1.5}
+#termo h2{margin:0 0 12px;font-size:20px;color:#d9c2ff}
+#termo ol{padding-left:20px}
+#termo input{width:100%;box-sizing:border-box;margin-top:14px;padding:10px;font-size:16px;background:#0f0a18;color:#fff;border:1px solid #b68cff;border-radius:6px}
+#termo button{margin-top:12px;padding:10px 18px;font-size:16px;background:#6b3fb0;color:#fff;border:0;border-radius:6px;cursor:pointer}
+#termo .erro{color:#ff9a9a;min-height:1em;margin-top:6px;font-size:14px}
+</style>
 </head>
 <body>
 <div class="tela" id="tela">
@@ -386,6 +395,7 @@ async function recarregar() {
   S = await api().get_state();
   if (velho) { S.server = velho.server; S.check = velho.check; S.optional = velho.optional; S.appUpdate = velho.appUpdate; }
   render();
+  if (!S.cfg.termo_aceito) mostrarTermo();
   carregarNoticias();
   api().server_status().then(r => { S.server = r; renderServidor(); });
   api().check_state().then(r => {
@@ -1024,6 +1034,57 @@ for (let i = 0; i < 9; i++) {
 montarSlots();
 pintarIcones();
 window.addEventListener('pywebviewready', recarregar);
+</script>
+<div id="termo">
+  <div class="caixa">
+    <h2>Termo de uso do launcher Vaga-Lumes</h2>
+    <ol>
+      <li>O launcher <b>não coleta nada do seu PC sozinho</b> e não envia dados em segundo plano.</li>
+      <li>Informações só são enviadas se você clicar em <b>"Enviar relatório de erro"</b>, e você vê o conteúdo antes de enviar.</li>
+      <li>O relatório tem: versão do launcher, sistema operacional, memória RAM, versão do Java e o texto do erro. <b>Não tem</b> nome real, e-mail, IP nem arquivos pessoais.</li>
+      <li>Você pode recusar. O jogo funciona normalmente.</li>
+      <li>Os relatórios servem só para corrigir problemas do launcher e do servidor.</li>
+    </ol>
+    <p>Para continuar, leia o termo e digite exatamente: <b>li e aceito</b></p>
+    <input id="termo-campo" placeholder="li e aceito" autocomplete="off">
+    <div class="erro" id="termo-erro"></div>
+    <button id="termo-ok">Aceito o termo</button>
+  </div>
+</div>
+<script>
+function mostrarTermo(){ $('termo').style.display = 'flex'; }
+$('termo-ok').onclick = async () => {
+  const r = await api().aceitar_termo($('termo-campo').value);
+  if (r.ok) { $('termo').style.display = 'none'; S.cfg.termo_aceito = 'ok'; }
+  else $('termo-erro').textContent = 'Digite exatamente: li e aceito';
+};
+</script>
+<button id="rel-abrir" title="Enviar relatório de erro" style="position:fixed;right:12px;bottom:12px;z-index:9000;padding:6px 10px;font-size:13px;background:#2a1f3d;color:#d9c2ff;border:1px solid #b68cff;border-radius:6px;cursor:pointer">Relatório de erro</button>
+<div id="rel" style="position:fixed;inset:0;z-index:99998;background:rgba(10,6,18,.94);display:none;align-items:center;justify-content:center;color:#fff">
+  <div style="max-width:640px;width:90%;max-height:88vh;overflow:auto;background:#1b1426;border:2px solid #b68cff;border-radius:10px;padding:22px 26px">
+    <h2 style="margin:0 0 10px;font-size:20px;color:#d9c2ff">Relatório de erro</h2>
+    <p style="font-size:14px">Descreva o que aconteceu (opcional, mas ajuda muito):</p>
+    <textarea id="rel-desc" rows="3" maxlength="500" placeholder="Ex.: travou ao clicar em jogar" style="width:100%;box-sizing:border-box;background:#0f0a18;color:#fff;border:1px solid #b68cff;border-radius:6px;padding:8px;font-size:14px"></textarea>
+    <p style="font-size:14px">Este é o texto que será enviado. Confira antes:</p>
+    <pre id="rel-texto" style="white-space:pre-wrap;background:#0f0a18;padding:10px;border-radius:6px;font-size:12px;max-height:45vh;overflow:auto"></pre>
+    <div id="rel-msg" style="min-height:1.2em;margin-top:8px;font-size:14px"></div>
+    <button id="rel-enviar" style="margin-top:10px;padding:10px 18px;background:#6b3fb0;color:#fff;border:0;border-radius:6px;cursor:pointer">Enviar</button>
+    <button id="rel-cancelar" style="margin-top:10px;padding:10px 18px;background:#2a1f3d;color:#fff;border:0;border-radius:6px;cursor:pointer">Cancelar</button>
+  </div>
+</div>
+<script>
+$('rel-abrir').onclick = async () => {
+  $('rel').style.display = 'flex'; $('rel-msg').textContent = '';
+  $('rel-texto').textContent = await api().preparar_relatorio();
+};
+$('rel-cancelar').onclick = () => { $('rel').style.display = 'none'; };
+$('rel-enviar').onclick = async () => {
+  $('rel-msg').textContent = 'Enviando...';
+  const desc = $('rel-desc').value.trim();
+  const corpo = (desc ? 'Descrição: ' + desc + '\n\n' : '') + $('rel-texto').textContent;
+  const r = await api().enviar_relatorio(corpo);
+  $('rel-msg').textContent = r.ok ? 'Relatório enviado. Obrigado!' : (r.motivo || 'Falhou ao enviar.');
+};
 </script>
 </body>
 </html>

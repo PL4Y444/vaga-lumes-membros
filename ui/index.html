@@ -34,6 +34,7 @@
   /* ---------------- janela ---------------- */
   #arrastar { --x: 40; --y: 0; --w: 1480; --h: 40; }
   #w-min { --x: 1536; --y: 8; --w: 36; --h: 34; }
+  #w-max { --x: 1580; --y: 8; --w: 36; --h: 34; }
   #w-fechar { --x: 1626; --y: 2; --w: 44; --h: 42; }
 
   /* ---------------- menu lateral (texto e ícones são da arte) ---------------- */
@@ -271,6 +272,7 @@
   <!-- janela -->
   <div id="arrastar" class="p pywebview-drag-region"></div>
   <button id="w-min" class="p hot" title="Minimizar"></button>
+  <button id="w-max" class="p hot" title="Tela cheia / Restaurar"></button>
   <button id="w-fechar" class="p hot" title="Fechar"></button>
 
   <!-- menu lateral -->
@@ -714,6 +716,7 @@ document.querySelectorAll('[data-link]').forEach(b => b.onclick = async () => {
 });
 $('w-min').onclick = $('c-min').onclick = () => api().minimize();
 $('w-fechar').onclick = $('c-fechar').onclick = () => api().quit();
+$('w-max').onclick = () => api().toggle_tela_cheia();
 
 /* =================================================================================
    CRIAÇÃO DE PERSONAGEM — espécies definidas pelo dono (referencias-roxo/especies.md)
