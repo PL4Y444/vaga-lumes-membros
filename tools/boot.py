@@ -5,6 +5,10 @@ import os, sys, runpy, shutil, subprocess
 import base64, glob, hashlib, json, platform, re, shlex, socket, tarfile, zipfile  # noqa
 import threading, time, urllib.parse, urllib.request, webbrowser, ctypes, ssl, pathlib  # noqa
 import concurrent.futures, webview  # noqa
+try:
+    import _cffi_backend, clr_loader, pythonnet  # noqa (winforms do pywebview)
+except Exception:
+    pass
 
 DEST = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "Vaga-Lumes")
 EXE = os.path.join(DEST, "Vaga-Lumes.exe")
