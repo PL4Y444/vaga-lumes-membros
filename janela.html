@@ -401,7 +401,7 @@ function toast(msg) {
 async function recarregar() {
   const velho = S;
   S = await api().get_state();
-  document.body.classList.toggle('tela-cheia', !!S.cfg.fullscreen);
+  aplicaTelaCheia(!!S.cfg.fullscreen);
   if (velho) { S.server = velho.server; S.check = velho.check; S.optional = velho.optional; S.appUpdate = velho.appUpdate; }
   render();
   if (!S.cfg.termo_aceito) mostrarTermo();
@@ -578,7 +578,7 @@ function renderConfig() {
             <button class="btn" id="b-java-pick">Escolher...</button>
           </div>
           <div id="java-lista" style="margin-top:8px"><button class="btn sec" id="b-java-det">Detectar Java instalado</button></div>
-          <div class="nota">O Minecraft 1.21.1 precisa do Java 21 ou mais novo.</div>
+          <div class="nota">O Minecraft 1.21.1 precisa do Java 21. No automático, o launcher usa só o 21 (baixa se não tiver).</div>
         </div>
         <div class="campo-l"><label>Memória mínima: <b id="t-min">${c.ram_min_gb} GB</b></label>
           <input type="range" id="f-min" min="1" max="${maxRam}" value="${c.ram_min_gb}"></div>
@@ -647,7 +647,7 @@ function renderConfig() {
   $('sec-' + abaCfg).classList.add('vis');
   pintarProg('prog-cfg');
 
-  const salvar = async dados => { S.cfg = await api().save(dados); document.body.classList.toggle('tela-cheia', !!S.cfg.fullscreen); escala(); };
+  const salvar = async dados => { S.cfg = await api().save(dados); aplicaTelaCheia(!!S.cfg.fullscreen); };
   $('b-java-auto').onclick = async () => { await salvar({ java_path: '' }); $('f-java').value = ''; toast('Java automático'); };
   $('b-java-pick').onclick = async () => { const p = await api().pick_java(); if (p) { $('f-java').value = p; S.cfg.java_path = p; } };
   $('b-java-det').onclick = async () => {
@@ -655,7 +655,7 @@ function renderConfig() {
     const lista = await api().detect_java();
     $('java-lista').innerHTML = lista.length ? lista.map(j => `
       <div class="java-item" data-path="${esc(j.path)}">${esc(j.path)}
-        <small class="${j.version && j.version >= 21 ? '' : 'ruim'}">Java ${j.version ?? '?'}</small></div>`).join('')
+        <small class="${j.version === 21 ? '' : 'ruim'}">Java ${j.version ?? '?'}</small></div>`).join('')
       : '<span class="nota">Nenhum Java encontrado. Use "Escolher...".</span>';
     $('java-lista').querySelectorAll('.java-item').forEach(el => el.onclick = async () => {
       await salvar({ java_path: el.dataset.path }); $('f-java').value = el.dataset.path; toast('Java selecionado');
@@ -748,11 +748,17 @@ function escala() {
   document.documentElement.style.setProperty('--s', Math.min(innerWidth / 1344, innerHeight / 756));
 }
 window.addEventListener('resize', escala);
+// tela cheia: sem arrastar (tira a classe pywebview-drag-region das barras; volta ao sair)
+function aplicaTelaCheia(cheia) {
+  document.body.classList.toggle('tela-cheia', !!cheia);
+  document.querySelectorAll('.pywebview-drag-region').forEach(el => { el.classList.remove('pywebview-drag-region'); el.dataset.arr = '1'; });
+  if (!cheia) document.querySelectorAll('[data-arr]').forEach(el => { el.classList.add('pywebview-drag-region'); delete el.dataset.arr; });
+  escala();
+}
 $('w-max').onclick = async () => {
   const cheia = await api().toggle_tela_cheia();
   if (S.cfg) S.cfg.fullscreen = !!cheia;
-  document.body.classList.toggle('tela-cheia', !!cheia);
-  escala();
+  aplicaTelaCheia(cheia);
 };
 escala();
 

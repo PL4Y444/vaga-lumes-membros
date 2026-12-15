@@ -351,22 +351,23 @@ class Api:
         """Põe a janela em tela cheia ou no tamanho salvo (width/height). Roda na thread da API."""
         if not self.window:
             return
-        # a janela é criada com resizable=False; sem isso o resize/fullscreen pode ser ignorado
-        try:
-            self.window.resizable = True
-        except Exception:
-            pass
         try:
             if full != self.tela_cheia:
+                # tela cheia real (Windows: ocupa o monitor inteiro); pywebview guarda e restaura posição/tamanho
                 self.window.toggle_fullscreen()
             self.tela_cheia = full
+            # em tela cheia fica acima da barra de tarefas
+            self.window.on_top = bool(full)
             if not full:
                 w = max(640, int(self.cfg.get("width") or 1344))
                 h = max(480, int(self.cfg.get("height") or 756))
                 self.window.resize(w, h)
+        except Exception as e:
+            print("[janela]", e)
         finally:
+            # o resize/arrasto só é desligado na tela cheia (pywebview só lê esta flag ao criar a janela)
             try:
-                self.window.resizable = False
+                self.window.resizable = not full
             except Exception:
                 pass
 
@@ -445,17 +446,21 @@ class Api:
 
     def _java(self, game: Path) -> str:
         """Java 21 (exato, exigido pelo Minecraft 1.21.1). Config preenchido é respeitado; automático só usa o 21."""
+        aviso = ""
         if self.cfg["java_path"]:
             ver = files.java_version(self.cfg["java_path"])
-            if ver is None:
-                raise RuntimeError("Não consegui rodar o Java escolhido. Troque em Java & Desempenho.")
-            aviso = "" if ver == 21 else " (aviso: o Minecraft 1.21.1 foi feito pro Java 21)"
-            self._progress(1, f"Usando Java {ver}{aviso}")
-            return self.cfg["java_path"]
+            if ver == 21:
+                self._progress(1, "Usando Java 21")
+                return self.cfg["java_path"]
+            # Caminho salvo que não é Java 21 (ex.: 25 detectado antes): ignora e limpa a config.
+            self.cfg["java_path"] = ""
+            self._save()
+            aviso = "Java salvo não era 21; "
         achado = files.escolher_java(files.detect_java())
         if achado is None:
+            self._progress(1, aviso + "baixando Java 21" if aviso else "Baixando Java 21")
             return game_mod.download_java(game, self._progress)
-        self._progress(1, "Usando Java 21")
+        self._progress(1, aviso + "usando Java 21" if aviso else "Usando Java 21")
         return achado
 
 
@@ -477,24 +482,33 @@ def pagina() -> str:
     return str(arq)
 
 
+# marca de "esta cadeia já reabriu": a cópia nova herda a variável e não reabre de novo (evita loop de abrir/fechar)
+_FLAG_REABERTO = "VAGALUMES_REABERTO"
+
+
 def reabrir() -> None:
     """Abre uma nova cópia do launcher e encerra esta (exe congelado: sys.executable já é o .exe)."""
     import sys
+    if os.environ.get(_FLAG_REABERTO):
+        return
+    os.environ[_FLAG_REABERTO] = "1"
     args = sys.argv[1:] if getattr(sys, "frozen", False) else sys.argv
     subprocess.Popen([sys.executable] + args, cwd=str(ROOT))
     os._exit(0)
 
 
 def auto_update() -> None:
-    """Atualiza o próprio launcher pelo GitHub e reabre (não roda numa cópia git, ex.: PC do dono)."""
+    """Atualiza o próprio launcher pelo GitHub e reabre (não roda numa cópia git, ex.: PC do dono).
+    No máximo um reinício por execução: a cópia que nasce do reinício não reinicia de novo."""
     import os, sys
-    if (ROOT / ".git").exists():
+    if (ROOT / ".git").exists() or os.environ.get(_FLAG_REABERTO):
         return
     try:
         cfg = core.load_config()
         remoto.set_token(cfg.get("github_token", ""))
         url = cfg.get("manifest_url")
         if url and remoto.atualizar_app(url, ROOT):
+            os.environ[_FLAG_REABERTO] = "1"
             os.execv(sys.executable, [sys.executable] + sys.argv)
     except Exception:
         pass  # sem internet: abre a versão que já tem
@@ -545,6 +559,8 @@ def _ajusta_inicio(api) -> None:
     Depois que a janela aparece, reaplica o tamanho salvo (quando não está em tela cheia)."""
     if not api.cfg.get("fullscreen"):
         api._aplica_janela(False)
+    elif api.window:
+        api.window.on_top = True   # abriu em tela cheia: fica acima da barra de tarefas
 
 
 def main():

@@ -401,7 +401,7 @@ function toast(msg) {
 async function recarregar() {
   const velho = S;
   S = await api().get_state();
-  document.body.classList.toggle('tela-cheia', !!S.cfg.fullscreen);
+  aplicaTelaCheia(!!S.cfg.fullscreen);
   if (velho) { S.server = velho.server; S.check = velho.check; S.optional = velho.optional; S.appUpdate = velho.appUpdate; }
   render();
   if (!S.cfg.termo_aceito) mostrarTermo();
@@ -647,7 +647,7 @@ function renderConfig() {
   $('sec-' + abaCfg).classList.add('vis');
   pintarProg('prog-cfg');
 
-  const salvar = async dados => { S.cfg = await api().save(dados); document.body.classList.toggle('tela-cheia', !!S.cfg.fullscreen); escala(); };
+  const salvar = async dados => { S.cfg = await api().save(dados); aplicaTelaCheia(!!S.cfg.fullscreen); };
   $('b-java-auto').onclick = async () => { await salvar({ java_path: '' }); $('f-java').value = ''; toast('Java automático'); };
   $('b-java-pick').onclick = async () => { const p = await api().pick_java(); if (p) { $('f-java').value = p; S.cfg.java_path = p; } };
   $('b-java-det').onclick = async () => {
@@ -748,11 +748,17 @@ function escala() {
   document.documentElement.style.setProperty('--s', Math.min(innerWidth / 1344, innerHeight / 756));
 }
 window.addEventListener('resize', escala);
+// tela cheia: sem arrastar (tira a classe pywebview-drag-region das barras; volta ao sair)
+function aplicaTelaCheia(cheia) {
+  document.body.classList.toggle('tela-cheia', !!cheia);
+  document.querySelectorAll('.pywebview-drag-region').forEach(el => { el.classList.remove('pywebview-drag-region'); el.dataset.arr = '1'; });
+  if (!cheia) document.querySelectorAll('[data-arr]').forEach(el => { el.classList.add('pywebview-drag-region'); delete el.dataset.arr; });
+  escala();
+}
 $('w-max').onclick = async () => {
   const cheia = await api().toggle_tela_cheia();
   if (S.cfg) S.cfg.fullscreen = !!cheia;
-  document.body.classList.toggle('tela-cheia', !!cheia);
-  escala();
+  aplicaTelaCheia(cheia);
 };
 escala();
 

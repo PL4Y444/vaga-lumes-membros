@@ -1,5 +1,13 @@
 [
  {
+  "data": "15/12/2026 19:41",
+  "titulo": "Atualização 15/12",
+  "itens": [
+   "Java: só Java 21 no automático; correções da janela e do relatório.",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "15/12/2026 19:12",
   "titulo": "Atualização 15/12",
   "itens": [
@@ -145,13 +153,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 17:09",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Mods novos: Carry On, CloudWorks API, Diet - AppleSeed Edition, Faewulf's Lib, Piggyback"
   ]
  }
 ]
