@@ -7,6 +7,8 @@ manifest = {"versao": "...", "app": [{"path","sha1","size"}], "modpack": [{"path
 import hashlib
 import json
 import shutil
+import threading
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -21,22 +23,72 @@ def set_token(token: str) -> None:
 ESTADO = ".vl-manifest.json"   # último manifesto aplicado (na pasta do jogo)
 
 
-def _sha1(path: Path) -> str:
+def _sha1_real(path: Path) -> str:
     h = hashlib.sha1()
     with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 16), b""):
+        for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+# cache de sha1 por caminho + tamanho + data de modificação (não relê arquivo que não mudou)
+_CACHE_ARQ = Path.home() / ".vl-sha1-cache.json"
+_cache, _cache_lock, _cache_sujo = None, threading.Lock(), False
+
+
+def _cache_load() -> dict:
+    global _cache
+    if _cache is None:
+        try:
+            _cache = json.loads(_CACHE_ARQ.read_text())
+        except (OSError, ValueError):
+            _cache = {}
+    return _cache
+
+
+def salvar_cache() -> None:
+    global _cache_sujo
+    with _cache_lock:
+        if _cache_sujo and _cache is not None:
+            try:
+                _CACHE_ARQ.write_text(json.dumps(_cache))
+                _cache_sujo = False
+            except OSError:
+                pass
+
+
+def _sha1(path: Path, cache: bool = True) -> str:
+    global _cache_sujo
+    st = path.stat()
+    chave, marca = str(path), [st.st_size, st.st_mtime_ns]
+    with _cache_lock:
+        c = _cache_load()
+        if cache and c.get(chave, [None])[:2] == marca:
+            return c[chave][2]
+    h = _sha1_real(path)
+    with _cache_lock:
+        _cache_load()[chave] = marca + [h]
+        _cache_sujo = True
+    return h
 
 
 def _base(url: str) -> str:
     return url.rsplit("/", 1)[0] + "/"
 
 
-def fetch(url: str) -> dict:
+_ult_fetch = {}
+
+
+def fetch(url: str, timeout: float = 15, max_idade: float = 0) -> dict:
+    """max_idade > 0: reaproveita o manifesto baixado há menos de max_idade segundos."""
+    v = _ult_fetch.get(url)
+    if max_idade and v and time.monotonic() - v[0] < max_idade:
+        return v[1]
     req = urllib.request.Request(url, headers={**UA, "Cache-Control": "no-cache"})
-    with urllib.request.urlopen(req, timeout=15) as r:
-        return json.loads(r.read().decode("utf-8"))
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        man = json.loads(r.read().decode("utf-8"))
+    _ult_fetch[url] = (time.monotonic(), man)
+    return man
 
 
 def _baixar(url: str, dest: Path, sha1: str) -> None:
@@ -44,7 +96,7 @@ def _baixar(url: str, dest: Path, sha1: str) -> None:
     tmp = dest.with_name(dest.name + ".part")
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(tmp, "wb") as f:
         shutil.copyfileobj(r, f)
-    if _sha1(tmp) != sha1:
+    if _sha1_real(tmp) != sha1:
         tmp.unlink(missing_ok=True)
         raise RuntimeError(f"arquivo corrompido no download: {dest.name}")
     tmp.replace(dest)
@@ -57,7 +109,7 @@ def _url(base: str, pasta: str, path: str) -> str:
 # ---------------------------------------------------------------- launcher
 def atualizar_app(url: str, root: Path) -> int:
     """Baixa arquivos do launcher que mudaram. Retorna quantos trocou."""
-    man = fetch(url)
+    man = fetch(url, timeout=6)
     base, n = _base(url), 0
     for f in man.get("app", []):
         dest = root / f["path"]
@@ -65,6 +117,7 @@ def atualizar_app(url: str, root: Path) -> int:
             continue
         _baixar(base + urllib.parse.quote(f["path"]), dest, f["sha1"])
         n += 1
+    salvar_cache()
     return n
 
 
@@ -81,7 +134,7 @@ def _opt_key(path: str, optional_mods: dict):
 
 def quick_check(url: str, game: Path, optional: dict, optional_mods: dict) -> dict:
     try:
-        man = fetch(url)
+        man = fetch(url, max_idade=30)
     except Exception:
         return {"ok": False, "missing": 0, "reason": "sem conexão com o servidor de atualização"}
     falta = 0
@@ -141,17 +194,18 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
         if not dest.exists() or dest.stat().st_size != f["size"]:
             _baixar(_url(base, "modpack", p), dest, f["sha1"])
             copied += 1
-        elif deep and _sha1(dest) != f["sha1"]:
+        elif deep and _sha1(dest, cache=False) != f["sha1"]:
             _baixar(_url(base, "modpack", p), dest, f["sha1"])
             repaired += 1
     game.mkdir(parents=True, exist_ok=True)
     estado.write_text(json.dumps(man))
+    salvar_cache()
     return {"copied": copied, "repaired": repaired, "total": total}
 
 
 def optional_status(url: str, optional_mods: dict) -> dict:
     try:
-        nomes = [f["path"][5:] for f in fetch(url).get("modpack", []) if f["path"].startswith("mods/")]
+        nomes = [f["path"][5:] for f in fetch(url, max_idade=30).get("modpack", []) if f["path"].startswith("mods/")]
     except Exception:
         nomes = []
     return {k: {"label": lab, "available": any(pat.search(n) for n in nomes)}

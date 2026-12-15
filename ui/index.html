@@ -19,7 +19,7 @@
 
   /* A arte (1344x756) é a janela. Só o que muda é desenhado por cima, em % da arte. */
   .tela { position: relative; width: 100vw; height: 100vh;
-    background: #0b0805 url('../assets/fundo.png') 0 0 / 100% 100% no-repeat; }
+    background: #0b0805 url('../assets/fundo.webp') 0 0 / 100% 100% no-repeat; }
   .abs { position: absolute; }
   .hot { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; }
   /* hover estilo Minecraft: luz quente + moldura dourada pixelada (sem caixa sobrando) */
@@ -52,10 +52,13 @@
   /* ---------------- topo ---------------- */
   #status-srv { left: 39.8%; top: 7.67%; width: 20.31%; height: 4.76%; display: flex; align-items: center; justify-content: center;
     gap: 9px; font-size: 15px; background: #2b2a27; border: 2px solid #4b4a46; border-radius: 3px; box-shadow: inset 0 0 0 1px #111; }
-  #status-srv .bola { width: 11px; height: 11px; border-radius: 50%; background: var(--verm); }
-  #status-srv.on .bola { background: var(--verde); animation: pulso 1.6s infinite; }
+  #status-srv .bola { position: relative; width: 11px; height: 11px; border-radius: 50%; background: var(--verm); }
+  #status-srv.on .bola { background: var(--verde); }
+  #status-srv.on .bola::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: rgba(94,224,90,.7);
+    animation: pulso 1.6s infinite; will-change: transform, opacity; }
   #status-srv .sep { opacity: .5; }
-  @keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(94,224,90,.7); } 70% { box-shadow: 0 0 0 9px rgba(94,224,90,0); } 100% { box-shadow: 0 0 0 0 rgba(94,224,90,0); } }
+  @keyframes pulso { 0% { transform: scale(1); opacity: 1; } 70% { transform: scale(2.6); opacity: 0; } 100% { transform: scale(1); opacity: 0; } }
+  body.parado * { animation-play-state: paused !important; }
 
   #conta { left: 84.08%; top: 7.94%; width: 11.76%; height: 5.29%; z-index: 5; }
   #conta-btn { width: 100%; height: 100%; display: flex; align-items: center; gap: 9px; padding: 0 10px; cursor: pointer;
@@ -264,7 +267,20 @@ function toast(msg) {
   const t = $('toast'); t.textContent = msg; t.classList.add('vis');
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('vis'), 2600);
 }
-async function recarregar() { S = await api().get_state(); render(); }
+// estado rápido primeiro (janela pronta na hora); servidor e arquivos chegam depois, em paralelo
+async function recarregar() {
+  const velho = S;
+  S = await api().get_state();
+  if (velho) { S.server = velho.server; S.check = velho.check; S.optional = velho.optional; }
+  render();
+  api().server_status().then(r => { S.server = r; renderServidor(); });
+  api().check_state().then(r => {
+    S.check = r.check; S.optional = r.optional; renderCheck();
+    if (abaAtual === 'config' && abaCfg === 'modpack') renderConfig();
+  });
+}
+// janela minimizada/escondida: pausa animações
+document.addEventListener('visibilitychange', () => document.body.classList.toggle('parado', document.hidden));
 
 function vidasHtml(n) {
   let v = '';
@@ -272,9 +288,9 @@ function vidasHtml(n) {
   return v + `<b>${n} / 5</b>`;
 }
 
-function render() {
-  const c = S.cfg, srv = S.server;
-  const st = $('status-srv');
+function renderServidor() {
+  const srv = S.server, st = $('status-srv');
+  if (srv === undefined) return;
   if (srv) {
     st.classList.add('on');
     $('srv-txt').innerHTML = `Servidor Online <span class="sep">|</span> ${srv.players}/${srv.max} jogadores`;
@@ -282,15 +298,23 @@ function render() {
     st.classList.remove('on');
     $('srv-txt').textContent = 'Servidor Offline';
   }
+}
+function renderCheck() {
+  const cs = $('c-status');
+  if (!S.check) { cs.className = 'status-v'; cs.textContent = 'Verificando...'; return; }
+  if (S.check.ok) { cs.className = 'status-v ok'; cs.textContent = 'Tudo atualizado!'; }
+  else { cs.className = 'status-v pend'; cs.textContent = S.check.reason || `${S.check.missing} arquivo(s) para atualizar`; }
+}
+function render() {
+  const c = S.cfg;
+  renderServidor();
   $('conta-nome').textContent = c.active;
   renderContaMenu();
 
   $('c-nome').textContent = c.active;
   $('c-vidas').innerHTML = vidasHtml(c.lives);
   $('c-versao').textContent = c.version_label;
-  const cs = $('c-status');
-  if (S.check.ok) { cs.className = 'status-v ok'; cs.textContent = 'Tudo atualizado!'; }
-  else { cs.className = 'status-v pend'; cs.textContent = S.check.reason || `${S.check.missing} arquivo(s) para atualizar`; }
+  renderCheck();
 
   $('c-ram').innerHTML = RAM_OPCOES.map(g =>
     `<option value="${g}" ${g === c.ram_gb ? 'selected' : ''} ${g > S.ram_total ? 'disabled' : ''}>${g} GB</option>`).join('');
@@ -387,7 +411,7 @@ function renderPerfil() {
 function trocarCfg(sec) { abaCfg = sec; renderConfig(); }
 
 function renderConfig() {
-  const c = S.cfg, opt = S.optional, maxRam = Math.max(2, S.ram_total);
+  const c = S.cfg, opt = S.optional || {}, maxRam = Math.max(2, S.ram_total);
   $('aba-corpo').innerHTML = `
   <div class="cfg">
     <div class="cfg-menu">

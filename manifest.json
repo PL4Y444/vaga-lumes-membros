@@ -1,10 +1,10 @@
 {
- "versao": "2026-12-14 23:09",
+ "versao": "2026-12-14 23:23",
  "app": [
   {
    "path": "main.py",
-   "sha1": "41488e554f5ae946edbd4ef3c53e2227bc901054",
-   "size": 12371
+   "sha1": "f448517fb451ab3f5cfa1c43cc8719813514dc39",
+   "size": 12965
   },
   {
    "path": "requirements.txt",
@@ -43,18 +43,18 @@
   },
   {
    "path": "launcher/remoto.py",
-   "sha1": "b9d2a9f0fe6fb741da98faddb0b4862b2f5635c5",
-   "size": 5774
+   "sha1": "fadb6e3b75b0eec4b05f3ad74984d311972f9f38",
+   "size": 7366
   },
   {
    "path": "ui/index.html",
-   "sha1": "498f3a7901f20f426caf31b8f1e68b11ba903b5f",
-   "size": 32822
+   "sha1": "4632635acabb95648f106f9ac72f7baf21ec3bb1",
+   "size": 33898
   },
   {
-   "path": "assets/fundo.png",
-   "sha1": "e8e5c5ccd435a1effca6f3c293af12dc53b0a91b",
-   "size": 1085971
+   "path": "assets/fundo.webp",
+   "sha1": "06703d511919d9a92410794d60cfbdffcdd51555",
+   "size": 153886
   },
   {
    "path": "assets/madeira.png",

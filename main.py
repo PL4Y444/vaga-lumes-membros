@@ -54,9 +54,15 @@ class Api:
     # ------------------------------------------------------------ util
     def _js(self, code: str) -> None:
         if self.window:
-            self.window.evaluate_js(code)
+            # run_js não espera resposta da página (evaluate_js trava a thread esperando)
+            (getattr(self.window, "run_js", None) or self.window.evaluate_js)(code)
 
     def _progress(self, pct: int, msg: str, state: str = "run") -> None:
+        # cada evaluate_js passa pela thread da janela: limita a ~12 por segundo (sync manda 1 por arquivo)
+        agora = time.monotonic()
+        if state == "run" and agora - getattr(self, "_ult_prog", 0) < 0.08:
+            return
+        self._ult_prog = agora
         self._js(f"setProgress({int(pct)}, {json.dumps(msg)}, {json.dumps(state)})")
 
     def _save(self) -> None:
@@ -77,16 +83,19 @@ class Api:
 
     # ------------------------------------------------------------ estado
     def get_state(self) -> dict:
+        """Só o que é instantâneo: a janela aparece pronta. Rede/arquivos vêm em server_status/check_state."""
+        return {"cfg": self.cfg, "ram_total": files.total_ram_gb()}
+
+    def server_status(self):
+        return core.ping_server(self.cfg["server_host"], int(self.cfg["server_port"]))
+
+    def check_state(self) -> dict:
         source, game = self._paths()
-        return {
-            "cfg": self.cfg,
-            "server": core.ping_server(self.cfg["server_host"], int(self.cfg["server_port"])),
-            "check": (remoto.quick_check(self.cfg["manifest_url"], game, self.cfg["optional"], files.OPTIONAL_MODS)
-                      if self._remoto() else files.quick_check(source, game, self.cfg["optional"])),
-            "optional": (remoto.optional_status(self.cfg["manifest_url"], files.OPTIONAL_MODS)
-                         if self._remoto() else files.optional_status(source)),
-            "ram_total": files.total_ram_gb(),
-        }
+        if self._remoto():
+            url = self.cfg["manifest_url"]   # o manifesto é baixado uma vez só (cache curto em remoto.fetch)
+            return {"check": remoto.quick_check(url, game, self.cfg["optional"], files.OPTIONAL_MODS),
+                    "optional": remoto.optional_status(url, files.OPTIONAL_MODS)}
+        return {"check": files.quick_check(source, game, self.cfg["optional"]), "optional": files.optional_status(source)}
 
     def save(self, data: dict) -> dict:
         for k, v in (data or {}).items():
