@@ -22,3 +22,13 @@ jobs:
       - run: pyinstaller --onefile --noconsole --name Vaga-Lumes --collect-all webview --add-data "app;app" tools/boot.py
       - uses: actions/upload-artifact@v4
         with: {name: "exe-${{ matrix.edicao }}", path: dist/Vaga-Lumes.exe}
+      - name: teste
+        shell: pwsh
+        run: |
+          Start-Process dist\Vaga-Lumes.exe
+          Start-Sleep 40
+          Test-Path "$env:LOCALAPPDATA\Vaga-Lumes\main.py"
+          Test-Path "$env:LOCALAPPDATA\Vaga-Lumes\Vaga-Lumes.exe"
+          Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Vaga-Lumes.lnk"
+          Get-Process Vaga-Lumes | Select-Object Id,MainWindowTitle
+          if (-not (Get-Process Vaga-Lumes -ErrorAction SilentlyContinue)) { exit 1 }
