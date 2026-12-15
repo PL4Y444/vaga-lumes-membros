@@ -24,9 +24,9 @@ DEFAULTS = {
     "server_port": 25565,
     "version_label": "1.21.1 - Modpack Oficial",
     "java_path": "",               # vazio = detectar sozinho
-    "ram_min_gb": 2,
-    "ram_gb": 4,
-    "jvm_args": "",
+    "ram_min_gb": 4,
+    "ram_gb": 6,
+    "jvm_args": "-XX:+UseG1GC -XX:MaxGCPauseMillis=130 -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:InitiatingHeapOccupancyPercent=15 -XX:+ParallelRefProcEnabled -XX:+PerfDisableSharedMem -XX:+DisableExplicitGC",
     "width": 1920,
     "height": 1080,
     "fullscreen": False,
