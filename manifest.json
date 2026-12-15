@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-15 16:31",
+ "versao": "2026-12-15 17:09",
  "app": [
   {
    "path": "main.py",
@@ -134,6 +134,11 @@
    "size": 84815916
   },
   {
+   "path": "mods/CloudWorksAPI-1.0.4-1.21.1.jar",
+   "sha1": "8fdc5e7613ea79c38f2b9f7c474a8d3f530f88fb",
+   "size": 390326
+  },
+  {
    "path": "mods/Clumps-neoforge-1.21.1-19.0.0.1.jar",
    "sha1": "fa2576297c7bd12b28aa7070e8141792bd66da4c",
    "size": 18382
@@ -259,6 +264,11 @@
    "size": 27476475
   },
   {
+   "path": "mods/appleseed-3.1.0-1.21.1.jar",
+   "sha1": "28dddb981bb554fc33fbb15a66aa197db1124ddd",
+   "size": 822093
+  },
+  {
    "path": "mods/appleskin-neoforge-mc1.21-3.0.9.jar",
    "sha1": "81cf0e668f991f83ac8820c386fbd6c9c3602246",
    "size": 75804
@@ -332,6 +342,11 @@
    "path": "mods/caelus-neoforge-7.0.1+1.21.1.jar",
    "sha1": "e4c2e1af4e3082d68f7df75f7c8ce30116d71515",
    "size": 50235
+  },
+  {
+   "path": "mods/carryon-neoforge-1.21.1-2.2.6.13.jar",
+   "sha1": "2ceb0d9284525b6cb2a214c88cf6511cab91f601",
+   "size": 361486
   },
   {
    "path": "mods/citadel-1.21.1-2.7.6.jar",
@@ -442,6 +457,11 @@
    "path": "mods/expanded_combat-1.21.1-3.3.12.jar",
    "sha1": "de00110e2bee37a701580e86e93ad4ed9707d6c8",
    "size": 4532232
+  },
+  {
+   "path": "mods/faewulf_lib-neoforge-1.21.1-1.4.0.jar",
+   "sha1": "0636e05620724793507bfe23772c3f4adfcccedb",
+   "size": 329492
   },
   {
    "path": "mods/fancyplayeranimation-1.3.4.jar",
@@ -632,6 +652,11 @@
    "path": "mods/penchant-neoforge-1.21.1-1.9.1.jar",
    "sha1": "571a812d8414eafb830fac85d04c70fbef5ec877",
    "size": 1420430
+  },
+  {
+   "path": "mods/piggyback-neoforge-1.21.1-1.1.1.jar",
+   "sha1": "fac0a2ee129f6ba88538fdc19d2cd10ff12d9328",
+   "size": 342949
   },
   {
    "path": "mods/player-animation-lib-forge-2.0.4+1.21.1.jar",
