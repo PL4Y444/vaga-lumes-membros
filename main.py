@@ -250,8 +250,35 @@ def auto_update() -> None:
         pass  # sem internet: abre a versão que já tem
 
 
+def garantir_webview2() -> None:
+    """Windows sem o WebView2 (Edge) mostra a janela toda branca: baixa e instala sozinho."""
+    import os, sys, winreg
+    chaves = [(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"),
+              (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"),
+              (winreg.HKEY_CURRENT_USER, r"Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}")]
+    for raiz, k in chaves:
+        try:
+            with winreg.OpenKey(raiz, k) as h:
+                v = winreg.QueryValueEx(h, "pv")[0]
+                if v and v != "0.0.0.0":
+                    return
+        except OSError:
+            pass
+    import ctypes, tempfile, urllib.request
+    ctypes.windll.user32.MessageBoxW(0, "Vou instalar um componente do Windows (WebView2) que o launcher precisa. Clique OK e espere um pouco.", "Vaga-Lumes", 0x40)
+    exe = os.path.join(tempfile.gettempdir(), "MicrosoftEdgeWebview2Setup.exe")
+    urllib.request.urlretrieve("https://go.microsoft.com/fwlink/p/?LinkId=2124703", exe)
+    subprocess.run([exe, "/silent", "/install"])
+
+
 def main():
     auto_update()
+    import sys
+    if sys.platform == "win32":
+        try:
+            garantir_webview2()
+        except Exception:
+            pass
     api = Api()
     api.window = webview.create_window(
         "Vaga-Lumes",
@@ -263,7 +290,7 @@ def main():
         frameless=True,
         easy_drag=False,
     )
-    webview.start(debug=False)
+    webview.start(debug=False, gui="edgechromium" if sys.platform == "win32" else None)
 
 
 if __name__ == "__main__":
