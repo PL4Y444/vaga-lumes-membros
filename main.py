@@ -62,9 +62,31 @@ def _usuario_sistema() -> str:
         return os.environ.get("USER") or os.environ.get("USERNAME") or ""
 
 
+RE_PASTA_USUARIO = re.compile(r"(?:[A-Za-z]:[\\/]+Users[\\/]+|/home/|/Users/)[^\\/\s]+", re.IGNORECASE)
+LOG_LINHA_MAX = 220  # cada linha do log cortada: o relatório tem teto de 1900 caracteres
+
+
+def _sem_pasta_usuario(t: str) -> str:
+    """C:\\Users\\<nome> e /home/<nome> viram ~ (funciona para qualquer PC, não só o atual)."""
+    return RE_PASTA_USUARIO.sub("~", t.replace(str(Path.home()), "~"))
+
+
+def _caminhos_log(cfg: dict) -> list[Path]:
+    """Onde o jogo grava logs/latest.log. Config antiga (ex.: caminho Linux copiado pro Windows) cai nos padrões."""
+    bases = [Path(str(cfg.get("game_dir") or ""))] if cfg.get("game_dir") else []
+    bases += [Path.home() / ".vaga-lumes", Path.home() / ".vagalumes"]
+    vistos, saida = set(), []
+    for b in bases:
+        p = b / "logs" / "latest.log"
+        if str(p) not in vistos:
+            vistos.add(str(p))
+            saida.append(p)
+    return saida
+
+
 def limpa_relatorio(texto: str, nomes=()) -> str:
     """Troca home por ~, mascara IP, UUID e nomes de jogador/usuário."""
-    t = texto.replace(str(Path.home()), "~")
+    t = _sem_pasta_usuario(texto)
     t = RE_UUID.sub("[uuid]", t)
     t = RE_IP.sub("[ip]", t)
     for nome in nomes:
@@ -82,7 +104,7 @@ def filtra_log(texto: str, nomes=(), limite: int = LOG_MAX_LINHAS) -> list[str]:
             continue
         if any(x in linha for x in LOG_EXCLUI):
             continue
-        sem_home = linha.replace(str(Path.home()), "~")  # /home/<usuario> não conta como nome
+        sem_home = _sem_pasta_usuario(linha)  # /home/<usuario> e C:\Users\<usuario> não contam como nome
         if any(re.search(r"\b" + re.escape(n) + r"\b", sem_home, re.IGNORECASE) for n in nomes):
             continue
         if RE_IP.search(linha) or RE_UUID.search(linha) or RE_COORD.search(linha):
@@ -135,7 +157,8 @@ class Api:
     def preparar_relatorio(self) -> str:
         """Texto que será enviado. Mostrado antes pra pessoa ver. Sem IP, UUID, chat, coordenada ou nome."""
         import platform
-        nomes = [_usuario_sistema(), self.cfg.get("nick")]
+        # nick do jogo é o que some do texto; nome do usuário do sistema já sai pelo caminho (C:\Users\<nome> -> ~)
+        nomes = [self.cfg.get("nick")]
         def limpa(t: str) -> str:
             return limpa_relatorio(t, nomes)
         linhas = [
@@ -145,15 +168,24 @@ class Api:
             f"Java: {self.cfg.get('java_path') or 'automático'}",
             f"Versão do Python: {platform.python_version()}",
         ]
-        erro = Path(self.cfg["game_dir"]) / "erro.txt"
-        if erro.exists():
-            linhas += ["", "--- erro.txt (fim) ---", limpa(erro.read_text(encoding="utf-8", errors="replace")[-1200:])]
-        log = Path(self.cfg["game_dir"]) / "logs" / "latest.log"
-        if log.exists():
+        erro = Path(str(self.cfg.get("game_dir") or "")) / "erro.txt"
+        if erro.is_file():
+            linhas += ["", "--- erro.txt (fim) ---", limpa(erro.read_text(encoding="utf-8", errors="replace")[-300:])]
+        # seção do log SEMPRE aparece (vai por último e tem espaço reservado: o teto de 1900 corta o fim)
+        log = next((p for p in _caminhos_log(self.cfg) if p.is_file()), None)
+        if log is None:
+            corpo_log = ["(log do jogo não encontrado)"]
+        else:
             trechos = filtra_log(log.read_text(encoding="utf-8", errors="replace"), nomes)
-            if trechos:
-                linhas += ["", "--- latest.log (erros e avisos) ---", limpa("\n".join(trechos))]
-        return limpa("\n".join(linhas))[:1900]
+            trechos = [limpa(t)[:LOG_LINHA_MAX] for t in trechos]
+            corpo_log = trechos or ["(nenhum erro ou aviso no log)"]
+        bloco_log = ["", "--- latest.log (erros e avisos) ---"]
+        cabeca = "\n".join(linhas) + "\n"
+        teto = 1900 - len(cabeca) - len("\n".join(bloco_log)) - 1
+        # corta as linhas mais antigas do log até caber (fica com as últimas)
+        while len("\n".join(corpo_log)) > teto and len(corpo_log) > 1:
+            corpo_log.pop(0)
+        return limpa(cabeca + "\n".join(bloco_log + corpo_log))[:1900]
 
     def enviar_relatorio(self, texto: str, descricao: str = "") -> dict:
         """Envia SÓ quando a pessoa clicou em enviar e viu o texto. Destino vem da config."""

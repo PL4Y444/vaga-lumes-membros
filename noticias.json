@@ -1,5 +1,13 @@
 [
  {
+  "data": "15/12/2026 19:50",
+  "titulo": "Atualização 15/12",
+  "itens": [
+   "Relatório de erro: volta a mostrar erros e avisos do jogo, sem chat nem dados pessoais. Tela cheia testada no clique.",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "15/12/2026 19:41",
   "titulo": "Atualização 15/12",
   "itens": [
@@ -145,13 +153,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Termo de uso: leitura obrigatória ao abrir (digite 'li e aceito').",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 17:52",
-  "titulo": "Atualização 15/12",
-  "itens": [
    "Launcher/tela inicial atualizados"
   ]
  }
