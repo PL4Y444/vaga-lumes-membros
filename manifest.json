@@ -1,10 +1,10 @@
 {
- "versao": "2026-12-14 23:53",
+ "versao": "2026-12-15 00:04",
  "app": [
   {
    "path": "main.py",
-   "sha1": "f448517fb451ab3f5cfa1c43cc8719813514dc39",
-   "size": 12965
+   "sha1": "a4956c2a17d75c1665ec18be1ceddf4eec746dd0",
+   "size": 15636
   },
   {
    "path": "requirements.txt",
@@ -43,13 +43,13 @@
   },
   {
    "path": "launcher/remoto.py",
-   "sha1": "fadb6e3b75b0eec4b05f3ad74984d311972f9f38",
-   "size": 7366
+   "sha1": "4bed3ca577599cea06af88dcd44987c5f03c5dd1",
+   "size": 7823
   },
   {
    "path": "ui/index.html",
-   "sha1": "4632635acabb95648f106f9ac72f7baf21ec3bb1",
-   "size": 33898
+   "sha1": "ee895202c938a4ddc18bdda078176244423a9401",
+   "size": 35507
   },
   {
    "path": "assets/fundo.webp",
@@ -65,6 +65,16 @@
    "path": "assets/PressStart2P.ttf",
    "sha1": "53d0ade1ecbf01bb7237f435c6f524f62bd30b9f",
    "size": 118204
+  },
+  {
+   "path": "assets/botao-limpo.png",
+   "sha1": "37c4a22055193750f74b3a18da87d47ae0e0e8c9",
+   "size": 15838
+  },
+  {
+   "path": "assets/lampiao.ico",
+   "sha1": "aeb02bff562b5bafb9d0745e2f2882dd161c17ef",
+   "size": 8458
   }
  ],
  "modpack": [

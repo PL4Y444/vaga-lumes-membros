@@ -121,6 +121,21 @@ def atualizar_app(url: str, root: Path) -> int:
     return n
 
 
+def app_pendente(url: str, root: Path) -> int:
+    """Quantos arquivos do launcher estão diferentes do manifesto (só compara, não baixa)."""
+    try:
+        man = fetch(url, max_idade=30)
+    except Exception:
+        return 0
+    n = 0
+    for f in man.get("app", []):
+        dest = root / f["path"]
+        if not (dest.exists() and dest.stat().st_size == f["size"] and _sha1(dest) == f["sha1"]):
+            n += 1
+    salvar_cache()
+    return n
+
+
 # ---------------------------------------------------------------- modpack
 def _opt_key(path: str, optional_mods: dict):
     if not path.startswith("mods/"):

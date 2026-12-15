@@ -91,11 +91,17 @@ class Api:
 
     def check_state(self) -> dict:
         source, game = self._paths()
+        url = self.cfg.get("manifest_url")
+        app = 0
+        if url and not (ROOT / ".git").exists():   # cópia git (PC do dono) não se atualiza
+            remoto.set_token(self.cfg.get("github_token", ""))
+            app = remoto.app_pendente(url, ROOT)
         if self._remoto():
-            url = self.cfg["manifest_url"]   # o manifesto é baixado uma vez só (cache curto em remoto.fetch)
+            # o manifesto é baixado uma vez só (cache curto em remoto.fetch)
             return {"check": remoto.quick_check(url, game, self.cfg["optional"], files.OPTIONAL_MODS),
-                    "optional": remoto.optional_status(url, files.OPTIONAL_MODS)}
-        return {"check": files.quick_check(source, game, self.cfg["optional"]), "optional": files.optional_status(source)}
+                    "optional": remoto.optional_status(url, files.OPTIONAL_MODS), "app_update": app}
+        return {"check": files.quick_check(source, game, self.cfg["optional"]),
+                "optional": files.optional_status(source), "app_update": app}
 
     def save(self, data: dict) -> dict:
         for k, v in (data or {}).items():
@@ -221,6 +227,24 @@ class Api:
                 self.window.destroy()
         return self._run(job)
 
+    def update(self) -> dict:
+        """Botão principal em modo ATUALIZAR: launcher primeiro (reabre se mudou), senão sincroniza o modpack sem abrir o jogo."""
+        def job():
+            url = self.cfg.get("manifest_url")
+            if url and not (ROOT / ".git").exists():   # cópia git (PC do dono) não se atualiza sozinha
+                self._progress(5, "Procurando atualização do launcher")
+                remoto.set_token(self.cfg.get("github_token", ""))
+                if remoto.atualizar_app(url, ROOT):
+                    self._progress(100, "Launcher atualizado, reabrindo...", "ok")
+                    time.sleep(1.5)
+                    reabrir()
+            self._progress(10, "Verificando arquivos")
+            r = self._sync(self._progress)
+            n = r.get("copied", 0) + r.get("repaired", 0)
+            self._progress(100, f"Pronto: {n} arquivo(s) baixado(s)" if n else "Tudo atualizado!", "ok")
+            self._js("atualizou()")
+        return self._run(job)
+
     def _java(self, game: Path) -> str:
         """Java escolhido, ou o melhor encontrado (prefere o 21, que é o do Minecraft 1.21.1)."""
         if self.cfg["java_path"]:
@@ -251,6 +275,14 @@ def pagina() -> str:
     arq = ROOT / "janela.html"
     arq.write_text(html, encoding="utf-8")
     return str(arq)
+
+
+def reabrir() -> None:
+    """Abre uma nova cópia do launcher e encerra esta (exe congelado: sys.executable já é o .exe)."""
+    import sys
+    args = sys.argv[1:] if getattr(sys, "frozen", False) else sys.argv
+    subprocess.Popen([sys.executable] + args, cwd=str(ROOT))
+    os._exit(0)
 
 
 def auto_update() -> None:
@@ -289,10 +321,30 @@ def garantir_webview2() -> None:
     subprocess.run([exe, "/silent", "/install"])
 
 
+def icone_atalhos() -> None:
+    """Exe antigo não tem ícone: aponta os atalhos Vaga-Lumes.lnk pro lampiao.ico (que vem na atualização)."""
+    ico = ROOT / "assets" / "lampiao.ico"
+    if not ico.exists():
+        return
+    alvo = f"{ico},0"
+    ps = (
+        "$s=New-Object -ComObject WScript.Shell;"
+        "$d=@([Environment]::GetFolderPath('Desktop'), (Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs'));"
+        "foreach($p in $d){$f=Join-Path $p 'Vaga-Lumes.lnk'; if(Test-Path $f){$l=$s.CreateShortcut($f);"
+        f"if($l.IconLocation -ne '{alvo}'){{$l.IconLocation='{alvo}';$l.Save()}}}}}}"
+    )
+    try:
+        subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps],
+                       creationflags=0x08000000, timeout=30, capture_output=True)
+    except Exception:
+        pass
+
+
 def main():
     auto_update()
     import sys
     if sys.platform == "win32":
+        threading.Thread(target=icone_atalhos, daemon=True).start()
         try:
             garantir_webview2()
         except Exception:
@@ -308,7 +360,11 @@ def main():
         frameless=True,
         easy_drag=False,
     )
-    webview.start(debug=False, gui="edgechromium" if sys.platform == "win32" else None)
+    if sys.platform == "win32":
+        webview.start(debug=False, gui="edgechromium")
+    else:   # ícone da janela só vale em GTK/Qt
+        png = ROOT / "assets" / "lampiao.png"
+        webview.start(debug=False, icon=str(png) if png.exists() else None)
     os._exit(0)  # fechou a janela: encerra o processo de vez (o jogo segue rodando)
 
 
