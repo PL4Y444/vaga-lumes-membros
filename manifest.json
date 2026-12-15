@@ -1,10 +1,10 @@
 {
- "versao": "2026-12-15 02:06",
+ "versao": "2026-12-15 03:26",
  "app": [
   {
    "path": "main.py",
-   "sha1": "a4956c2a17d75c1665ec18be1ceddf4eec746dd0",
-   "size": 15636
+   "sha1": "3b607a5d1604a30d05f0e4303bf035a21195435f",
+   "size": 17356
   },
   {
    "path": "requirements.txt",
@@ -38,8 +38,8 @@
   },
   {
    "path": "launcher/game.py",
-   "sha1": "44ba0dcfa4444cde7bcbd7118bbc2cd238ee9cc7",
-   "size": 15910
+   "sha1": "82a2d1973ee2dac213a292e05a5b20d86c43d314",
+   "size": 16004
   },
   {
    "path": "launcher/remoto.py",
@@ -48,8 +48,8 @@
   },
   {
    "path": "ui/index.html",
-   "sha1": "ee895202c938a4ddc18bdda078176244423a9401",
-   "size": 35507
+   "sha1": "3e2fbd3be334da2c6ed05d514882b89a9203151c",
+   "size": 63489
   },
   {
    "path": "assets/fundo.webp",
@@ -75,6 +75,56 @@
    "path": "assets/lampiao.ico",
    "sha1": "aeb02bff562b5bafb9d0745e2f2882dd161c17ef",
    "size": 8458
+  },
+  {
+   "path": "assets/roxo-fundo.webp",
+   "sha1": "5f50c659759c60910704e9e5a2cc644bf6a7d27e",
+   "size": 671908
+  },
+  {
+   "path": "assets/roxo-personagem.webp",
+   "sha1": "e5cffc26fe6f6453e0a7e7df3508186ddd6f08a1",
+   "size": 752004
+  },
+  {
+   "path": "assets/roxo-botao.png",
+   "sha1": "5e4410ff02a4c267ad91c2f704dcc765f7a4913a",
+   "size": 187162
+  },
+  {
+   "path": "assets/NotoSans-SemiBold.ttf",
+   "sha1": "453e703f8ef4ed4cd669219902b5852ff420c64b",
+   "size": 625052
+  },
+  {
+   "path": "assets/NotoSans-Bold.ttf",
+   "sha1": "152658da54882ca14388308cc9e4fb253c7e2fb4",
+   "size": 631484
+  },
+  {
+   "path": "assets/roxo-esp0.png",
+   "sha1": "a4c6922f17bed8074572806b1e219163179fa435",
+   "size": 33410
+  },
+  {
+   "path": "assets/roxo-esp1.png",
+   "sha1": "55caff823090916d2673b8fa20dbc990a858765a",
+   "size": 38799
+  },
+  {
+   "path": "assets/roxo-esp2.png",
+   "sha1": "4df2f48727f96666685c39c9868df9f4e9b88596",
+   "size": 37922
+  },
+  {
+   "path": "assets/roxo-esp3.png",
+   "sha1": "2e142596a26432c26813063533d999df09ad058b",
+   "size": 35477
+  },
+  {
+   "path": "assets/roxo-esp4.png",
+   "sha1": "00b438117e32576031c69bd4cb4934b8e9d4b564",
+   "size": 39918
   }
  ],
  "modpack": [
@@ -524,9 +574,14 @@
    "size": 353643
   },
   {
+   "path": "mods/vagalumes_especies-1.0.0.jar",
+   "sha1": "727e69d7ab1b756ea4bbf1e3a4cbe979400512dc",
+   "size": 3024814
+  },
+  {
    "path": "mods/vagalumes_menu-1.0.0.jar",
-   "sha1": "6ab4d2cee749885164ddd347dba77bc84a6c7c07",
-   "size": 10697590
+   "sha1": "9bccacf9c3c50ac65d7859238bc81fa367524554",
+   "size": 12332159
   },
   {
    "path": "mods/voicechat-neoforge-1.21.1-2.6.22.jar",

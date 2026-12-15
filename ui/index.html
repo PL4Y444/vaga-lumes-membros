@@ -6,233 +6,334 @@
 <title>Vaga-Lumes</title>
 <style>
   @font-face { font-family: 'Pixel'; src: url('../assets/PressStart2P.ttf') format('truetype'); }
+  @font-face { font-family: 'Noto'; font-weight: 600; src: url('../assets/NotoSans-SemiBold.ttf') format('truetype'); }
+  @font-face { font-family: 'Noto'; font-weight: 700; src: url('../assets/NotoSans-Bold.ttf') format('truetype'); }
   :root {
-    --ouro: #f2b441; --ouro-claro: #ffd27a; --texto: #efe2c6; --texto-2: #bfae8c;
-    --fundo-2: #1e140b; --borda: #050302; --filete: #5a3a1c;
-    --verde: #5ee05a; --verm: #e0574f; --ambar: #f2b441;
+    --texto: #efe4ff; --texto-2: #b9a6d6; --rosa: #f4b6ff; --lilas: #9f86e6; --ouro: #ffc861;
+    --fundo-2: #170c22; --borda: #07030b; --filete: #5d3489; --roxo: #7b3fc4;
+    --verde: #6fe06a; --verm: #ff5f57; --ambar: #ffc861;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0805; color: var(--texto);
-    font-family: 'Segoe UI', 'Trebuchet MS', 'DejaVu Sans', sans-serif; font-size: 14px; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0616; color: var(--texto);
+    font-family: 'Noto', 'Segoe UI', 'DejaVu Sans', sans-serif; font-weight: 600; font-size: 14px; }
   button, input, select, textarea { font: inherit; color: inherit; }
   svg.px { shape-rendering: crispEdges; display: block; }
 
-  /* A arte (1344x756) é a janela. Só o que muda é desenhado por cima, em % da arte. */
-  .tela { position: relative; width: 100vw; height: 100vh;
-    background: #0b0805 url('../assets/fundo.webp') 0 0 / 100% 100% no-repeat; }
-  .abs { position: absolute; }
-  .hot { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; }
-  /* hover estilo Minecraft: luz quente + moldura dourada pixelada (sem caixa sobrando) */
-  .hot:hover { background: linear-gradient(rgba(255,230,160,.18), rgba(255,176,64,.04)); border-radius: 4px; }
-  .rede:hover, #w-min:hover, #w-fechar:hover { box-shadow: none; background: rgba(255,215,120,.12); border-radius: 4px; }
-
-  .moldura { background: linear-gradient(180deg, #1e140b, #120c06);
-    border: 2px solid var(--borda); box-shadow: inset 0 0 0 1px var(--filete), inset 0 0 0 3px rgba(0,0,0,.6); }
-  .moldura::before, .moldura::after { content: ''; position: absolute; width: 8px; height: 8px; background: #6b4a26; border: 1px solid #000; }
-  .moldura::before { left: 3px; top: 3px; } .moldura::after { right: 3px; bottom: 3px; }
-
-  /* ---------------- janela (a arte já tem os botões) ---------------- */
-  #arrastar { left: 0; top: 0; width: 91%; height: 5%; }
-  #w-min { left: 91.9%; top: 1.4%; width: 1.8%; height: 3%; }
-  #w-fechar { left: 97.1%; top: .6%; width: 2.7%; height: 4.4%; }
-
-  /* ---------------- menu lateral (texto e ícones são da arte) ---------------- */
-  .item { left: 3.35%; width: 12.87%; height: 5.29%; }
-  #n-inicio { top: 30.16%; } #n-biblioteca { top: 35.98%; } #n-noticias { top: 41.93%; }
-  #n-config { top: 47.88%; } #n-perfil { top: 53.84%; } #n-sair { top: 59.66%; }
-  /* quando outra aba está ativa: cobre o destaque desenhado do Início e desenha o destaque na aba certa */
-  #inicio-off { left: 3.2%; top: 29.9%; width: 13.2%; height: 5.8%; display: flex; align-items: center; gap: 13px;
-    padding-left: 0.9%;
-    color: #e6d2a6; font-size: 17px; text-shadow: 1px 1px 0 #000; pointer-events: none; }
-  #inicio-off svg { width: 20px; height: 20px; }
-  #nav-ativo { display: none; left: 3.35%; width: 12.87%; height: 5.29%; pointer-events: none;
-    border: 2px solid #e0a845; border-radius: 3px; background: rgba(242,180,65,.14);
-    box-shadow: 0 0 10px rgba(242,180,65,.45), inset 0 0 0 1px rgba(80,45,10,.8); }
-
-  /* ---------------- topo ---------------- */
-  #status-srv { left: 39.8%; top: 7.67%; width: 20.31%; height: 4.76%; display: flex; align-items: center; justify-content: center;
-    gap: 9px; font-size: 15px; background: #2b2a27; border: 2px solid #4b4a46; border-radius: 3px; box-shadow: inset 0 0 0 1px #111; }
-  #status-srv .bola { position: relative; width: 11px; height: 11px; border-radius: 50%; background: var(--verm); }
-  #status-srv.on .bola { background: var(--verde); }
-  #status-srv.on .bola::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: rgba(94,224,90,.7);
-    animation: pulso 1.6s infinite; will-change: transform, opacity; }
-  #status-srv .sep { opacity: .5; }
-  @keyframes pulso { 0% { transform: scale(1); opacity: 1; } 70% { transform: scale(2.6); opacity: 0; } 100% { transform: scale(1); opacity: 0; } }
+  /* A arte (referência 1672x941) é a janela. Posições em px da arte via --x --y --w --h; fonte via --f. */
+  .tela { position: absolute; inset: 0; background: #0d0616 url('../assets/roxo-fundo.webp') 0 0 / 100% 100% no-repeat; }
+  .p { position: absolute; left: calc(var(--x) * 100% / 1672); top: calc(var(--y) * 100% / 941);
+    width: calc(var(--w) * 100% / 1672); height: calc(var(--h) * 100% / 941); }
+  .fs { font-size: calc(var(--f) * 100vw / 1672); }
+  .hot { background: transparent; border: 0; padding: 0; cursor: pointer; border-radius: 6px; }
+  .hot:hover { background: radial-gradient(ellipse at center, rgba(226,160,255,.20), rgba(160,90,255,.06) 70%, transparent); }
   body.parado * { animation-play-state: paused !important; }
 
-  #conta { left: 84.08%; top: 7.94%; width: 11.76%; height: 5.29%; z-index: 5; }
-  #conta-btn { width: 100%; height: 100%; display: flex; align-items: center; gap: 9px; padding: 0 10px; cursor: pointer;
-    background: linear-gradient(#4a3524, #2f2318); border: 2px solid #1a120b; border-radius: 3px; box-shadow: inset 0 0 0 1px #6b4a2a;
-    font-size: 14px; font-weight: 500; color: #f1e2c0; gap: 6px; padding: 0 7px; }
-  #conta-btn .seta { font-size: 11px; }
+  .moldura { background: linear-gradient(180deg, #1d0f2b, #120819); border: 2px solid var(--borda);
+    box-shadow: inset 0 0 0 1px #6a3a9a, inset 0 0 0 3px rgba(0,0,0,.55), 0 0 18px rgba(120,60,200,.25); border-radius: 4px; }
+
+  /* ---------------- janela ---------------- */
+  #arrastar { --x: 40; --y: 0; --w: 1480; --h: 40; }
+  #w-min { --x: 1536; --y: 8; --w: 36; --h: 34; }
+  #w-fechar { --x: 1626; --y: 2; --w: 44; --h: 42; }
+
+  /* ---------------- menu lateral (texto e ícones são da arte) ---------------- */
+  .item { --x: 56; --w: 216; --h: 46; }
+  #n-inicio { --y: 280; } #n-biblioteca { --y: 332; } #n-noticias { --y: 384; }
+  #n-config { --y: 436; } #n-perfil { --y: 488; } #n-sair { --y: 540; }
+  .item.ativo { background: linear-gradient(90deg, rgba(196,120,255,.26), rgba(150,80,230,.08) 80%, transparent);
+    box-shadow: inset 3px 0 0 #e7a6ff; }
+
+  /* ---------------- topo ---------------- */
+  #status-srv { --x: 672; --y: 72; --w: 328; --h: 36; --f: 19; display: flex; align-items: center; justify-content: center; gap: .7em; color: #f1e7ff; }
+  #status-srv .bola { position: relative; width: .72em; height: .72em; border-radius: 50%; background: var(--verm); box-shadow: 0 0 6px rgba(255,80,80,.7); }
+  #status-srv.on .bola { background: var(--verde); box-shadow: 0 0 6px rgba(100,240,100,.7); }
+  #status-srv.espera .bola { background: var(--ambar); box-shadow: 0 0 6px rgba(255,200,90,.7); }
+  #status-srv.on .bola::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: rgba(111,224,106,.7);
+    animation: pulso 1.6s infinite; will-change: transform, opacity; }
+  #status-srv .sep { opacity: .45; }
+  @keyframes pulso { 0% { transform: scale(1); opacity: 1; } 70% { transform: scale(2.6); opacity: 0; } 100% { transform: scale(1); opacity: 0; } }
+
+  #conta { --x: 1406; --y: 72; --w: 198; --h: 48; z-index: 5; }
+  #conta-btn { width: 100%; height: 100%; display: flex; align-items: center; gap: .45em; padding: 0 1.9em 0 .45em; cursor: pointer;
+    background: transparent; border: 0; border-radius: 5px; --f: 17; color: #f3e6ff; }
+  #conta-btn:hover, #conta.aberto #conta-btn { background: rgba(214,150,255,.12); }
   #conta-btn .nome { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #conta-btn svg { width: 22px; height: 22px; border: 1px solid #000; }
-  #conta-menu { display: none; position: absolute; right: 0; top: calc(100% + 4px); width: 240px; padding: 6px; }
+  #conta-btn svg { width: 1.6em; height: 1.6em; border: 1px solid #000; flex: none; }
+  #conta-menu { display: none; position: absolute; right: 0; top: calc(100% + 6px); width: 250px; padding: 6px; }
   #conta.aberto #conta-menu { display: block; }
   .menu-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; background: transparent; border: 0;
-    text-align: left; cursor: pointer; font-size: 14px; }
-  .menu-item:hover:not(:disabled) { background: rgba(242,180,65,.12); }
+    text-align: left; cursor: pointer; font-size: 14px; border-radius: 3px; }
+  .menu-item:hover:not(:disabled) { background: rgba(200,130,255,.16); }
   .menu-item:disabled { opacity: .45; cursor: default; }
   .menu-item svg { width: 20px; height: 20px; border: 1px solid #000; }
   .menu-sep { height: 1px; background: var(--filete); margin: 6px 0; }
   .menu-item .tag { margin-left: auto; font-size: 11px; color: var(--texto-2); }
 
   /* ---------------- início ---------------- */
-  #jogar { left: 41.15%; top: 57.54%; width: 17.86%; height: 8.2%; }
+  #jogar { --x: 655; --y: 508; --w: 367; --h: 110; border-radius: 10px; }
+  #jogar:hover { background: radial-gradient(ellipse at center, rgba(255,200,255,.22), transparent 70%); }
   #jogar:disabled { cursor: wait; }
-  /* modo ATUALIZAR: tábua sem o "JOGAR" da arte por cima, com o texto novo */
-  #jogar .upd { display: none; position: absolute; inset: 0; background: url('../assets/botao-limpo.png') 0 0 / 100% 100% no-repeat;
-    align-items: center; justify-content: center; gap: .5vw; font-family: 'Pixel', monospace; font-size: 1.45vw; color: #ffd77a;
-    text-shadow: 0 .15vw 0 #7a4a12, .12vw .12vw 0 #2a1606, -.12vw -.12vw 0 #2a1606, .12vw -.12vw 0 #2a1606, -.12vw .12vw 0 #2a1606, 0 .3vw 0 #2a1606;
+  #jogar .upd { display: none; position: absolute; inset: 0; background: url('../assets/roxo-botao.png') 0 0 / 100% 100% no-repeat;
+    align-items: center; justify-content: center; gap: .5vw; font-family: 'Pixel', monospace; font-size: 1.5vw; color: #ffe3ff;
+    text-shadow: 0 .15vw 0 #7a2fa8, .12vw .12vw 0 #22082f, -.12vw -.12vw 0 #22082f, .12vw -.12vw 0 #22082f, -.12vw .12vw 0 #22082f, 0 .3vw 0 #22082f;
     padding-top: .2vw; pointer-events: none; }
   #jogar.atualizar .upd { display: flex; }
   #jogar .upd b { font-family: 'DejaVu Sans', 'Segoe UI Symbol', sans-serif; font-size: 2.1vw; font-weight: bold; line-height: 1; margin-top: -.2vw; }
   .progresso { display: none; } .progresso.vis { display: block; }
-  #prog-home { left: 37.6%; top: 68.6%; width: 24.8%; padding: 8px 12px; }
-  .barra-p { height: 12px; background: #0a0603; border: 2px solid #000; box-shadow: inset 0 0 0 1px var(--filete); }
-  .barra-p i { display: block; height: 100%; width: 0; background: linear-gradient(#ffd27a, #e09a2c); transition: width .25s; }
+  #prog-home { --x: 600; --y: 628; --w: 478; --h: auto; height: auto; padding: 8px 12px; }
+  .barra-p { height: 12px; background: #0b0512; border: 2px solid #000; box-shadow: inset 0 0 0 1px var(--filete); }
+  .barra-p i { display: block; height: 100%; width: 0; background: linear-gradient(#f2b6ff, #a24fe0); transition: width .25s; }
   .progresso.erro .barra-p i { background: var(--verm); }
   .progresso.aviso .barra-p i { background: var(--ambar); }
   .progresso.ok .barra-p i { background: var(--verde); }
   .prog-txt { margin-top: 6px; font-size: 13px; text-align: center; }
 
-  /* notícias: o título e a moldura são da arte; o conteúdo falso é coberto por pergaminho liso */
-  #noticias { left: 77.38%; top: 23.28%; width: 17.26%; height: 53.97%;
-    background: linear-gradient(180deg, #bb9d73, #a68b66); box-shadow: inset 0 0 18px rgba(60,35,10,.45); border-radius: 2px; }
+  #noticias { --x: 1314; --y: 206; --w: 284; --h: 482; --f: 15; padding: 12px 14px; overflow: auto; color: var(--texto-2); }
+  #noticias .nt { padding: 8px 0 10px; border-bottom: 2px solid #3a1d57; }
+  #noticias .nt:last-child { border-bottom: 0; }
+  #noticias .nt b, .nt-full h3 { color: #e3c4ff; display: block; margin-bottom: 4px; }
+  #noticias .nt small, .nt-full small { opacity: .7; font-size: 11px; }
+  #noticias .nt ul, .nt-full ul { margin: 4px 0 0 16px; padding: 0; font-size: 12px; line-height: 1.45; }
+  .nt-full { padding: 10px 0 14px; border-bottom: 2px solid #3a1d57; }
+  .nt-full ul { font-size: 14px; }
+  #noticias .vazio { margin-top: 40%; text-align: center; opacity: .75; line-height: 1.5; }
 
   /* ---------------- abas ---------------- */
-  #aba { left: 18.97%; top: 14.29%; width: 77.53%; height: 64.81%; padding: 18px 22px; display: none; flex-direction: column; overflow: hidden; }
+  #aba { --x: 318; --y: 126; --w: 966; --h: 604; padding: 18px 22px; display: none; flex-direction: column; overflow: hidden; }
   #aba.vis { display: flex; }
-  #aba h2 { margin: 0 0 14px; font-family: 'Pixel', monospace; font-size: 18px; color: var(--ouro-claro); text-shadow: 2px 2px 0 #000; }
+  #aba h2 { margin: 0 0 14px; font-family: 'Pixel', monospace; font-size: 18px; color: var(--rosa); text-shadow: 2px 2px 0 #000; }
   .aba-corpo { flex: 1; overflow: auto; min-height: 0; padding-right: 6px; }
-  .aba-corpo::-webkit-scrollbar { width: 10px; } .aba-corpo::-webkit-scrollbar-thumb { background: #4e3015; border: 2px solid #150e08; }
+  .aba-corpo::-webkit-scrollbar, #noticias::-webkit-scrollbar { width: 10px; }
+  .aba-corpo::-webkit-scrollbar-thumb, #noticias::-webkit-scrollbar-thumb { background: #5a2d86; border: 2px solid #12081a; }
 
   .cfg { display: grid; grid-template-columns: 220px 1fr; gap: 18px; height: 100%; min-height: 0; }
   .cfg-menu { display: flex; flex-direction: column; gap: 6px; }
-  .cfg-menu button { padding: 11px 12px; text-align: left; cursor: pointer; background: var(--fundo-2); border: 2px solid var(--borda); font-size: 14px; }
-  .cfg-menu button.ativo { border-color: var(--ouro); background: linear-gradient(#6b4520, #45290f); }
+  .cfg-menu button { padding: 11px 12px; text-align: left; cursor: pointer; background: var(--fundo-2); border: 2px solid var(--borda);
+    box-shadow: inset 0 0 0 1px #3a1d58; font-size: 14px; border-radius: 3px; }
+  .cfg-menu button.ativo { border-color: #c47cff; background: linear-gradient(#6a33a8, #40196e); }
   .cfg-sec { display: none; } .cfg-sec.vis { display: block; }
   .campo-l { margin-bottom: 16px; }
   .campo-l > label { display: block; font-size: 12px; color: var(--texto-2); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
   .linha-f { display: flex; gap: 8px; align-items: center; }
-  .inp { width: 100%; padding: 8px 10px; background: #0e0905; border: 2px solid var(--borda); box-shadow: inset 0 0 0 1px #3a2512; }
+  .inp { width: 100%; padding: 8px 10px; background: #0c0612; border: 2px solid var(--borda); box-shadow: inset 0 0 0 1px #3c1f5c; border-radius: 3px; }
   textarea.inp { min-height: 70px; resize: vertical; font-family: monospace; font-size: 13px; }
-  .btn { padding: 8px 14px; cursor: pointer; white-space: nowrap; color: #fff3da; background: linear-gradient(#8d5d2a, #5c3a17);
-    border: 2px solid #000; box-shadow: inset 0 1px 0 rgba(255,220,150,.3); }
+  .btn { padding: 8px 14px; cursor: pointer; white-space: nowrap; color: #fbefff; background: linear-gradient(#9149d6, #5d2596);
+    border: 2px solid #000; box-shadow: inset 0 1px 0 rgba(255,210,255,.35); border-radius: 3px; }
   .btn:hover:not(:disabled) { filter: brightness(1.15); }
   .btn:disabled { opacity: .45; cursor: default; }
-  .btn.sec { background: linear-gradient(#3a2816, #24180c); }
-  input[type=range] { width: 100%; accent-color: var(--ouro); }
+  .btn.sec { background: linear-gradient(#3b2056, #241235); }
+  input[type=range] { width: 100%; accent-color: #c47cff; }
   .check { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; cursor: pointer; }
-  .check input { width: 18px; height: 18px; accent-color: var(--ouro); }
+  .check input { width: 18px; height: 18px; accent-color: #c47cff; }
   .nota { font-size: 12px; color: var(--texto-2); margin-top: 6px; line-height: 1.4; }
-  .java-item { display: flex; align-items: center; gap: 10px; padding: 7px 10px; margin-bottom: 4px; background: #0e0905; border: 1px solid #2a1a0c; cursor: pointer; }
+  .java-item { display: flex; align-items: center; gap: 10px; padding: 7px 10px; margin-bottom: 4px; background: #0c0612; border: 1px solid #2c1642; cursor: pointer; }
   .java-item small { margin-left: auto; color: var(--texto-2); }
   .java-item .ruim { color: var(--verm); }
   .lista { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .lista th { text-align: left; color: var(--texto-2); font-weight: normal; padding: 6px 8px; border-bottom: 1px solid var(--filete); position: sticky; top: 0; background: #1b120a; }
-  .lista td { padding: 6px 8px; border-bottom: 1px solid #23170c; }
+  .lista th { text-align: left; color: var(--texto-2); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--filete); position: sticky; top: 0; background: #1a0d27; }
+  .lista td { padding: 6px 8px; border-bottom: 1px solid #24123a; }
   .lista .off { opacity: .45; }
-  .pill { font-size: 11px; padding: 2px 8px; border: 1px solid; }
+  .pill { font-size: 11px; padding: 2px 8px; border: 1px solid; border-radius: 3px; }
   .pill.on { color: var(--verde); } .pill.off { color: var(--texto-2); }
-  .conta-l { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-bottom: 6px; background: #0e0905; border: 1px solid #2a1a0c; }
+  .conta-l { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-bottom: 6px; background: #0c0612; border: 1px solid #2c1642; }
   .conta-l svg { width: 28px; height: 28px; border: 1px solid #000; }
   .conta-l .grow { flex: 1; }
-  .perfil-topo { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; }
-  .perfil-topo svg { width: 96px; height: 96px; border: 3px solid #000; box-shadow: 0 0 0 2px var(--filete); }
-  .perfil-topo .nome { font-family: 'Pixel', monospace; font-size: 18px; color: var(--ouro-claro); margin-bottom: 10px; }
 
-  /* ---------------- cards de baixo (molduras e ícones são da arte; o texto é real) ---------------- */
-  .ct { top: 82.94%; height: 9.13%; display: flex; flex-direction: column; justify-content: center; padding: 0 6px; overflow: hidden; }
-  #ct1 { left: 25.15%; width: 12.5%; background: #35322b; }
-  #ct2 { left: 44.64%; width: 12.65%; background: #2f2f2c; }
-  #ct3 { left: 64.43%; width: 12.2%; background: #2c2c2a; }
-  #ct4 { left: 83.93%; width: 11.83%; background: #2d2d2b; }
-  .ct .tit { font-size: 15px; font-weight: 700; color: #ead7ae; margin-bottom: 3px; white-space: nowrap; }
-  .ct .val { font-size: 13px; color: #d9ccb2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .vidas { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+  /* ---------------- cards de baixo (molduras, ícones e títulos são da arte) ---------------- */
+  #c-nome { --x: 430; --y: 784; --w: 180; --h: 26; --f: 19; color: #e9dcff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #c-vidas { --x: 430; --y: 812; --w: 190; --h: 32; }
+  .vidas { display: flex; align-items: center; gap: .3vw; }
   .vidas span { flex: none; display: block; }
-  .vidas svg { width: 13px; height: 17px; }
+  .vidas svg { width: 1.05vw; height: 1.4vw; filter: drop-shadow(0 0 3px rgba(255,170,60,.65)); }
   .vidas svg.apagada { filter: grayscale(1) brightness(.4); }
-  .vidas b { margin-left: 6px; font-size: 14px; font-weight: normal; color: #d9ccb2; }
-  .status-v { font-size: 14px; margin-top: 3px; }
-  .status-v.ok { color: #8fd16a; } .status-v.ok::before { content: '✔ '; }
+  .vidas b { margin-left: .6vw; font-size: 1.2vw; font-weight: 600; color: #e9dcff; }
+  #c-versao { --x: 768; --y: 783; --w: 198; --h: 24; --f: 17; color: #e9dcff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #c-status { --x: 768; --y: 808; --w: 198; --h: 40; --f: 17; line-height: 1.12; overflow: hidden; }
+  .status-v.ok { color: #8fe27a; } .status-v.ok::before { content: '✔ '; }
   .status-v.pend { color: var(--ambar); }
-  .sel { width: 100%; padding: 6px 28px 6px 10px; cursor: pointer; -webkit-appearance: none; appearance: none; border-radius: 3px;
-    background-color: #262422; border: 1px solid #55524c; box-shadow: inset 0 0 0 1px #111; font-size: 15px; color: #efe6d4;
-    background-image: linear-gradient(45deg, transparent 50%, #efe6d4 50%), linear-gradient(135deg, #efe6d4 50%, transparent 50%);
-    background-position: calc(100% - 16px) 52%, calc(100% - 10px) 52%; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; }
-  .sel option { background: #262422; color: #efe6d4; }
-  #ct3 .tit, #ct4 .tit { text-align: center; }
+  .sel { padding: 0 2.2em 0 .6em; cursor: pointer; -webkit-appearance: none; appearance: none;
+    background-color: transparent; border: 0; border-radius: 4px; color: #f1e7ff; outline: none;
+    background-image: linear-gradient(45deg, transparent 50%, #f0c4ff 50%), linear-gradient(135deg, #f0c4ff 50%, transparent 50%);
+    background-position: calc(100% - 1.05em) 54%, calc(100% - .62em) 54%; background-size: .45em .45em, .45em .45em; background-repeat: no-repeat; }
+  .sel:hover { background-color: rgba(214,150,255,.10); }
+  .sel option { background: #1d1029; color: #f1e7ff; }
+  #c-ram { --x: 1108; --y: 794; --w: 162; --h: 40; --f: 21; }
+  #c-res { --x: 1420; --y: 794; --w: 184; --h: 40; --f: 21; }
 
   /* ---------------- redes (ícones da arte) ---------------- */
-  .rede { top: 96%; width: 1.9%; height: 3.4%; }
-  #r-discord { left: 87.5%; } #r-youtube { left: 89.75%; } #r-tiktok { left: 92.1%; } #r-site { left: 94.35%; }
+  .rede { --y: 880; --w: 38; --h: 40; }
+  #r-discord { --x: 1424; } #r-youtube { --x: 1472; } #r-tiktok { --x: 1520; } #r-site { --x: 1567; }
 
-  #toast { position: fixed; left: 50%; bottom: 12%; transform: translateX(-50%); padding: 10px 18px; display: none; z-index: 20; }
+  #toast { position: fixed; left: 50%; bottom: 12%; transform: translateX(-50%); padding: 10px 18px; display: none; z-index: 60; }
   #toast.vis { display: block; }
+
+  /* =============== criação de personagem ("Seu início, sua história") =============== */
+  #criar { display: none; z-index: 30; background: #0d0616 url('../assets/roxo-personagem.webp') 0 0 / 100% 100% no-repeat; }
+  #criar.vis { display: block; }
+  #criar .arr { --x: 0; --y: 0; --w: 1560; --h: 34; }
+  .wbtn { width: calc(34 * 100vw / 1672); height: calc(30 * 100vw / 1672); display: flex; align-items: center; justify-content: center;
+    background: rgba(30,12,48,.8); border: 1px solid #6a3a9a; color: #f0dcff; cursor: pointer; border-radius: 3px; font-size: calc(16 * 100vw / 1672); }
+  .wbtn:hover { background: #5a2a8a; }
+  #criar .wbts { --x: 1588; --y: 8; --w: 76; --h: 32; display: flex; gap: 6px; }
+
+  #p-nome { --x: 76; --y: 226; --w: 404; --h: 53; --f: 25; background: transparent; border: 0; outline: none; color: #f2e6ff; padding: 0 .4em; }
+  #p-nome::placeholder, #p-lore::placeholder { color: #7f66b8; }
+  .slot { position: absolute; top: calc(352 * 100% / 941); width: calc(94 * 100% / 1672); height: calc(92 * 100% / 941); padding: 0;
+    background: #120a18; border: 2px solid #4a2b66; box-shadow: inset 0 0 0 2px #0a0510; border-radius: 4px; cursor: pointer; overflow: hidden;
+    transition: box-shadow .15s, border-color .15s; }
+  .slot img { width: 100%; height: 100%; object-fit: cover; image-rendering: auto; display: block; filter: saturate(.85) brightness(.82); transition: filter .15s; }
+  .slot:hover img { filter: none; }
+  .slot:hover { border-color: #9a5ad6; }
+  .slot.sel1 { border-color: #e2a5ff; box-shadow: 0 0 0 2px #8a3fd8, 0 0 16px 4px rgba(190,100,255,.75), inset 0 0 12px rgba(200,120,255,.6); }
+  .slot.sel1 img { filter: none; }
+  #p-esp-nome { --x: 150; --y: 444; --w: 310; --h: 32; --f: 26; text-align: center; color: #f6c9ff; font-weight: 700; text-shadow: 0 2px 0 #000; }
+  #p-esp-desc { --x: 170; --y: 478; --w: 270; --h: 28; --f: 17; text-align: center; color: #a690e8; white-space: nowrap; }
+  #p-lore { --x: 70; --y: 610; --w: 494; --h: 118; --f: 18; background: transparent; border: 0; outline: none; resize: none; color: #e9dcff;
+    padding: .35em .5em; line-height: 1.4; font-family: 'Noto', sans-serif; }
+  #p-lore::-webkit-scrollbar { width: 8px; } #p-lore::-webkit-scrollbar-thumb { background: #5a2d86; }
+  #p-cont { --x: 64; --y: 739; --w: 330; --h: 26; --f: 16; color: #9f86e6; }
+  #p-cont b { color: #d9c8ff; font-weight: 600; }
+
+  /* modelo 3D no meio */
+  #aura { --x: 640; --y: 140; --w: 390; --h: 490; pointer-events: none;
+    background:
+      radial-gradient(ellipse 46% 50% at 50% 52%, rgba(40,16,70,.92) 0%, rgba(44,18,78,.85) 45%, rgba(60,24,110,.45) 70%, transparent 100%),
+      radial-gradient(ellipse 30% 40% at 50% 45%, rgba(190,120,255,.32), transparent 70%); }
+  #aura::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 3%; height: 9%; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(220,150,255,.55), rgba(140,70,230,.25) 50%, transparent 72%); }
+  #palco { --x: 640; --y: 150; --w: 390; --h: 470; perspective: 1400px; cursor: grab; }
+  #palco:active { cursor: grabbing; }
+  .vl { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #ffe7a0; box-shadow: 0 0 8px 3px rgba(255,210,110,.75);
+    animation: voar 6s ease-in-out infinite; pointer-events: none; opacity: 0; }
+  @keyframes voar { 0% { transform: translate(0,0); opacity: 0; } 20% { opacity: 1; } 80% { opacity: .9; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+  #boneco { position: absolute; left: 50%; top: 52%; width: 0; height: 0; transform-style: preserve-3d; --u: calc(13.2 * 100vw / 1672); }
+  #giro { position: absolute; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  #giro.arrasta { transition: none; }
+  .cx { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+  .fc { position: absolute; background-size: 100% 100%; image-rendering: pixelated; backface-visibility: hidden; }
+  #girar-e { --x: 700; --y: 636; --w: 56; --h: 48; } #girar-d { --x: 918; --y: 636; --w: 56; --h: 48; }
+
+  #r-nome, #r-esp, #r-hist { --h: 28; --f: 18; color: #e6d8ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #r-nome { --x: 750; --y: 723; --w: 160; } #r-esp { --x: 769; --y: 753; --w: 141; } #r-hist { --x: 772; --y: 783; --w: 138; }
+  #r-emb { --x: 1052; --y: 712; --w: 84; --h: 84; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+  #r-emb img { width: 62%; height: auto; border: 2px solid #6a3a9a; border-radius: 3px; box-shadow: 0 0 10px rgba(180,100,255,.6); }
+
+  #b-voltar { --x: 28; --y: 843; --w: 272; --h: 74; } #b-confirmar { --x: 1352; --y: 843; --w: 292; --h: 74; }
+
+  /* atributos da espécie */
+  #attr { --x: 1218; --y: 120; --w: 430; --h: 0; height: auto; padding: 16px 18px 14px; display: flex; flex-direction: column; --f: 16;
+    background: linear-gradient(180deg, rgba(26,12,40,.95), rgba(14,7,22,.95)); }
+  #attr::before, #attr::after { content: ''; position: absolute; width: 10px; height: 10px; background: #b77cf0; transform: rotate(45deg);
+    box-shadow: 0 0 8px #b77cf0; }
+  #attr::before { left: -6px; top: -6px; } #attr::after { right: -6px; bottom: -6px; }
+  #attr h3 { margin: 0; font-size: 1.55em; font-weight: 700; color: #f6c9ff; text-shadow: 0 2px 0 #000; display: flex; align-items: center; gap: .5em; }
+  #attr h3 small { font-size: .55em; color: var(--texto-2); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-left: auto; }
+  #attr .lore { color: #c9b6ee; line-height: 1.38; margin: .5em 0 .8em; font-size: .95em; }
+  .div { height: 1px; background: linear-gradient(90deg, transparent, #7b4cb0, transparent); margin: .2em 0 .6em; }
+  .at { display: flex; align-items: center; padding: .28em 0; border-bottom: 1px dashed rgba(120,80,170,.35); }
+  .at span { color: #bfaee0; flex: 1; }
+  .at b { font-weight: 700; color: #efe4ff; }
+  .at b.bom { color: #8fe27a; } .at b.ruim { color: #ff8a7a; }
+  .coracoes { display: flex; gap: 2px; align-items: center; }
+  .coracoes svg { width: 1.05em; height: 1.05em; }
+  .coracoes em { font-style: normal; margin-left: .5em; color: #efe4ff; font-weight: 700; }
+  .caixa { margin-top: .7em; padding: .5em .7em; border-radius: 4px; line-height: 1.35; font-size: .95em; }
+  .caixa i { font-style: normal; display: block; font-size: .8em; letter-spacing: 1px; text-transform: uppercase; margin-bottom: .15em; font-weight: 700; }
+  .caixa.pas { background: rgba(90,200,120,.10); border: 1px solid rgba(110,220,130,.35); } .caixa.pas i { color: #8fe27a; }
+  .caixa.des { background: rgba(255,100,90,.08); border: 1px solid rgba(255,120,110,.32); } .caixa.des i { color: #ff8a7a; }
+  #attr .btn { margin-top: 1em; align-self: center; font-size: 1em; padding: .45em 1.2em; }
+
+  #comparar { display: none; position: absolute; inset: 0; z-index: 40; background: rgba(5,2,10,.72); align-items: center; justify-content: center; }
+  #comparar.vis { display: flex; }
+  #comparar .moldura { width: 82%; padding: 18px 22px; font-size: calc(17 * 100vw / 1672); }
+  #comparar h3 { margin: 0 0 12px; font-family: 'Pixel', monospace; font-size: 1em; color: var(--rosa); }
+  .comp { width: 100%; border-collapse: collapse; }
+  .comp th, .comp td { padding: .45em .6em; text-align: center; border-bottom: 1px solid #2f1848; }
+  .comp th { color: var(--texto-2); font-weight: 600; }
+  .comp td:first-child, .comp th:first-child { text-align: left; }
+  .comp td:first-child { display: flex; align-items: center; gap: .6em; font-weight: 700; color: #f6c9ff; }
+  .comp td img { width: 2em; height: 2em; border: 1px solid #6a3a9a; border-radius: 2px; }
+  .comp .bom { color: #8fe27a; } .comp .ruim { color: #ff8a7a; }
+  .comp tr.sel1 td { background: rgba(160,90,240,.16); }
 </style>
 </head>
 <body>
-<div class="tela">
+<div class="tela" id="tela">
   <!-- janela -->
-  <div id="arrastar" class="abs pywebview-drag-region"></div>
-  <button id="w-min" class="hot"></button>
-  <button id="w-fechar" class="hot"></button>
+  <div id="arrastar" class="p pywebview-drag-region"></div>
+  <button id="w-min" class="p hot" title="Minimizar"></button>
+  <button id="w-fechar" class="p hot" title="Fechar"></button>
 
   <!-- menu lateral -->
-  <div id="inicio-off" class="abs"><span data-ico="casa"></span>Início</div>
-  <div id="nav-ativo" class="abs"></div>
-  <button class="hot item" id="n-inicio" data-aba="inicio"></button>
-  <button class="hot item" id="n-biblioteca" data-aba="biblioteca"></button>
-  <button class="hot item" id="n-noticias" data-aba="noticias"></button>
-  <button class="hot item" id="n-config" data-aba="config"></button>
-  <button class="hot item" id="n-perfil" data-aba="perfil"></button>
-  <button class="hot item" id="n-sair" data-aba="sair"></button>
+  <button class="p hot item ativo" id="n-inicio" data-aba="inicio"></button>
+  <button class="p hot item" id="n-biblioteca" data-aba="biblioteca"></button>
+  <button class="p hot item" id="n-noticias" data-aba="noticias"></button>
+  <button class="p hot item" id="n-config" data-aba="config"></button>
+  <button class="p hot item" id="n-perfil" data-aba="perfil"></button>
+  <button class="p hot item" id="n-sair" data-aba="sair"></button>
 
   <!-- topo -->
-  <div id="status-srv" class="abs"><span class="bola"></span><span id="srv-txt">Verificando servidor...</span></div>
-  <div id="conta" class="abs">
-    <button id="conta-btn"><span data-ico="cabeca"></span><span class="nome" id="conta-nome">—</span><span class="seta">▼</span></button>
+  <div id="status-srv" class="p fs espera"><span class="bola"></span><span id="srv-txt">Verificando servidor...</span></div>
+  <div id="conta" class="p">
+    <button id="conta-btn" class="fs"><span data-ico="cabeca"></span><span class="nome" id="conta-nome">—</span></button>
     <div id="conta-menu" class="moldura"></div>
   </div>
 
   <!-- início -->
-  <button id="jogar" class="hot"><span class="upd">ATUALIZAR <b>⟳</b></span></button>
-  <div id="prog-home" class="abs moldura progresso"><div class="barra-p"><i></i></div><div class="prog-txt"></div></div>
-  <div id="noticias" class="abs"></div>
+  <button id="jogar" class="p hot"><span class="upd">ATUALIZAR <b>⟳</b></span></button>
+  <div id="prog-home" class="p moldura progresso"><div class="barra-p"><i></i></div><div class="prog-txt"></div></div>
+  <div id="noticias" class="p fs"><div class="vazio">Nenhuma notícia por enquanto.<br>Volte mais tarde, vaga-lume!</div></div>
 
   <!-- abas -->
-  <section id="aba" class="abs moldura">
+  <section id="aba" class="p moldura">
     <h2 id="aba-titulo"></h2>
     <div class="aba-corpo" id="aba-corpo"></div>
   </section>
 
   <!-- cards de baixo -->
-  <div id="ct1" class="abs ct">
-    <div class="tit">Seu Vaga-lume</div>
-    <div class="val" id="c-nome">—</div>
-    <div class="vidas" id="c-vidas"></div>
-  </div>
-  <div id="ct2" class="abs ct">
-    <div class="tit">Versão Atual</div>
-    <div class="val" id="c-versao">—</div>
-    <div class="status-v" id="c-status">Verificando...</div>
-  </div>
-  <div id="ct3" class="abs ct">
-    <div class="tit">Memória RAM</div>
-    <select class="sel" id="c-ram"></select>
-  </div>
-  <div id="ct4" class="abs ct">
-    <div class="tit">Resolução</div>
-    <select class="sel" id="c-res"></select>
-  </div>
+  <div id="c-nome" class="p fs">—</div>
+  <div id="c-vidas" class="p vidas"></div>
+  <div id="c-versao" class="p fs">—</div>
+  <div id="c-status" class="p fs status-v">Verificando...</div>
+  <select class="p fs sel" id="c-ram" title="Memória RAM do jogo"></select>
+  <select class="p fs sel" id="c-res" title="Resolução do jogo"></select>
 
   <!-- redes -->
-  <button class="hot rede" id="r-discord" data-link="discord"></button>
-  <button class="hot rede" id="r-youtube" data-link="youtube"></button>
-  <button class="hot rede" id="r-tiktok" data-link="tiktok"></button>
-  <button class="hot rede" id="r-site" data-link="site"></button>
+  <button class="p hot rede" id="r-discord" data-link="discord" title="Discord"></button>
+  <button class="p hot rede" id="r-youtube" data-link="youtube" title="YouTube"></button>
+  <button class="p hot rede" id="r-tiktok" data-link="tiktok" title="TikTok"></button>
+  <button class="p hot rede" id="r-site" data-link="site" title="Site"></button>
+</div>
+
+<!-- ============ criação de personagem ============ -->
+<div class="tela" id="criar">
+  <div class="p arr pywebview-drag-region"></div>
+  <div class="p wbts"><button class="wbtn" id="c-min" title="Minimizar">–</button><button class="wbtn" id="c-fechar" title="Fechar">✕</button></div>
+
+  <input id="p-nome" class="p fs" maxlength="24" placeholder="Digite seu nome..." autocomplete="off" spellcheck="false">
+  <div id="slots"></div>
+  <div id="p-esp-nome" class="p fs"></div>
+  <div id="p-esp-desc" class="p fs"></div>
+  <textarea id="p-lore" class="p fs" maxlength="1000" placeholder="Conte um pouco sobre seu personagem...&#10;Sua origem, seus objetivos, o que o move."></textarea>
+  <div id="p-cont" class="p fs">Máximo de 1000 caracteres · <b id="p-n">0</b>/1000</div>
+
+  <div id="aura" class="p"></div>
+  <div id="palco" class="p"><div id="boneco"><div id="giro"></div></div></div>
+  <button id="girar-e" class="p hot" title="Girar para a esquerda"></button>
+  <button id="girar-d" class="p hot" title="Girar para a direita"></button>
+
+  <div id="r-nome" class="p fs">—</div>
+  <div id="r-esp" class="p fs">—</div>
+  <div id="r-hist" class="p fs">—</div>
+  <div id="r-emb" class="p"></div>
+
+  <aside id="attr" class="p fs moldura"></aside>
+
+  <button id="b-voltar" class="p hot" title="Voltar"></button>
+  <button id="b-confirmar" class="p hot" title="Confirmar"></button>
+
+  <div id="comparar"><div class="moldura"><h3>Comparar espécies</h3><table class="comp" id="comp"></table>
+    <div style="text-align:center;margin-top:14px"><button class="btn" id="comp-fechar">Fechar</button></div></div></div>
 </div>
 
 <div id="toast" class="moldura"></div>
@@ -244,7 +345,12 @@ const ICONES = {
     '...kk...', '..k..k..', '.kkkkkk.', 'kmoyyomk', 'kmywwymk', 'kmywwymk', 'kmywwymk', 'kmoyyomk', '.kkkkkk.', '..kmmk..'] },
   cabeca: { pal: { h: '#3b2a1a', s: '#c69680', w: '#ffffff', e: '#4a3ca8', m: '#7a4433', n: '#a07060' }, map: [
     'hhhhhhhh', 'hhhhhhhh', 'hssssssh', 'swessews', 'sssnnsss', 'ssmmmmss', 'ssmssmss', 'ssssssss'] },
-  casa: { map: ['...kk...', '..kkkk..', '.kkkkkk.', 'kkkkkkkk', '.kk..kk.', '.kk..kk.', '.kk..kk.', '.kkkkkk.'] },
+  coracao: { pal: { k: '#2a0508', r: '#e8343c', l: '#ff8a8a', d: '#a0141e' }, map: [
+    '.kk.kk.', 'krrkrrk', 'klrrrrk', 'krrrrdk', '.krrdk.', '..kdk..', '...k...'] },
+  meio: { pal: { k: '#2a0508', r: '#e8343c', l: '#ff8a8a', d: '#a0141e', g: '#4a2a3a' }, map: [
+    '.kk.kk.', 'krrkggk', 'klrkggk', 'krrkggk', '.krkgk.', '..kkk..', '...k...'] },
+  vazio: { pal: { k: '#2a0508', g: '#4a2a3a' }, map: [
+    '.kk.kk.', 'kggkggk', 'kgggggk', 'kgggggk', '.kgggk.', '..kgk..', '...k...'] },
 };
 function icone(nome, cor) {
   const ic = ICONES[nome];
@@ -257,7 +363,7 @@ function icone(nome, cor) {
   return `<svg class="px" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${r}</svg>`;
 }
 function pintarIcones(raiz = document) {
-  raiz.querySelectorAll('[data-ico]').forEach(el => { el.innerHTML = icone(el.dataset.ico, el.dataset.ico === 'casa' ? '#e6c48a' : undefined); });
+  raiz.querySelectorAll('[data-ico]').forEach(el => { el.innerHTML = icone(el.dataset.ico); });
 }
 
 /* ======================= estado ======================= */
@@ -280,13 +386,13 @@ async function recarregar() {
   S = await api().get_state();
   if (velho) { S.server = velho.server; S.check = velho.check; S.optional = velho.optional; S.appUpdate = velho.appUpdate; }
   render();
+  carregarNoticias();
   api().server_status().then(r => { S.server = r; renderServidor(); });
   api().check_state().then(r => {
     S.check = r.check; S.optional = r.optional; S.appUpdate = r.app_update; renderCheck(); renderBotao();
     if (abaAtual === 'config' && abaCfg === 'modpack') renderConfig();
   });
 }
-// janela minimizada/escondida: pausa animações
 document.addEventListener('visibilitychange', () => document.body.classList.toggle('parado', document.hidden));
 
 function vidasHtml(n) {
@@ -298,6 +404,7 @@ function vidasHtml(n) {
 function renderServidor() {
   const srv = S.server, st = $('status-srv');
   if (srv === undefined) return;
+  st.classList.remove('espera');
   if (srv) {
     st.classList.add('on');
     $('srv-txt').innerHTML = `Servidor Online <span class="sep">|</span> ${srv.players}/${srv.max} jogadores`;
@@ -308,9 +415,9 @@ function renderServidor() {
 }
 function renderCheck() {
   const cs = $('c-status');
-  if (!S.check) { cs.className = 'status-v'; cs.textContent = 'Verificando...'; return; }
-  if (S.check.ok) { cs.className = 'status-v ok'; cs.textContent = 'Tudo atualizado!'; }
-  else { cs.className = 'status-v pend'; cs.textContent = S.check.reason || `${S.check.missing} arquivo(s) para atualizar`; }
+  if (!S.check) { cs.className = 'p fs status-v'; cs.textContent = 'Verificando...'; return; }
+  if (S.check.ok) { cs.className = 'p fs status-v ok'; cs.textContent = 'Tudo atualizado!'; }
+  else { cs.className = 'p fs status-v pend'; cs.textContent = S.check.reason || `${S.check.missing} arquivo(s) para atualizar`; }
 }
 function render() {
   const c = S.cfg;
@@ -333,7 +440,6 @@ function render() {
   $('c-res').innerHTML = res;
 
   if (abaAtual === 'config') renderConfig();
-  if (abaAtual === 'perfil') renderPerfil();
 }
 
 /* ======================= conta ======================= */
@@ -354,26 +460,39 @@ $('conta-btn').onclick = e => { e.stopPropagation(); $('conta').classList.toggle
 document.addEventListener('click', e => { if (!$('conta').contains(e.target)) $('conta').classList.remove('aberto'); });
 
 /* ======================= abas ======================= */
-const TITULOS = { biblioteca: 'Biblioteca', noticias: 'Notícias', config: 'Configurações', perfil: 'Meu Perfil' };
+const TITULOS = { biblioteca: 'Biblioteca', noticias: 'Notícias', config: 'Configurações' };
 
 function abrirAba(nome) {
   if (nome === 'sair') { api().quit(); return; }
+  if (nome === 'perfil') { abrirAba('config'); trocarCfg('conta'); return; }
   abaAtual = nome;
   const inicio = nome === 'inicio';
-  // destaque do menu
-  // moldura dourada só aparece com o mouse em cima (o Início da arte fica sempre coberto)
-  $('inicio-off').style.display = 'flex';
-  // conteúdo
+  document.querySelectorAll('.item').forEach(b => b.classList.toggle('ativo', b.dataset.aba === nome));
   $('aba').classList.toggle('vis', !inicio);
-  ['noticias', 'jogar'].forEach(id => $(id).style.display = inicio ? '' : 'none');
+  ['jogar'].forEach(id => $(id).style.display = inicio ? '' : 'none');
   $('prog-home').style.visibility = inicio ? '' : 'hidden';
   if (inicio) return;
   $('aba-titulo').textContent = TITULOS[nome];
-  ({ biblioteca: renderBiblioteca, noticias: renderNoticias, config: renderConfig, perfil: renderPerfil })[nome]();
+  ({ biblioteca: renderBiblioteca, noticias: renderNoticias, config: renderConfig })[nome]();
 }
 document.querySelectorAll('.item').forEach(b => b.onclick = () => abrirAba(b.dataset.aba));
 
-function renderNoticias() { $('aba-corpo').innerHTML = ''; }
+let NOTICIAS = null;
+async function carregarNoticias() {
+  try { NOTICIAS = await api().get_noticias(); } catch (e) { NOTICIAS = []; }
+  if (!Array.isArray(NOTICIAS)) NOTICIAS = [];
+  const lista = NOTICIAS.slice(0, 6);
+  $('noticias').innerHTML = lista.length ? lista.map(n => `<div class="nt"><b>${esc(n.titulo)}</b><small>${esc(n.data || '')}</small>
+    <ul>${(n.itens || []).slice(0, 3).map(i => `<li>${esc(i)}</li>`).join('')}${(n.itens || []).length > 3 ? '<li>...</li>' : ''}</ul></div>`).join('')
+    : '<div class="vazio">Nenhuma notícia por enquanto.<br>Volte mais tarde, vaga-lume!</div>';
+  $('noticias').querySelectorAll('.nt').forEach(d => { d.style.cursor = 'pointer'; d.onclick = () => abrirAba('noticias'); });
+}
+async function renderNoticias() {
+  if (NOTICIAS === null) await carregarNoticias();
+  $('aba-corpo').innerHTML = NOTICIAS.length ? NOTICIAS.map(n => `<div class="nt-full"><h3>${esc(n.titulo)}</h3><small>${esc(n.data || '')}</small>
+    <ul>${(n.itens || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')
+    : '<p class="nota">Nenhuma notícia por enquanto.</p>';
+}
 
 async function renderBiblioteca() {
   $('aba-corpo').innerHTML = '<p class="nota">Carregando...</p>';
@@ -397,21 +516,6 @@ async function renderBiblioteca() {
   };
   desenhar('');
   $('busca').oninput = e => desenhar(e.target.value.toLowerCase());
-}
-
-function renderPerfil() {
-  const c = S.cfg;
-  $('aba-corpo').innerHTML = `
-    <div class="perfil-topo">${icone('cabeca')}
-      <div><div class="nome">${esc(c.active)}</div>
-        <div class="nota" style="margin:0 0 8px">Conta offline · servidor ${esc(c.server_host)}:${c.server_port}</div>
-        <div class="vidas" style="width:220px">${vidasHtml(c.lives)}</div></div></div>
-    <div class="campo-l"><label>Trocar de conta</label>
-      <select class="sel" id="p-conta" style="max-width:320px">${c.accounts.map(a =>
-        `<option ${a.name === c.active ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div>
-    <button class="btn sec" id="p-gerenciar">Gerenciar contas</button>`;
-  $('p-conta').onchange = async e => { S.cfg = await api().set_active(e.target.value); render(); };
-  $('p-gerenciar').onclick = () => { abrirAba('config'); trocarCfg('conta'); };
 }
 
 /* ======================= configurações ======================= */
@@ -489,6 +593,8 @@ function renderConfig() {
         <div class="campo-l"><label>Adicionar conta offline (nick para servidores próprios)</label>
           <div class="linha-f"><input class="inp" id="f-nick" maxlength="16" placeholder="Seu nick" style="max-width:260px">
             <button class="btn" id="b-nick">Adicionar</button></div></div>
+        <div class="campo-l"><label>Personagem</label>
+          <div class="nota">Esta conta serve só para entrar (whitelist). Seu personagem — nome, espécie e história — é criado dentro do servidor, na primeira vez que você clicar em Jogar.</div></div>
         <div class="campo-l"><label>Conta Microsoft</label>
           <button class="btn" disabled>Entrar com Microsoft</button>
           <div class="nota">Ainda não disponível: o login Microsoft precisa que o launcher seja registrado na Microsoft.</div></div>
@@ -576,16 +682,14 @@ function setProgress(pct, msg, estado) {
   $('jogar').disabled = ultimoProg[2] === 'run';
   if (ultimoProg[2] !== 'run') recarregar();
 }
-// botão principal: ATUALIZAR quando há launcher novo ou arquivos do modpack faltando/diferentes; senão JOGAR
 function precisaAtualizar() {
   return !!(S && (S.appUpdate > 0 || (S.check && !S.check.ok && S.check.missing > 0)));
 }
 function renderBotao() {
   const upd = precisaAtualizar();
   $('jogar').classList.toggle('atualizar', upd);
-  $('jogar').title = upd ? 'Atualizar launcher e modpack' : '';
+  $('jogar').title = upd ? 'Atualizar launcher e modpack' : 'Jogar';
 }
-// chamado pelo Python ao terminar a atualização (se o launcher mudou, ele reabre antes disso)
 function atualizou() { S.appUpdate = 0; S.check = { ok: true, missing: 0 }; renderBotao(); }
 $('jogar').onclick = async () => {
   if (precisaAtualizar()) {
@@ -598,9 +702,326 @@ $('jogar').onclick = async () => {
 document.querySelectorAll('[data-link]').forEach(b => b.onclick = async () => {
   const r = await api().open_link(b.dataset.link); if (!r.ok) toast(r.msg);
 });
-$('w-min').onclick = () => api().minimize();
-$('w-fechar').onclick = () => api().quit();
+$('w-min').onclick = $('c-min').onclick = () => api().minimize();
+$('w-fechar').onclick = $('c-fechar').onclick = () => api().quit();
 
+/* =================================================================================
+   CRIAÇÃO DE PERSONAGEM — espécies definidas pelo dono (referencias-roxo/especies.md)
+   ================================================================================= */
+const ESPECIES = [
+  { id: 'humano', nome: 'Humano', curta: 'Adaptável e equilibrado.',
+    lore: 'Adaptáveis, sem características sobrenaturais. Vão bem em qualquer lugar.',
+    vida: 20, attrs: [['Velocidade', '100%', 0], ['Dano', '100%', 0], ['Defesa', 'Normal', 0], ['Resist. ao frio', 'Normal', 0], ['Resist. ao calor', 'Normal', 0]],
+    pas: ['Equilíbrio', 'Sem vantagens nem desvantagens.'], des: null,
+    comp: { vel: ['100%', 0], frio: ['Normal', 0], calor: ['Normal', 0], dest: 'Equilíbrio' } },
+  { id: 'elfo', nome: 'Elfo', curta: 'Ágil e de sentidos aguçados.',
+    lore: 'Ágeis, de sentidos aguçados, com afinidade com arcos e florestas.',
+    vida: 18, attrs: [['Velocidade', '+8%', 1], ['Puxar o arco', '+10%', 1], ['Dano corpo a corpo', '−5%', -1]],
+    pas: ['Afinidade natural', '+10% de velocidade em florestas.'], des: 'Vida reduzida.',
+    comp: { vel: ['+8%', 1], frio: ['Normal', 0], calor: ['Normal', 0], dest: 'Arco +10%' } },
+  { id: 'golemo', nome: 'Golemo', curta: 'Pedra viva, muito resistente.',
+    lore: 'Feitos de pedra, minerais e energia mágica. Muito resistentes.',
+    vida: 26, attrs: [['Velocidade', '−12%', -1], ['Armadura', '+2', 1], ['Velocidade de ataque', '−10%', -1], ['Resist. ao frio', '+30%', 1], ['Resist. ao calor', '+30%', 1]],
+    pas: ['Corpo mineral', 'Demora 30% mais para acumular frio e calor.'], des: 'Lento.',
+    comp: { vel: ['−12%', -1], frio: ['+30%', 1], calor: ['+30%', 1], dest: 'Armadura +2' } },
+  { id: 'bestial', nome: 'Bestial', curta: 'Instinto animal, rápido e feroz.',
+    lore: 'Traços de lobos, raposas, felinos e cervos. Rápidos e instintivos.',
+    vida: 20, attrs: [['Velocidade', '+10%', 1], ['Salto', '+10%', 1], ['Velocidade de ataque', '+5%', 1], ['Resist. ao frio', '+20%', 1], ['Resist. ao calor', '−15%', -1]],
+    pas: ['Instinto selvagem', 'Sentidos e reflexos de caçador.'], des: 'Acumula calor mais rápido (desertos).',
+    comp: { vel: ['+10%', 1], frio: ['+20%', 1], calor: ['−15%', -1], dest: 'Salto +10%' } },
+  { id: 'driade', nome: 'Dríade', curta: 'Alma ligada à natureza.',
+    lore: 'Conectadas à natureza e às plantas; a floresta as fortalece.',
+    vida: 18, attrs: [['Velocidade', 'Normal', 0], ['Regeneração em florestas', '+25%', 1], ['Resist. ao frio', '−15%', -1], ['Resist. ao calor', '+10%', 1], ['Resist. ao fogo', '−25%', -1]],
+    pas: ['Essência natural', 'Recupera vida mais rápido perto de vegetação natural, fora de combate.'], des: 'Vulnerável a fogo e frio extremo.',
+    comp: { vel: ['Normal', 0], frio: ['−15%', -1], calor: ['+10%', 1], dest: 'Regeneração +25%' } },
+];
+const ESP_X = [64, 162, 260, 360, 455];   // molduras dos retratos na arte (px da referência)
+let P = { nome: '', especie: 'humano', lore: '' };
+let angulo = -25;
+
+function coracoes(vida) {
+  let h = '';
+  for (let i = 0; i < 13; i++) {
+    const v = vida - i * 2;
+    if (v <= 0) break;
+    h += icone(v >= 2 ? 'coracao' : 'meio');
+  }
+  return `<span class="coracoes">${h}<em>${vida}</em></span>`;
+}
+function classe(t) { return t > 0 ? 'bom' : t < 0 ? 'ruim' : ''; }
+
+function abrirCriar() {
+  const pe = (S && S.cfg.personagem) || {};
+  P = { nome: pe.nome || '', especie: (S && S.cfg.especie) || pe.especie || 'humano', lore: pe.lore || '' };
+  $('p-nome').value = P.nome; $('p-lore').value = P.lore;
+  $('criar').classList.add('vis');
+  document.querySelectorAll('.item').forEach(b => b.classList.toggle('ativo', b.dataset.aba === 'perfil'));
+  escolher(P.especie, true);
+  setTimeout(() => $('p-nome').focus(), 60);
+}
+function fecharCriar() {
+  $('criar').classList.remove('vis'); $('comparar').classList.remove('vis');
+  abrirAba(abaAtual === 'perfil' ? 'inicio' : abaAtual);
+}
+
+function montarSlots() {
+  $('slots').innerHTML = ESPECIES.map((e, i) => `
+    <button class="slot" data-esp="${e.id}" title="${e.nome}" style="left:calc(${ESP_X[i] - 5} * 100% / 1672)">
+      <img src="../assets/roxo-esp${i}.png" alt="${e.nome}"></button>`).join('');
+  document.querySelectorAll('.slot').forEach(b => b.onclick = () => escolher(b.dataset.esp));
+}
+function escolher(id, inicio) {
+  P.especie = id;
+  const i = ESPECIES.findIndex(e => e.id === id), e = ESPECIES[i];
+  document.querySelectorAll('.slot').forEach(b => b.classList.toggle('sel1', b.dataset.esp === id));
+  $('p-esp-nome').textContent = e.nome;
+  $('p-esp-desc').textContent = e.curta;
+  $('attr').innerHTML = `
+    <h3>${e.nome}<small>Atributos</small></h3>
+    <div class="lore">${e.lore}</div>
+    <div class="div"></div>
+    <div class="at"><span>Vida</span>${coracoes(e.vida)}</div>
+    ${e.attrs.map(([n, v, t]) => `<div class="at"><span>${n}</span><b class="${classe(t)}">${v}</b></div>`).join('')}
+    <div class="caixa pas"><i>Passiva · ${e.pas[0]}</i>${e.pas[1]}</div>
+    <div class="caixa des"><i>Desvantagem</i>${e.des || 'Nenhuma.'}</div>
+    <button class="btn" id="b-comp">Comparar espécies</button>`;
+  $('b-comp').onclick = abrirComparar;
+  $('r-emb').innerHTML = `<img src="../assets/roxo-esp${i}.png" alt="">`;
+  montarBoneco(id);
+  if (!inicio) { angulo = -25; }
+  girar(0);
+  resumo();
+}
+function resumo() {
+  P.nome = $('p-nome').value.trim(); P.lore = $('p-lore').value;
+  $('r-nome').textContent = P.nome || '—';
+  $('r-esp').textContent = ESPECIES.find(e => e.id === P.especie).nome;
+  $('r-hist').textContent = P.lore.trim() ? P.lore.trim().replace(/\s+/g, ' ') : '—';
+  $('p-n').textContent = P.lore.length;
+}
+$('p-nome').oninput = resumo; $('p-lore').oninput = resumo;
+
+function abrirComparar() {
+  const lin = (v, t) => `<td class="${classe(t)}">${v}</td>`;
+  $('comp').innerHTML = `<tr><th>Espécie</th><th>Vida</th><th>Velocidade</th><th>Frio</th><th>Calor</th><th>Destaque</th><th>Desvantagem</th></tr>` +
+    ESPECIES.map((e, i) => `<tr class="${e.id === P.especie ? 'sel1' : ''}">
+      <td><img src="../assets/roxo-esp${i}.png" alt="">${e.nome}</td>
+      ${lin(`${e.vida} <span style="opacity:.6">(${e.vida / 2} ♥)</span>`, e.vida > 20 ? 1 : e.vida < 20 ? -1 : 0)}
+      ${lin(...e.comp.vel)}${lin(...e.comp.frio)}${lin(...e.comp.calor)}
+      <td>${e.comp.dest}</td><td class="${e.des ? 'ruim' : ''}">${e.des || '—'}</td></tr>`).join('');
+  $('comparar').classList.add('vis');
+}
+$('comp-fechar').onclick = () => $('comparar').classList.remove('vis');
+$('comparar').onclick = e => { if (e.target === $('comparar')) $('comparar').classList.remove('vis'); };
+
+$('b-voltar').onclick = fecharCriar;
+$('b-confirmar').onclick = async () => {
+  resumo();
+  if (P.nome.length < 2) { toast('Digite o nome do seu personagem.'); $('p-nome').focus(); return; }
+  const r = await api().save_personagem({ nome: P.nome, especie: P.especie, lore: P.lore });
+  if (!r.ok) return toast(r.msg);
+  S.cfg = r.cfg;
+  toast(`${P.nome}, o ${ESPECIES.find(e => e.id === P.especie).nome}, começa sua história!`);
+  fecharCriar();
+};
+
+/* ---------------- modelo 3D (caixas CSS com texturas pixel art geradas) ---------------- */
+function hex(c) { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+function sombra(c, k) { const [r, g, b] = hex(c); const f = v => Math.max(0, Math.min(255, Math.round(v * k))); return `rgb(${f(r)},${f(g)},${f(b)})`; }
+let semente = 1;
+function rnd() { semente = (semente * 16807) % 2147483647; return semente / 2147483647; }
+
+/** Textura w x h: base com variação por pixel + função de detalhes (pinta em px). */
+function textura(w, h, base, var_, det) {
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const g = cv.getContext('2d');
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    g.fillStyle = sombra(base, 1 + (rnd() - .5) * var_); g.fillRect(x, y, 1, 1);
+  }
+  const px = (x, y, c) => { if (c) { g.fillStyle = c; g.fillRect(x, y, 1, 1); } };
+  const rect = (x, y, ww, hh, c) => { g.fillStyle = c; g.fillRect(x, y, ww, hh); };
+  const ruido = (x, y, ww, hh, c, v = .14) => { for (let j = y; j < y + hh; j++) for (let i = x; i < x + ww; i++) px(i, j, sombra(c, 1 + (rnd() - .5) * v)); };
+  if (det) det({ px, rect, ruido, w, h, g });
+  return cv.toDataURL();
+}
+
+/** Caixa w,h,d (unidades de pixel do modelo) com centro em (x,y,z); tex(face) -> dataURL. */
+function caixa(pai, w, h, d, x, y, z, tex, extra = '') {
+  const b = document.createElement('div'); b.className = 'cx';
+  b.style.transform = `translate3d(calc(${x} * var(--u)), calc(${y} * var(--u)), calc(${z} * var(--u))) ${extra}`;
+  const faces = [
+    ['frente', w, h, `translateZ(calc(${d / 2} * var(--u)))`],
+    ['costas', w, h, `rotateY(180deg) translateZ(calc(${d / 2} * var(--u)))`],
+    ['dir', d, h, `rotateY(90deg) translateZ(calc(${w / 2} * var(--u)))`],
+    ['esq', d, h, `rotateY(-90deg) translateZ(calc(${w / 2} * var(--u)))`],
+    ['topo', w, d, `rotateX(90deg) translateZ(calc(${h / 2} * var(--u)))`],
+    ['base', w, d, `rotateX(-90deg) translateZ(calc(${h / 2} * var(--u)))`],
+  ];
+  for (const [nome, fw, fh, t] of faces) {
+    const f = document.createElement('div'); f.className = 'fc';
+    f.style.cssText = `width:calc(${fw} * var(--u) + 0.6px);height:calc(${fh} * var(--u) + 0.6px);left:calc(${-fw / 2} * var(--u));top:calc(${-fh / 2} * var(--u));transform:${t};`;
+    const shade = { frente: 1, costas: .78, dir: .86, esq: .86, topo: 1.08, base: .6 }[nome];
+    f.style.backgroundImage = `url(${tex(nome, fw, fh)})`;
+    if (shade !== 1) f.style.filter = `brightness(${shade})`;
+    b.appendChild(f);
+  }
+  pai.appendChild(b);
+  return b;
+}
+
+/* Cada espécie: cores + pintura das partes. y negativo = para cima; pés em y = 0. */
+function rostoHumano(t, pele, cabelo, olho, boca) {
+  t.rect(0, 0, 8, 2, cabelo); t.px(0, 2, cabelo); t.px(7, 2, cabelo);
+  t.px(1, 4, '#f4f4f4'); t.px(2, 4, olho); t.px(5, 4, olho); t.px(6, 4, '#f4f4f4');
+  t.px(1, 3, sombra(cabelo, .9)); t.px(2, 3, sombra(cabelo, .9)); t.px(5, 3, sombra(cabelo, .9)); t.px(6, 3, sombra(cabelo, .9));
+  t.px(3, 5, sombra(pele, .85)); t.px(4, 5, sombra(pele, .85));
+  t.rect(3, 6, 2, 1, boca);
+}
+const DESENHO = {
+  humano() {
+    const pele = '#c99474', cab = '#2b1e16', cam = '#5b3f9a', cal = '#2c2846', bot = '#1a1410';
+    return {
+      escala: 1,
+      cabeca: (f, w, h) => textura(w, h, f === 'frente' ? pele : f === 'base' ? pele : cab, .12, t => {
+        if (f === 'frente') rostoHumano(t, pele, cab, '#3d2a85', '#8a4f3c');
+        if (f === 'dir' || f === 'esq') { t.ruido(0, 4, 8, 4, pele); t.rect(f === 'dir' ? 0 : 6, 4, 2, 2, cab); }
+      }),
+      corpo: (f, w, h) => textura(w, h, cam, .14, t => {
+        if (f === 'frente') { t.rect(3, 0, 2, 1, pele); t.rect(0, 10, w, 2, '#3a2a1a'); t.px(4, 10, '#c9a24a'); }
+        else t.rect(0, 10, w, 2, '#3a2a1a');
+      }),
+      braco: (f, w, h) => textura(w, h, cam, .14, t => { t.ruido(0, 5, w, h - 5, pele, .1); }),
+      perna: (f, w, h) => textura(w, h, cal, .14, t => { t.rect(0, h - 2, w, 2, bot); }),
+    };
+  },
+  elfo() {
+    const pele = '#f1cba9', cab = '#dcab4c', tun = '#3d6e3f', cal = '#5a3d28', bot = '#3a2616';
+    return {
+      escala: 1,
+      cabeca: (f, w, h) => textura(w, h, f === 'frente' || f === 'base' ? pele : cab, .14, t => {
+        if (f === 'frente') { rostoHumano(t, pele, cab, '#2f9a6a', '#b0645a'); t.rect(0, 2, 1, 6, cab); t.rect(7, 2, 1, 6, cab); }
+        if (f === 'topo') { t.rect(3, 0, 2, 8, sombra(cab, .85)); }
+      }),
+      orelha: (f, w, h) => textura(w, h, pele, .1),
+      corpo: (f, w, h) => textura(w, h, tun, .16, t => {
+        if (f === 'costas') t.ruido(1, 0, 6, 4, cab);
+        t.rect(0, 7, w, 1, '#c9a24a'); if (f === 'frente') { t.rect(3, 0, 2, 2, pele); t.px(4, 7, '#ffe08a'); t.rect(1, 8, 6, 4, sombra(tun, .8)); }
+      }),
+      braco: (f, w, h) => textura(w, h, tun, .16, t => { t.ruido(0, 8, w, h - 8, pele, .1); t.rect(0, 7, w, 1, '#7a5a30'); }),
+      perna: (f, w, h) => textura(w, h, cal, .14, t => { t.rect(0, h - 4, w, 4, bot); }),
+    };
+  },
+  golemo() {
+    const pedra = '#857d92', esc = '#5c5568', musgo = '#4f7f36', ciano = '#62f4ff';
+    const blocos = (t, w, h) => {
+      for (let y = 0; y < h; y += 3) for (let x = (y / 3) % 2 ? 1 : 0; x < w; x += 4) { t.rect(x, y, 1, 1, esc); }
+      for (let i = 0; i < w * h / 7; i++) t.px(Math.floor(rnd() * w), Math.floor(rnd() * h), rnd() < .5 ? musgo : sombra(musgo, 1.25));
+    };
+    return {
+      escala: 1.1, bracoW: 5,
+      cabeca: (f, w, h) => textura(w, h, pedra, .2, t => {
+        blocos(t, w, h);
+        if (f === 'frente') { t.rect(1, 3, 2, 2, ciano); t.rect(5, 3, 2, 2, ciano); t.rect(1, 2, 6, 1, esc); t.rect(2, 6, 4, 1, esc); }
+      }),
+      corpo: (f, w, h) => textura(w, h, pedra, .2, t => {
+        blocos(t, w, h);
+        if (f === 'frente') { t.rect(3, 3, 2, 2, ciano); t.px(3, 3, '#d8ffff'); t.rect(0, 8, w, 1, '#5a3a26'); t.rect(3, 8, 2, 1, '#9a7a3a'); }
+        else t.rect(0, 8, w, 1, '#5a3a26');
+      }),
+      braco: (f, w, h) => textura(w, h, pedra, .2, t => blocos(t, w, h)),
+      perna: (f, w, h) => textura(w, h, '#766f82', .2, t => blocos(t, w, h)),
+    };
+  },
+  bestial() {
+    const pelo = '#4c4d6a', claro = '#9a96b2', colete = '#6b4527', cal = '#2e2a3d';
+    return {
+      escala: 1,
+      cabeca: (f, w, h) => textura(w, h, pelo, .2, t => {
+        if (f === 'frente') { t.rect(1, 3, 2, 1, '#ffcf3a'); t.rect(5, 3, 2, 1, '#ffcf3a'); t.px(2, 3, '#1a1208'); t.px(5, 3, '#1a1208');
+          t.rect(1, 2, 2, 1, sombra(pelo, .7)); t.rect(5, 2, 2, 1, sombra(pelo, .7)); t.ruido(2, 5, 4, 3, claro); }
+        if (f === 'base') t.ruido(1, 1, 6, 6, claro);
+      }),
+      focinho: (f, w, h) => textura(w, h, claro, .14, t => { if (f === 'frente') { t.rect(1, 0, 2, 1, '#151018'); t.rect(1, 2, 2, 1, '#3a1a22'); } if (f === 'topo') t.ruido(0, 0, w, h, pelo); }),
+      orelha: (f, w, h) => textura(w, h, pelo, .15, t => { if (f === 'frente') t.rect(0, 1, w, h - 1, '#c88a9a'); }),
+      corpo: (f, w, h) => textura(w, h, pelo, .2, t => {
+        if (f === 'frente') { t.ruido(2, 0, 4, 9, claro); t.rect(0, 0, 2, 9, colete); t.rect(6, 0, 2, 9, colete); }
+        else t.rect(0, 0, w, 9, colete);
+        t.rect(0, 9, w, 1, '#2a1a10');
+      }),
+      cauda: (f, w, h) => textura(w, h, pelo, .2, t => t.ruido(0, h - 3, w, 3, claro)),
+      braco: (f, w, h) => textura(w, h, pelo, .2, t => t.ruido(0, h - 2, w, 2, sombra(pelo, .7))),
+      perna: (f, w, h) => textura(w, h, cal, .16, t => t.ruido(0, h - 3, w, 3, pelo)),
+    };
+  },
+  driade() {
+    const pele = '#e9c3a6', cab = '#4c8a3a', folha = '#79b456', vest = '#3f7a3b', galho = '#7a4a2a';
+    const folhas = (t, w, h) => { for (let i = 0; i < w * h / 5; i++) t.px(Math.floor(rnd() * w), Math.floor(rnd() * h), rnd() < .6 ? folha : sombra(vest, .75)); };
+    return {
+      escala: 1,
+      cabeca: (f, w, h) => textura(w, h, f === 'frente' || f === 'base' ? pele : cab, .18, t => {
+        if (f === 'frente') { rostoHumano(t, pele, cab, '#2aa39a', '#b65a6a'); t.rect(0, 2, 1, 6, cab); t.rect(7, 2, 1, 6, cab); t.px(2, 0, folha); t.px(5, 1, '#e6a0d0'); }
+        else folhas(t, w, h);
+      }),
+      chifre: (f, w, h) => textura(w, h, galho, .15),
+      corpo: (f, w, h) => textura(w, h, vest, .18, t => { folhas(t, w, h); if (f === 'frente') t.rect(3, 0, 2, 2, pele); if (f === 'costas') t.ruido(0, 0, w, 6, cab); }),
+      braco: (f, w, h) => textura(w, h, pele, .1, t => { t.ruido(0, 0, w, 4, vest); for (let y = 5; y < h; y += 3) t.rect(0, y, w, 1, folha); }),
+      perna: (f, w, h) => textura(w, h, pele, .1, t => { t.ruido(0, 0, w, 5, vest); for (let y = 6; y < h; y += 2) t.px(y % w, y, folha); t.rect(0, h - 2, w, 2, galho); }),
+    };
+  },
+};
+
+function montarBoneco(id) {
+  semente = 7 + id.length * 31;
+  const d = DESENHO[id](), giro = $('giro');
+  giro.innerHTML = '';
+  const raiz = document.createElement('div'); raiz.className = 'cx';
+  raiz.style.transform = `scale3d(${d.escala}, ${d.escala}, ${d.escala}) translateY(calc(16 * var(--u)))`;
+  giro.appendChild(raiz);
+  const bw = d.bracoW || 4;
+  const parte = nome => (f, w, h) => d[nome](f, w, h);
+  caixa(raiz, 4, 12, 4, -2, -6, 0, parte('perna'));
+  caixa(raiz, 4, 12, 4, 2, -6, 0, parte('perna'));
+  caixa(raiz, 8, 12, 4, 0, -18, 0, parte('corpo'));
+  caixa(raiz, bw, 12, 4, -(4 + bw / 2), -18, 0, parte('braco'), 'rotateZ(4deg)');
+  caixa(raiz, bw, 12, 4, 4 + bw / 2, -18, 0, parte('braco'), 'rotateZ(-4deg)');
+  caixa(raiz, 8, 8, 8, 0, -28, 0, parte('cabeca'));
+  if (d.orelha && id === 'elfo') {
+    caixa(raiz, 1, 3, 2, -4.5, -29, 0, parte('orelha'), 'rotateZ(-28deg)');
+    caixa(raiz, 1, 3, 2, 4.5, -29, 0, parte('orelha'), 'rotateZ(28deg)');
+  }
+  if (id === 'bestial') {
+    caixa(raiz, 4, 3, 3, 0, -25.5, 5.5, parte('focinho'));
+    caixa(raiz, 2, 3, 1, -2.6, -33.5, 0, parte('orelha'), 'rotateZ(-10deg)');
+    caixa(raiz, 2, 3, 1, 2.6, -33.5, 0, parte('orelha'), 'rotateZ(10deg)');
+    caixa(raiz, 2, 2, 7, 0, -12.5, -5.5, parte('cauda'), 'rotateX(25deg)');
+  }
+  if (id === 'driade') {
+    for (const s of [-1, 1]) {
+      caixa(raiz, 1, 5, 1, s * 3, -34, 0, parte('chifre'), `rotateZ(${s * 18}deg)`);
+      caixa(raiz, 1, 3, 1, s * 4.6, -35, 0, parte('chifre'), `rotateZ(${s * 55}deg)`);
+      caixa(raiz, 1, 2, 1, s * 2.2, -36.5, 0, parte('chifre'), `rotateZ(${-s * 20}deg)`);
+    }
+  }
+}
+function girar(delta) { angulo += delta; $('giro').style.transform = `rotateX(-8deg) rotateY(${angulo}deg)`; }
+$('girar-e').onclick = () => girar(-45);
+$('girar-d').onclick = () => girar(45);
+(() => {   // arrastar para girar
+  let x0 = null, a0 = 0;
+  $('palco').addEventListener('mousedown', e => { x0 = e.clientX; a0 = angulo; $('giro').classList.add('arrasta'); });
+  window.addEventListener('mousemove', e => { if (x0 === null) return; angulo = a0 + (e.clientX - x0) * .6; girar(0); });
+  window.addEventListener('mouseup', () => { x0 = null; $('giro').classList.remove('arrasta'); });
+})();
+// vaga-lumes em volta do modelo
+for (let i = 0; i < 9; i++) {
+  const v = document.createElement('i'); v.className = 'vl';
+  v.style.left = (12 + Math.random() * 76) + '%'; v.style.top = (20 + Math.random() * 65) + '%';
+  v.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px'); v.style.setProperty('--dy', (-30 - Math.random() * 50) + 'px');
+  v.style.animationDelay = (Math.random() * 6) + 's'; v.style.animationDuration = (5 + Math.random() * 3) + 's';
+  $('aura').appendChild(v);
+}
+
+montarSlots();
 pintarIcones();
 window.addEventListener('pywebviewready', recarregar);
 </script>

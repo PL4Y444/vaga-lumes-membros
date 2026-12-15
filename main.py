@@ -39,6 +39,7 @@ DEFAULTS = {
 }
 EDITABLE = {"java_path", "ram_min_gb", "ram_gb", "jvm_args", "width", "height", "fullscreen",
             "close_on_launch", "optional", "source_dir"}
+ESPECIES = ("humano", "elfo", "golemo", "bestial", "driade")
 NICK = re.compile(r"^[A-Za-z0-9_]{3,16}$")
 
 
@@ -86,6 +87,25 @@ class Api:
         """Só o que é instantâneo: a janela aparece pronta. Rede/arquivos vêm em server_status/check_state."""
         return {"cfg": self.cfg, "ram_total": files.total_ram_gb()}
 
+    def get_noticias(self) -> list:
+        """noticias.json: mesma fonte do manifest (GitHub); sem internet, usa a cópia local."""
+        url = self.cfg.get("manifest_url")
+        if url:
+            try:
+                remoto.set_token(self.cfg.get("github_token", ""))
+                n = remoto.fetch(url.rsplit("/", 1)[0] + "/noticias.json", timeout=8, max_idade=300)
+                try:
+                    (ROOT / "noticias.json").write_text(json.dumps(n, ensure_ascii=False), encoding="utf-8")
+                except OSError:
+                    pass
+                return n
+            except Exception:
+                pass
+        try:
+            return json.loads((ROOT / "noticias.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return []
+
     def server_status(self):
         return core.ping_server(self.cfg["server_host"], int(self.cfg["server_port"]))
 
@@ -111,6 +131,22 @@ class Api:
             self.cfg["ram_min_gb"] = self.cfg["ram_gb"]
         self._save()
         return self.cfg
+
+    # ------------------------------------------------------------ personagem
+    def save_personagem(self, data: dict) -> dict:
+        """Tela "Seu início, sua história": nome, espécie e lore (por enquanto só dados no config)."""
+        data = data or {}
+        esp = str(data.get("especie", "")).lower()
+        if esp not in ESPECIES:
+            return {"ok": False, "msg": "Escolha uma espécie."}
+        nome = re.sub(r"[\x00-\x1f]", "", str(data.get("nome", ""))).strip()[:24]
+        if len(nome) < 2:
+            return {"ok": False, "msg": "Digite o nome do personagem (2 a 24 letras)."}
+        lore = str(data.get("lore", ""))[:1000]
+        self.cfg["especie"] = esp
+        self.cfg["personagem"] = {"nome": nome, "especie": esp, "lore": lore, "criado": int(time.time())}
+        self._save()
+        return {"ok": True, "cfg": self.cfg}
 
     # ------------------------------------------------------------ java / pastas
     def detect_java(self) -> list:

@@ -311,6 +311,7 @@ def build_command(game: Path, version: dict, java: str, cfg: dict) -> list[str]:
     from launcher.core import EDICAO
     cmd = [java, f"-Xms{int(cfg.get('ram_min_gb', 2))}G", f"-Xmx{int(cfg.get('ram_gb', 4))}G",
            f"-Dvagalumes.edicao={EDICAO}"]
+    # personagem (nome/espécie/história) agora é criado dentro do servidor, na 1ª entrada
     cmd += shlex.split(cfg.get("jvm_args", "") or "")
     cmd += expand(version["arguments"]["jvm"])
     cmd.append(version["mainClass"])
