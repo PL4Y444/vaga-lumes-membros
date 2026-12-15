@@ -298,6 +298,10 @@
   <!-- início -->
   <button id="jogar" class="p hot" disabled><span class="upd">ATUALIZAR <b>⟳</b></span></button>
   <div id="prog-home" class="p moldura progresso"><div class="barra-p"><i></i></div><div class="prog-txt"></div></div>
+  <div id="erro-acoes" style="display:none;position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:8000;gap:10px">
+    <button id="erro-tentar" style="padding:8px 16px;font-size:15px;background:#3b2a5a;color:#fff;border:1px solid #b68cff;border-radius:6px;cursor:pointer">Tentar de novo</button>
+    <button id="erro-rel" style="padding:8px 16px;font-size:15px;background:#2a1f3d;color:#d9c2ff;border:1px solid #b68cff;border-radius:6px;cursor:pointer">Enviar relatório</button>
+  </div>
   <div id="noticias" class="p fs"><div class="vazio">Nenhuma notícia por enquanto.<br>Volte mais tarde, vaga-lume!</div></div>
 
   <!-- abas -->
@@ -418,7 +422,7 @@ const SPLASH_MIN = 5000, SPLASH_MAX = 15000;
 const T_INICIO = Date.now();
 let liberado = false;
 function atualizaJogar() {
-  $('jogar').disabled = !liberado || !!(ultimoProg && ultimoProg[2] === 'run');
+  $('jogar').disabled = !liberado || ocupado || !!(ultimoProg && ultimoProg[2] === 'run');
 }
 function tentarLiberar(forcar) {
   if (liberado) return;
@@ -706,6 +710,7 @@ $('c-res').onchange = async e => {
 
 /* ======================= jogar / progresso ======================= */
 let ultimoProg = null;
+let ocupado = false;   // trava o clique duplo já no primeiro clique (antes do 1º progresso chegar)
 function pintarProg(id) {
   const p = $(id); if (!p || !ultimoProg) return;
   const [pct, msg, estado] = ultimoProg;
@@ -717,6 +722,8 @@ function pintarProg(id) {
 function setProgress(pct, msg, estado) {
   ultimoProg = [pct, msg, estado || 'run'];
   pintarProg('prog-home'); pintarProg('prog-cfg');
+  const ac = $('erro-acoes'); if (ac) ac.style.display = ultimoProg[2] === 'erro' ? 'flex' : 'none';
+  if (ultimoProg[2] !== 'run') ocupado = false;
   atualizaJogar();
   if (ultimoProg[2] !== 'run') recarregar();
 }
@@ -730,13 +737,19 @@ function renderBotao() {
 }
 function atualizou() { S.appUpdate = 0; S.check = { ok: true, missing: 0 }; renderBotao(); }
 $('jogar').onclick = async () => {
-  if (!liberado) return;
-  if (precisaAtualizar()) {
-    setProgress(0, 'Procurando atualizações', 'run'); const r = await api().update(); if (!r.ok) toast(r.msg);
-  } else {
-    setProgress(0, 'Preparando', 'run'); const r = await api().play(); if (!r.ok) toast(r.msg);
+  if (!liberado || ocupado) return;
+  ocupado = true; atualizaJogar();
+  try {
+    let r;
+    if (precisaAtualizar()) { setProgress(0, 'Procurando atualizações', 'run'); r = await api().update(); }
+    else { setProgress(0, 'Preparando', 'run'); r = await api().play(); }
+    if (!r.ok) { ocupado = false; toast(r.msg); setProgress(0, r.msg || 'Já tem uma tarefa em andamento', 'aviso'); }
+  } catch (e) {
+    ocupado = false; setProgress(100, 'Erro: não consegui falar com o launcher. Feche e abra de novo.', 'erro');
   }
 };
+$('erro-tentar').onclick = () => { $('erro-acoes').style.display = 'none'; ultimoProg = null; ocupado = false; $('jogar').click(); };
+$('erro-rel').onclick = () => $('rel-abrir').click();
 
 document.querySelectorAll('[data-link]').forEach(b => b.onclick = async () => {
   const r = await api().open_link(b.dataset.link); if (!r.ok) toast(r.msg);

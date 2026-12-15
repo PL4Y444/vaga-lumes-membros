@@ -63,6 +63,18 @@ def versao_launcher() -> str:
         return "?"
 
 
+def mensagem_amigavel(e: Exception) -> str:
+    """Erro técnico -> frase simples em pt-BR (o detalhe completo fica no launcher.log)."""
+    t = f"{type(e).__name__} {e}".lower()
+    if isinstance(e, PermissionError) or "permission" in t or "acesso negado" in t or "winerror 5" in t or "winerror 32" in t:
+        return "O Windows ou o antivírus bloqueou um arquivo. Feche outros jogos/launchers e tente de novo."
+    if "no space" in t or "errno 28" in t or "winerror 112" in t:
+        return "Sem espaço no disco. Libere uns 10 GB e tente de novo."
+    if any(x in t for x in ("urlerror", "timed out", "timeout", "getaddrinfo", "connection", "httperror", "ssl", "falha ao baixar")):
+        return "Problema de internet ao baixar os arquivos. Confira a conexão e tente de novo."
+    return str(e)[:200]
+
+
 def _usuario_sistema() -> str:
     try:
         import getpass
@@ -456,7 +468,7 @@ class Api:
                 job()
             except Exception as e:  # mostra a causa em linguagem simples
                 vlog.exc("Erro na tarefa")
-                self._progress(100, f"Erro: {e}", "erro")
+                self._progress(100, f"Erro: {mensagem_amigavel(e)}", "erro")
             finally:
                 self.busy = False
         threading.Thread(target=wrapper, daemon=True).start()
@@ -473,18 +485,35 @@ class Api:
     def play(self) -> dict:
         def job():
             source, game = self._paths()
-            self._progress(0, "Verificando arquivos")
+            self._progress(0, "Etapa 1/4: verificando os mods")
             self._sync(self._progress)
-            # o progresso do launch ocupa 0-100 de novo, numa segunda etapa
+            self._progress(0, "Etapa 2/4: verificando o Java")
             java = self._java(game)
+            self._progress(0, "Etapa 3/4: preparando o jogo")
+            logs = game / "logs"
+            marca = time.time()
             proc = game_mod.launch(game, java, self.cfg, self._progress)
-            # espera um pouco: se o jogo fechar logo, mostra o motivo
-            for _ in range(20):
+            # etapa 4: o jogo só conta como aberto quando o latest.log novo aparece (ou segue vivo por 2 min)
+            ini = time.monotonic()
+            aberto = False
+            while time.monotonic() - ini < 120:
                 time.sleep(0.5)
                 if proc.poll() is not None:
-                    log = (game / "logs" / "launcher-saida.log").read_text(errors="replace").strip().splitlines()
-                    motivo = next((l for l in reversed(log) if "Exception" in l or "Error" in l), log[-1] if log else "")
-                    raise RuntimeError(f"O jogo fechou ao abrir: {motivo[:160]}")
+                    try:
+                        log = (logs / "launcher-saida.log").read_text(errors="replace").strip().splitlines()
+                    except OSError:
+                        log = []
+                    motivo = next((l for l in reversed(log) if "Exception" in l or "Error" in l or "rror:" in l), log[-1] if log else "")
+                    vlog.log(f"Jogo fechou (código {proc.returncode}): {motivo}")
+                    raise RuntimeError(f"O jogo fechou ao abrir (código {proc.returncode}). {motivo[:140]}")
+                try:
+                    if (logs / "latest.log").stat().st_mtime >= marca:
+                        aberto = True
+                        break
+                except OSError:
+                    pass
+                self._progress(min(99, 92 + int((time.monotonic() - ini) / 15)), "Etapa 4/4: abrindo o Minecraft (pode demorar um minuto)")
+            vlog.log("Jogo aberto" if aberto else "Jogo vivo, sem latest.log ainda")
             self._progress(100, "Minecraft aberto! Boa jornada, vaga-lume.", "ok")
             if self.cfg.get("close_on_launch"):
                 time.sleep(1.5)
