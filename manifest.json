@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-14 23:23",
+ "versao": "2026-12-14 23:30",
  "app": [
   {
    "path": "main.py",
@@ -132,6 +132,11 @@
    "path": "mods/ThirstWasTaken2-1.12.0+1.21.1-neoforge.jar",
    "sha1": "7fae3ca48b36a9cf988992684c26909ab1d65216",
    "size": 969946
+  },
+  {
+   "path": "mods/TreeChop-1.21.1-neoforge-0.19.3.jar",
+   "sha1": "7bf7c1bde0f574e3fb9077115a2d4f59e534486c",
+   "size": 517750
   },
   {
    "path": "mods/appleskin-neoforge-mc1.21-3.0.9.jar",
@@ -895,8 +900,8 @@
   },
   {
    "path": "config/ars_nouveau-client.toml",
-   "sha1": "c0bbdcaa016c1f297ced7b70c4ce24893a3ea721",
-   "size": 2792
+   "sha1": "fe000805e70594ee31967a30b74981260030c390",
+   "size": 2802
   },
   {
    "path": "config/ars_nouveau-common.toml",

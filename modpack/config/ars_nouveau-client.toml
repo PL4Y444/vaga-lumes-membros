@@ -32,11 +32,11 @@
 	#X offset for the Mana Bar
 	# Default: 0
 	# Range: > -2147483648
-	xManaBar = 0
+	xManaBar = -100000
 	#Y offset for the Mana Bar
 	# Default: 0
 	# Range: > -2147483648
-	yManaBar = 0
+	yManaBar = -100000
 	#X offset for the Spell Name
 	# Default: 10
 	# Range: > -2147483648
