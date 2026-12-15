@@ -108,19 +108,21 @@ class Api:
             linhas += ["", "--- latest.log (últimas linhas) ---", limpa("\n".join(log.read_text(encoding="utf-8", errors="replace").splitlines()[-25:]))]
         return "\n".join(linhas)[:1900]
 
-    def enviar_relatorio(self, texto: str) -> dict:
+    def enviar_relatorio(self, texto: str, descricao: str = "") -> dict:
         """Envia SÓ quando a pessoa clicou em enviar e viu o texto. Destino vem da config."""
         url = (self.cfg.get("report_url") or "").strip()
         if not url:
             return {"ok": False, "motivo": "Envio de relatório ainda não está configurado."}
-        # limite: 1 envio a cada 5 min e no máx. 3 por dia neste PC
+        # descrição obrigatória: validada aqui (o JS é só atalho de UX)
+        desc = (descricao or "").strip()
+        if len(desc) < 10:
+            return {"ok": False, "motivo": "Descreva o que aconteceu (mínimo 10 caracteres)."}
+        # limite: no máx. 1 relatório por dia (24 h) neste PC
         import time as _t
         agora = _t.time()
         usados = [t for t in self.cfg.get("relatorios_enviados", []) if agora - t < 86400]
-        if usados and agora - usados[-1] < 300:
-            return {"ok": False, "motivo": "Espere uns 5 minutos entre um relatório e outro."}
-        if len(usados) >= 3:
-            return {"ok": False, "motivo": "Limite de 3 relatórios por dia neste PC. Tente amanhã."}
+        if usados:
+            return {"ok": False, "motivo": "Você já enviou um relatório hoje neste PC. Tente de novo amanhã."}
         import json, urllib.request
         body = json.dumps({"content": (texto or "")[:1900]}).encode("utf-8")
         req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "User-Agent": "VagaLumes-Launcher"})

@@ -1104,29 +1104,45 @@ $('termo-ok').onclick = async () => {
 <div id="rel" style="position:fixed;inset:0;z-index:99998;background:rgba(10,6,18,.94);display:none;align-items:center;justify-content:center;color:#fff">
   <div style="max-width:640px;width:90%;max-height:88vh;overflow:auto;background:#1b1426;border:2px solid #b68cff;border-radius:10px;padding:22px 26px">
     <h2 style="margin:0 0 10px;font-size:20px;color:#d9c2ff">Relatório de erro</h2>
-    <p style="font-size:14px">Descreva o que aconteceu (opcional, mas ajuda muito):</p>
+    <p style="font-size:14px">Descreva o que aconteceu (obrigatório, mínimo 10 caracteres):</p>
     <textarea id="rel-desc" rows="3" maxlength="500" placeholder="Ex.: travou ao clicar em jogar" style="width:100%;box-sizing:border-box;background:#0f0a18;color:#fff;border:1px solid #b68cff;border-radius:6px;padding:8px;font-size:14px"></textarea>
+    <div id="rel-aviso" style="font-size:12px;color:#ffb3c6;min-height:1.2em;margin-top:4px"></div>
     <p style="font-size:14px">Este é o texto que será enviado. Confira antes:</p>
     <pre id="rel-texto" style="white-space:pre-wrap;background:#0f0a18;padding:10px;border-radius:6px;font-size:12px;max-height:45vh;overflow:auto"></pre>
     <div id="rel-msg" style="min-height:1.2em;margin-top:8px;font-size:14px"></div>
-    <button id="rel-enviar" style="margin-top:10px;padding:10px 18px;background:#6b3fb0;color:#fff;border:0;border-radius:6px;cursor:pointer">Enviar</button>
+    <button id="rel-enviar" disabled style="margin-top:10px;padding:10px 18px;background:#6b3fb0;color:#fff;border:0;border-radius:6px;cursor:pointer;opacity:.5">Enviar</button>
     <button id="rel-cancelar" style="margin-top:10px;padding:10px 18px;background:#2a1f3d;color:#fff;border:0;border-radius:6px;cursor:pointer">Cancelar</button>
   </div>
 </div>
 <script>
+const REL_MIN = 10;
+function relAtualizaBotao() {
+  const n = $('rel-desc').value.trim().length;
+  const ok = n >= REL_MIN && !window._relEnviando;
+  $('rel-enviar').disabled = !ok;
+  $('rel-enviar').style.opacity = ok ? '1' : '.5';
+  $('rel-aviso').textContent = n >= REL_MIN ? '' : `Falta descrever: ${n}/${REL_MIN} caracteres mínimos.`;
+}
+$('rel-desc').oninput = relAtualizaBotao;
 $('rel-abrir').onclick = async () => {
   $('rel').style.display = 'flex'; $('rel-msg').textContent = '';
+  $('rel-desc').value = '';
   $('rel-texto').textContent = await api().preparar_relatorio();
+  relAtualizaBotao();
 };
 $('rel-cancelar').onclick = () => { $('rel').style.display = 'none'; };
 $('rel-enviar').onclick = async () => {
   if (window._relEnviando) return; window._relEnviando = true; $('rel-enviar').disabled = true;
   $('rel-msg').textContent = 'Enviando...';
   const desc = $('rel-desc').value.trim();
-  const corpo = (desc ? 'Descrição: ' + desc + '\n\n' : '') + $('rel-texto').textContent;
-  const r = await api().enviar_relatorio(corpo);
+  if (desc.length < REL_MIN) {
+    $('rel-msg').textContent = `Descreva o que aconteceu (mínimo ${REL_MIN} caracteres).`;
+    window._relEnviando = false; relAtualizaBotao(); return;
+  }
+  const corpo = 'Descrição: ' + desc + '\n\n' + $('rel-texto').textContent;
+  const r = await api().enviar_relatorio(corpo, desc);
   $('rel-msg').textContent = r.ok ? 'Relatório enviado. Obrigado!' : (r.motivo || 'Falhou ao enviar.');
-  window._relEnviando = false; $('rel-enviar').disabled = false;
+  window._relEnviando = false; relAtualizaBotao();
 };
 </script>
 </body>

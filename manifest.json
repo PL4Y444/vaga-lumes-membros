@@ -1,10 +1,10 @@
 {
- "versao": "2026-12-15 18:57",
+ "versao": "2026-12-15 19:00",
  "app": [
   {
    "path": "main.py",
-   "sha1": "fdc258cf2f96641fbdadc5a03e40299f39908130",
-   "size": 23095
+   "sha1": "7a5059d3f773cdba76103bc79b3b6aca43ca4e63",
+   "size": 23210
   },
   {
    "path": "requirements.txt",
@@ -48,8 +48,8 @@
   },
   {
    "path": "ui/index.html",
-   "sha1": "482a623fbc3c2278df5452e2c88bf4c542870456",
-   "size": 70631
+   "sha1": "a17b49d1ed3a210f5f5d83c7c84f668a84bb0ffb",
+   "size": 71362
   },
   {
    "path": "assets/fundo.webp",
