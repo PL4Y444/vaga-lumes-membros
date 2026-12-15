@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-14 21:58",
+ "versao": "2026-12-14 22:03",
  "app": [
   {
    "path": "main.py",
@@ -13,8 +13,8 @@
   },
   {
    "path": "Vaga-Lumes.bat",
-   "sha1": "360e6f1dcad71f361f4759e137921fc2db0aa891",
-   "size": 427
+   "sha1": "71924c8d5be33a811214db976ad410849bbc0774",
+   "size": 724
   },
   {
    "path": "abrir.sh",
