@@ -85,6 +85,7 @@ class Api:
     # ------------------------------------------------------------ estado
     def get_state(self) -> dict:
         """Só o que é instantâneo: a janela aparece pronta. Rede/arquivos vêm em server_status/check_state."""
+        self._ajusta_ram()
         return {"cfg": self.cfg, "ram_total": files.total_ram_gb()}
 
     def get_noticias(self) -> list:
@@ -123,12 +124,26 @@ class Api:
         return {"check": files.quick_check(source, game, self.cfg["optional"]),
                 "optional": files.optional_status(source), "app_update": app}
 
+    def _ajusta_ram(self) -> None:
+        """Usa só a RAM que o PC tem (dado local, nunca sai do PC): deixa 2 GB pro sistema, mín. 2 GB pro jogo."""
+        total = files.total_ram_gb()
+        teto = max(2, total - 2)
+        try:
+            ram = int(float(self.cfg.get("ram_gb", 4)))
+        except (TypeError, ValueError):
+            ram = 4
+        self.cfg["ram_gb"] = max(2, min(ram, teto))
+        try:
+            mn = int(float(self.cfg.get("ram_min_gb", 2)))
+        except (TypeError, ValueError):
+            mn = 2
+        self.cfg["ram_min_gb"] = max(1, min(mn, self.cfg["ram_gb"]))
+
     def save(self, data: dict) -> dict:
         for k, v in (data or {}).items():
             if k in EDITABLE:
                 self.cfg[k] = v
-        if self.cfg["ram_min_gb"] > self.cfg["ram_gb"]:
-            self.cfg["ram_min_gb"] = self.cfg["ram_gb"]
+        self._ajusta_ram()
         self._save()
         return self.cfg
 
