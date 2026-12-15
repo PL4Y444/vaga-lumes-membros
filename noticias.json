@@ -1,5 +1,12 @@
 [
  {
+  "data": "15/12/2026 19:07",
+  "titulo": "Atualização 15/12",
+  "itens": [
+   "Relatório: sem limite diário, 30 s entre envios; relatório sem dados de chat."
+  ]
+ },
+ {
   "data": "15/12/2026 19:04",
   "titulo": "Atualização 15/12",
   "itens": [
@@ -144,14 +151,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Mods novos: Fast Suite, Fast Workbench, FastFurnace, Placebo"
-  ]
- },
- {
-  "data": "15/12/2026 13:33",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Mods novos: Clumps, Dynamic FPS, Noisium, Reese's Sodium Options, Sodium Extra",
-   "Ajustes de configuração"
   ]
  }
 ]
