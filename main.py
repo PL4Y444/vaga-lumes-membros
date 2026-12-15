@@ -31,6 +31,7 @@ DEFAULTS = {
     "height": 1080,
     "fullscreen": False,
     "report_url": "https://discord.com/api/webhooks/1582507767762124800/L67mTgDQB4A8xRe9Yoqgbse_FBte8yhuBE_nDtVYOEjlp5FcToXOCjNXmhVG7UhFGN61",              # destino do relatório (webhook que só recebe). Vazio = envio desligado
+    "relatorios_enviados": [],     # horários dos últimos envios (limite de relatórios)
     "termo_aceito": "",            # preenchido quando o jogador digita "li e aceito" no termo
     "close_on_launch": True,
     "optional": {"shaders": True, "minimap": True, "voicechat": True},
@@ -111,12 +112,25 @@ class Api:
         url = (self.cfg.get("report_url") or "").strip()
         if not url:
             return {"ok": False, "motivo": "Envio de relatório ainda não está configurado."}
+        # limite: 1 envio a cada 5 min e no máx. 3 por dia neste PC
+        import time as _t
+        agora = _t.time()
+        usados = [t for t in self.cfg.get("relatorios_enviados", []) if agora - t < 86400]
+        if usados and agora - usados[-1] < 300:
+            return {"ok": False, "motivo": "Espere uns 5 minutos entre um relatório e outro."}
+        if len(usados) >= 3:
+            return {"ok": False, "motivo": "Limite de 3 relatórios por dia neste PC. Tente amanhã."}
         import json, urllib.request
         body = json.dumps({"content": (texto or "")[:1900]}).encode("utf-8")
         req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "User-Agent": "VagaLumes-Launcher"})
         try:
             with urllib.request.urlopen(req, timeout=15) as r:
-                return {"ok": 200 <= r.status < 300}
+                ok = 200 <= r.status < 300
+            if ok:
+                usados.append(agora)
+                self.cfg["relatorios_enviados"] = usados
+                self._save()
+            return {"ok": ok}
         except Exception as e:
             return {"ok": False, "motivo": f"Não deu pra enviar: {type(e).__name__}"}
 
