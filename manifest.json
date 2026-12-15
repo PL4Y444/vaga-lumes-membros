@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-15 01:59",
+ "versao": "2026-12-15 02:00",
  "app": [
   {
    "path": "main.py",
@@ -1635,8 +1635,8 @@
   },
   {
    "path": "resourcepacks/Excalibur_V26.3_01.zip",
-   "sha1": "97348d602be6def05fdfa9eee339ac64be5badd6",
-   "size": 20792055
+   "sha1": "699aeb19d8203cb83acc9c0cc11c936bd485dcae",
+   "size": 21026731
   },
   {
    "path": "resourcepacks/FA+All_Extensions-v1.10.2.zip",
