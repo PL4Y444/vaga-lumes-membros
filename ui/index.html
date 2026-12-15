@@ -167,6 +167,8 @@
 
   #toast { position: fixed; left: 50%; bottom: 12%; transform: translateX(-50%); padding: 10px 18px; display: none; z-index: 60; }
   #toast.vis { display: block; }
+  #splash { position: fixed; inset: 0; z-index: 9500; background: #0d0616; display: flex; align-items: center; justify-content: center; }
+  #splash span { font-family: 'Pixel', monospace; font-size: 16px; color: var(--ouro); }
 
   /* =============== criação de personagem ("Seu início, sua história") =============== */
   #criar { display: none; z-index: 30; background: #0d0616 url('../assets/roxo-personagem.webp') 0 0 / 100% 100% no-repeat; }
@@ -291,7 +293,7 @@
   </div>
 
   <!-- início -->
-  <button id="jogar" class="p hot"><span class="upd">ATUALIZAR <b>⟳</b></span></button>
+  <button id="jogar" class="p hot" disabled><span class="upd">ATUALIZAR <b>⟳</b></span></button>
   <div id="prog-home" class="p moldura progresso"><div class="barra-p"><i></i></div><div class="prog-txt"></div></div>
   <div id="noticias" class="p fs"><div class="vazio">Nenhuma notícia por enquanto.<br>Volte mais tarde, vaga-lume!</div></div>
 
@@ -347,6 +349,7 @@
     <div style="text-align:center;margin-top:14px"><button class="btn" id="comp-fechar">Fechar</button></div></div></div>
 </div>
 
+<div id="splash"><span>Carregando Vaga-Lumes...</span></div>
 <div id="toast" class="moldura"></div>
 
 <script>
@@ -403,8 +406,27 @@ async function recarregar() {
   api().check_state().then(r => {
     S.check = r.check; S.optional = r.optional; S.appUpdate = r.app_update; renderCheck(); renderBotao();
     if (abaAtual === 'config' && abaCfg === 'modpack') renderConfig();
+    tentarLiberar(false);
   });
 }
+/* splash: some só com 5 s passados E S.check carregado; trava de segurança em 15 s */
+const SPLASH_MIN = 5000, SPLASH_MAX = 15000;
+const T_INICIO = Date.now();
+let liberado = false;
+function atualizaJogar() {
+  $('jogar').disabled = !liberado || !!(ultimoProg && ultimoProg[2] === 'run');
+}
+function tentarLiberar(forcar) {
+  if (liberado) return;
+  const essencialOk = !!(S && S.check);
+  if (!forcar && !(Date.now() - T_INICIO >= SPLASH_MIN && essencialOk)) return;
+  liberado = true;
+  $('splash').style.display = 'none';
+  if (!essencialOk) toast('Alguns dados não carregaram. Verifique a conexão.');
+  renderBotao(); atualizaJogar();
+}
+setTimeout(() => tentarLiberar(false), SPLASH_MIN);
+setTimeout(() => tentarLiberar(true), SPLASH_MAX);
 document.addEventListener('visibilitychange', () => document.body.classList.toggle('parado', document.hidden));
 
 function vidasHtml(n) {
@@ -691,7 +713,7 @@ function pintarProg(id) {
 function setProgress(pct, msg, estado) {
   ultimoProg = [pct, msg, estado || 'run'];
   pintarProg('prog-home'); pintarProg('prog-cfg');
-  $('jogar').disabled = ultimoProg[2] === 'run';
+  atualizaJogar();
   if (ultimoProg[2] !== 'run') recarregar();
 }
 function precisaAtualizar() {
@@ -704,6 +726,7 @@ function renderBotao() {
 }
 function atualizou() { S.appUpdate = 0; S.check = { ok: true, missing: 0 }; renderBotao(); }
 $('jogar').onclick = async () => {
+  if (!liberado) return;
   if (precisaAtualizar()) {
     setProgress(0, 'Procurando atualizações', 'run'); const r = await api().update(); if (!r.ok) toast(r.msg);
   } else {

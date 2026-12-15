@@ -30,7 +30,7 @@ DEFAULTS = {
     "width": 1920,
     "height": 1080,
     "fullscreen": False,
-    "report_url": "https://discord.com/api/webhooks/1582507767762124800/L67mTgDQB4A8xRe9Yoqgbse_FBte8yhuBE_nDtVYOEjlp5FcToXOCjNXmhVG7UhFGN61",              # destino do relatório (webhook que só recebe). Vazio = envio desligado
+    "report_url": "https://discord.com/api/webhooks/1582512194174722170/lYB9ZXGFkoqkoyheI3tQR57KkMo4NxXbpWKPyOD2eVPl1rizmj6h65J4KpkDVmyHYy_Y",              # destino do relatório (webhook que só recebe). Vazio = envio desligado
     "relatorios_enviados": [],     # horários dos últimos envios (limite de relatórios)
     "termo_aceito": "",            # preenchido quando o jogador digita "li e aceito" no termo
     "close_on_launch": True,
