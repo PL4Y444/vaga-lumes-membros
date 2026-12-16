@@ -1159,7 +1159,8 @@ $('rel-enviar').onclick = async () => {
     window._relEnviando = false; relAtualizaBotao(); return;
   }
   const corpo = 'Descrição: ' + desc + '\n\n' + $('rel-texto').textContent;
-  const r = await api().enviar_relatorio(corpo, desc);
+  let r;
+  try { r = await api().enviar_relatorio(corpo, desc); } catch (e) { r = { ok: false, motivo: 'Não deu pra enviar.' }; }
   $('rel-msg').textContent = r.ok ? 'Relatório enviado. Obrigado!' : (r.motivo || 'Falhou ao enviar.');
   window._relEnviando = false; relAtualizaBotao();
 };
