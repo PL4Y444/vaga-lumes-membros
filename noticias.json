@@ -1,5 +1,14 @@
 [
  {
+  "data": "16/12/2026 11:52",
+  "titulo": "Atualização 16/12",
+  "itens": [
+   "Mods novos: Vaga-Lumes Arrastar",
+   "Pacotes de textura/shaders alterados",
+   "Ajustes de configuração"
+  ]
+ },
+ {
   "data": "15/12/2026 23:26",
   "titulo": "Atualização 15/12",
   "itens": [
@@ -142,14 +151,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Tela de carregamento: o botão Jogar só libera depois dos dados carregarem (mínimo 5 s)."
-  ]
- },
- {
-  "data": "15/12/2026 18:44",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Relatório de erro ligado ao canal privado.",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]

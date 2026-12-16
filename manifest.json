@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-16 11:17",
+ "versao": "2026-12-16 11:52",
  "app": [
   {
    "path": "main.py",
@@ -839,6 +839,11 @@
    "size": 353643
   },
   {
+   "path": "mods/vagalumes_arrastar-1.0.0.jar",
+   "sha1": "7b0a2955644471956b039830809ce8e6d0a98642",
+   "size": 3061
+  },
+  {
    "path": "mods/vagalumes_especies-1.0.0.jar",
    "sha1": "727e69d7ab1b756ea4bbf1e3a4cbe979400512dc",
    "size": 3024814
@@ -1640,8 +1645,8 @@
   },
   {
    "path": "config/iris.properties",
-   "sha1": "b1b199cee2a397a34f84d51daace992ac8ba00cc",
-   "size": 280
+   "sha1": "3df6d1f397c5e91012f146695d0b6e08157ddb35",
+   "size": 296
   },
   {
    "path": "config/irons_spellbooks-client.toml",
@@ -2012,6 +2017,11 @@
    "path": "shaderpacks/Solas Shader V3.9.zip",
    "sha1": "7130b2ef691aa90f117231ba9ab01e7f6fca6fab",
    "size": 1243081
+  },
+  {
+   "path": "shaderpacks/photon_v1.3b.zip",
+   "sha1": "d975d25c9686de5f10e8b86c8518613cdf3f040a",
+   "size": 3800987
   },
   {
    "path": "shaderpacks/photon_v1.4.zip",
