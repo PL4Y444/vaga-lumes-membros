@@ -1,5 +1,15 @@
 [
  {
+  "data": "16/12/2026 15:49",
+  "titulo": "Atualização 16/12",
+  "itens": [
+   "Mesa de profissões, teclas I/Y com telas novas e correção das folhas (Better-Leaves)",
+   "Mods atualizados: 1",
+   "Pacotes de textura/shaders alterados",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "16/12/2026 14:58",
   "titulo": "Atualização 16/12",
   "itens": [
@@ -144,14 +154,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Tela cheia corrigida e botão de relatório reposicionado."
-  ]
- },
- {
-  "data": "15/12/2026 18:49",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Tela cheia do botão □ corrigida; botão de relatório movido.",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]

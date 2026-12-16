@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-16 14:58",
+ "versao": "2026-12-16 15:48",
  "app": [
   {
    "path": "main.py",
@@ -38,8 +38,8 @@
   },
   {
    "path": "launcher/game.py",
-   "sha1": "5a003ae1f07daf0f750242f567092eb3674344ba",
-   "size": 19969
+   "sha1": "e13ced01384a1ed7570b267b88de1acbd28f8d89",
+   "size": 20172
   },
   {
    "path": "launcher/remoto.py",
@@ -855,8 +855,8 @@
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "7b2fb9cf8b56444eee1da6b8f3d91ad8b5c1a9d4",
-   "size": 67287
+   "sha1": "cbbcb3eb94b5159877f57880f592b9d173efd9db",
+   "size": 72751
   },
   {
    "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",
@@ -2007,6 +2007,11 @@
    "path": "resourcepacks/VagaLumes-Ajustes.zip",
    "sha1": "2a283246d23cdbfb7e3620501e16997300614f69",
    "size": 1046
+  },
+  {
+   "path": "resourcepacks/VagaLumes-Mesa.zip",
+   "sha1": "ac70592d81dd9ea8e375ca029dda1337b88509e3",
+   "size": 6476
   },
   {
    "path": "shaderpacks/ComplementaryReimagined_r5.10.1.zip",
