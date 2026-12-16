@@ -1,5 +1,12 @@
 [
  {
+  "data": "15/12/2026 22:17",
+  "titulo": "Atualização 15/12",
+  "itens": [
+   "Mods novos: Kaleidoscope ChineseFood, Kaleidoscope Tavern, Kaleidoscope world liquor, Kaleidoscope: ImmersiveEating"
+  ]
+ },
+ {
   "data": "15/12/2026 21:21",
   "titulo": "Atualização 15/12",
   "itens": [
@@ -143,14 +150,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Botão de relatório no canto inferior esquerdo; evita envio duplo.",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 18:39",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Botão de relatório mudado pro canto inferior esquerdo.",
    "Launcher/tela inicial atualizados"
   ]
  }

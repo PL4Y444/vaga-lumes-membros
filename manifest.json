@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-15 21:41",
+ "versao": "2026-12-15 22:17",
  "app": [
   {
    "path": "main.py",
@@ -569,9 +569,29 @@
    "size": 628210
   },
   {
+   "path": "mods/kaleidoscope_ImmersiveEating-neoforge1.21.1-1.5.6.jar",
+   "sha1": "3f0f86965d3b76e65c3e292cfe90442c04fdd4da",
+   "size": 2737935
+  },
+  {
+   "path": "mods/kaleidoscope_chinesefood-1.2.1-neoforge+1.21.1.jar",
+   "sha1": "5b4d45efc76e56f60cb03226a1d59520d3bd3d15",
+   "size": 5090669
+  },
+  {
+   "path": "mods/kaleidoscope_world_liquor-1.2.0-neoforge+1.21.1-fix.jar",
+   "sha1": "4787dc1ef402466e9b56e83806154ab7b1c96f21",
+   "size": 2667278
+  },
+  {
    "path": "mods/kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar",
    "sha1": "e2ae2226f5fc0e79d48448ee6d77eeaf8714deb3",
    "size": 3696498
+  },
+  {
+   "path": "mods/kaleidoscopetavern-1.2.0-neoforge+mc1.21.1.jar",
+   "sha1": "bf026cb97921749adf6155181d2f9639d37a7261",
+   "size": 1708047
   },
   {
    "path": "mods/kotlinforforge-5.13.0-all.jar",
