@@ -1,10 +1,10 @@
 {
- "versao": "2026-12-16 11:52",
+ "versao": "2026-12-16 14:58",
  "app": [
   {
    "path": "main.py",
-   "sha1": "d33e3510b58067332749c65b9f71bcc4d7a8c5cb",
-   "size": 32443
+   "sha1": "86e688ebeb7ad845116db05c0a1324ae7e7e277c",
+   "size": 34432
   },
   {
    "path": "requirements.txt",
@@ -33,13 +33,13 @@
   },
   {
    "path": "launcher/files.py",
-   "sha1": "3c66b14083d0690a4320c7d8aabf4d000f377607",
-   "size": 7551
+   "sha1": "12357ea778fb2f50aef185ccdb4a2180421a9d74",
+   "size": 7587
   },
   {
    "path": "launcher/game.py",
-   "sha1": "6580b3bd4cff494114b0d464f9770ea82814920b",
-   "size": 17905
+   "sha1": "5a003ae1f07daf0f750242f567092eb3674344ba",
+   "size": 19969
   },
   {
    "path": "launcher/remoto.py",
@@ -53,8 +53,8 @@
   },
   {
    "path": "ui/index.html",
-   "sha1": "48d35f0f5d48146466eff00fa61236fa17c8f18a",
-   "size": 73165
+   "sha1": "b4ddee7c922de298249eb3c2ddbe03bf744b30f0",
+   "size": 75234
   },
   {
    "path": "assets/fundo.webp",
@@ -852,6 +852,11 @@
    "path": "mods/vagalumes_menu-1.0.0.jar",
    "sha1": "9bccacf9c3c50ac65d7859238bc81fa367524554",
    "size": 12332159
+  },
+  {
+   "path": "mods/vagalumes_profissoes-1.0.0.jar",
+   "sha1": "7b2fb9cf8b56444eee1da6b8f3d91ad8b5c1a9d4",
+   "size": 67287
   },
   {
    "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",

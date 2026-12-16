@@ -143,6 +143,7 @@ def sync(source: Path, game: Path, optional: dict, progress, deep: bool = False)
                     if not d.exists():
                         d.parent.mkdir(parents=True, exist_ok=True)
                         shutil.copy2(f, d)
+                        copied += 1
     # resource packs e shaders: copia os que faltam
     progress(92, "Verificando resource packs e shaders")
     for folder in ("resourcepacks", "shaderpacks"):

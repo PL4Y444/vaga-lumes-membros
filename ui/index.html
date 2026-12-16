@@ -298,6 +298,18 @@
   <!-- início -->
   <button id="jogar" class="p hot" disabled><span class="upd">ATUALIZAR <b>⟳</b></span></button>
   <div id="prog-home" class="p moldura progresso"><div class="barra-p"><i></i></div><div class="prog-txt"></div></div>
+  <div id="aviso-reiniciar" style="display:none;position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:7500;align-items:center;gap:12px;padding:10px 16px;background:#2a1a40;border:1px solid #d9a441;border-radius:8px;color:#fff;font-size:15px">
+    <span>Atualização aplicada. Feche e reabra o jogo para usar os mods novos.</span>
+    <button id="b-reiniciar" style="padding:6px 12px;font-size:14px;background:#3b2a5a;color:#fff;border:1px solid #b68cff;border-radius:6px;cursor:pointer">Reiniciar o jogo</button>
+  </div>
+  <div id="confirma-reiniciar" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9000;align-items:center;justify-content:center">
+    <div style="background:#1d0f2b;border:1px solid #b68cff;border-radius:10px;padding:22px 26px;max-width:460px;color:#fff;font-size:15px;text-align:center">
+      <p style="margin:0 0 6px">Reiniciar o jogo agora?</p>
+      <p style="margin:0 0 16px;opacity:.85">O jogo vai fechar e abrir de novo. Quem tiver coisa não salva, salve antes.</p>
+      <button id="c-nao" style="padding:8px 16px;margin-right:10px;background:#3b2a5a;color:#fff;border:1px solid #b68cff;border-radius:6px;cursor:pointer">Cancelar</button>
+      <button id="c-sim" style="padding:8px 16px;background:#5d2596;color:#fff;border:1px solid #b68cff;border-radius:6px;cursor:pointer">Reiniciar</button>
+    </div>
+  </div>
   <div id="erro-acoes" style="display:none;position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:8000;gap:10px">
     <button id="erro-tentar" style="padding:8px 16px;font-size:15px;background:#3b2a5a;color:#fff;border:1px solid #b68cff;border-radius:6px;cursor:pointer">Tentar de novo</button>
     <button id="erro-rel" style="padding:8px 16px;font-size:15px;background:#2a1f3d;color:#d9c2ff;border:1px solid #b68cff;border-radius:6px;cursor:pointer">Enviar relatório</button>
@@ -735,6 +747,18 @@ function renderBotao() {
   $('jogar').classList.toggle('atualizar', upd);
   $('jogar').title = upd ? 'Atualizar launcher e modpack' : 'Jogar';
 }
+function avisoReiniciar(mostrar) { $('aviso-reiniciar').style.display = mostrar ? 'flex' : 'none'; }
+$('b-reiniciar').onclick = () => { $('confirma-reiniciar').style.display = 'flex'; };
+$('c-nao').onclick = () => { $('confirma-reiniciar').style.display = 'none'; };
+$('c-sim').onclick = async () => {
+  $('confirma-reiniciar').style.display = 'none';
+  if (!liberado || ocupado) return;
+  avisoReiniciar(false); ocupado = true; atualizaJogar();
+  try {
+    const r = await api().reiniciar_jogo();
+    if (!r.ok) { ocupado = false; toast(r.msg); }
+  } catch (e) { ocupado = false; setProgress(100, 'Erro: não consegui falar com o launcher. Feche e abra de novo.', 'erro'); }
+};
 function atualizou() { S.appUpdate = 0; S.check = { ok: true, missing: 0 }; renderBotao(); }
 $('jogar').onclick = async () => {
   if (!liberado || ocupado) return;

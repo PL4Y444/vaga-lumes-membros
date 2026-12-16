@@ -134,6 +134,28 @@ def filtra_log(texto: str, nomes=(), limite: int = LOG_MAX_LINHAS) -> list[str]:
     return saida[-limite:]
 
 
+def _trecho_crash(game: Path) -> list[str]:
+    """Último crash-report: linha de descrição, 'Caused by' e as primeiras linhas 'at' da pilha."""
+    try:
+        arqs = sorted((game / "crash-reports").glob("crash-*.txt"), key=lambda p: p.stat().st_mtime)
+    except OSError:
+        return []
+    if not arqs:
+        return []
+    try:
+        linhas = arqs[-1].read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return []
+    saida = [f"--- crash-report (fim) ---"]
+    for l in linhas:
+        s = l.strip()
+        if s.startswith("Description:") or s.startswith("Caused by:") or s.startswith("java.") or s.startswith("com.") or s.startswith("net.") or s.startswith("Exception"):
+            saida.append(s)
+    pilha = [l.strip() for l in linhas if l.strip().startswith("at ")]
+    saida += pilha[:12]
+    return saida if len(saida) > 1 else []
+
+
 class Api:
     def __init__(self):
         self.window = None
@@ -177,6 +199,12 @@ class Api:
         if self._remoto():
             return remoto.sync(self.cfg["manifest_url"], game, self.cfg["optional"], files.OPTIONAL_MODS, progress, deep)
         return files.sync(source, game, self.cfg["optional"], progress, deep=deep)
+
+    def _aviso_reiniciar(self, r: dict, game: Path) -> None:
+        """Atualização chegou com o jogo aberto: avisa para reabrir (não reinicia sozinho)."""
+        if (r.get("copied", 0) + r.get("repaired", 0)) and game_mod.jogo_rodando(game):
+            vlog.log("Atualização aplicada com o jogo aberto: aviso de reinício")
+            self._js("avisoReiniciar(true)")
 
     def _paths(self):
         return Path(self.cfg["source_dir"]), Path(self.cfg["game_dir"])
@@ -226,6 +254,10 @@ class Api:
                 extra += [f"--- {rot} (fim) ---"] + [limpa(l)[:LOG_LINHA_MAX] for l in ls[-6:]]
             if extra:
                 linhas += [""] + extra
+        # último crash-report do jogo: descrição + primeiras linhas da pilha (mostra qual mod falhou)
+        crash = _trecho_crash(Path(str(self.cfg.get("game_dir") or "")))
+        if crash:
+            linhas += [""] + [limpa(l)[:LOG_LINHA_MAX] for l in crash]
         cabeca = "\n".join(linhas) + "\n"
         teto = 1900 - len(cabeca) - len("\n".join(bloco_log)) - 1
         # corta as linhas mais antigas do log até caber (fica com as últimas)
@@ -483,10 +515,22 @@ class Api:
             self._progress(0, "Verificando arquivos")
             r = self._sync(self._progress, deep=True)
             self._progress(100, f"Pronto: {r['copied']} baixado(s), {r['repaired']} reparado(s)", "ok")
+            self._aviso_reiniciar(r, game)
         return self._run(job)
 
     def play(self) -> dict:
+        return self._run(self._jogar)
+
+    def reiniciar_jogo(self) -> dict:
+        """Só chamado depois do jogador confirmar na tela (pode ter coisa não salva)."""
         def job():
+            source, game = self._paths()
+            self._progress(0, "Fechando o jogo")
+            game_mod.encerrar_jogo(game)
+            self._jogar()
+        return self._run(job)
+
+    def _jogar(self) -> None:
             source, game = self._paths()
             self._progress(0, "Etapa 1/4: verificando os mods")
             self._sync(self._progress)
@@ -521,7 +565,6 @@ class Api:
             if self.cfg.get("close_on_launch"):
                 time.sleep(1.5)
                 self.window.destroy()
-        return self._run(job)
 
     def update(self) -> dict:
         """Botão principal em modo ATUALIZAR: launcher primeiro (reabre se mudou), senão sincroniza o modpack sem abrir o jogo."""
@@ -538,6 +581,7 @@ class Api:
             r = self._sync(self._progress)
             n = r.get("copied", 0) + r.get("repaired", 0)
             self._progress(100, f"Pronto: {n} arquivo(s) baixado(s)" if n else "Tudo atualizado!", "ok")
+            self._aviso_reiniciar(r, self._paths()[1])
             self._js("atualizou()")
         return self._run(job)
 

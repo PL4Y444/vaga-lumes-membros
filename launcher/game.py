@@ -402,3 +402,54 @@ def launch(game: Path, java: str, cfg: dict, progress) -> subprocess.Popen:
         return subprocess.Popen(args, cwd=game, stdout=out, stderr=subprocess.STDOUT, **extra)
     finally:
         out.close()   # o processo filho já herdou o arquivo
+
+
+# ---------------------------------------------------------------- jogo rodando
+def jogo_pids(game: Path) -> list[int]:
+    """PIDs dos processos Java do Minecraft desta pasta (pela linha de comando). Lista vazia se não houver."""
+    marca = "-Dvagalumes.edicao="
+    pids: list[int] = []
+    try:
+        if platform.system() == "Windows":
+            ps = ("Get-CimInstance Win32_Process -Filter \"Name LIKE 'java%'\" | "
+                  "Where-Object { $_.CommandLine -like '*-Dvagalumes.edicao=*' } | ForEach-Object { $_.ProcessId }")
+            extra = {"creationflags": 0x08000000}
+            r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps],
+                               capture_output=True, text=True, timeout=15, **extra)
+            pids = [int(x) for x in r.stdout.split() if x.isdigit()]
+        else:
+            for d in Path("/proc").iterdir():
+                if not d.name.isdigit():
+                    continue
+                try:
+                    cmd = (d / "cmdline").read_bytes().decode("utf-8", errors="replace").replace("\x00", " ")
+                except OSError:
+                    continue
+                if marca in cmd:
+                    pids.append(int(d.name))
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return []
+    return pids
+
+
+def jogo_rodando(game: Path) -> bool:
+    return bool(jogo_pids(game))
+
+
+def encerrar_jogo(game: Path) -> None:
+    """Encerra o Minecraft desta pasta (só chamado depois de confirmação do jogador)."""
+    import os
+    import signal
+    for pid in jogo_pids(game):
+        try:
+            if platform.system() == "Windows":
+                subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True,
+                               creationflags=0x08000000)
+            else:
+                os.kill(pid, signal.SIGTERM)
+        except OSError:
+            pass
+    for _ in range(40):   # espera até 20 s o jogo fechar
+        if not jogo_rodando(game):
+            return
+        time.sleep(0.5)

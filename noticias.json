@@ -1,5 +1,13 @@
 [
  {
+  "data": "16/12/2026 14:58",
+  "titulo": "Atualização 16/12",
+  "itens": [
+   "Mods novos: Vaga-Lumes Profissoes",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "16/12/2026 11:52",
   "titulo": "Atualização 16/12",
   "itens": [
@@ -144,13 +152,6 @@
   "itens": [
    "Tela cheia do botão □ corrigida; botão de relatório movido.",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 18:45",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Tela de carregamento: o botão Jogar só libera depois dos dados carregarem (mínimo 5 s)."
   ]
  }
 ]
