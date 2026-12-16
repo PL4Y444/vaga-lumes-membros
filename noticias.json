@@ -1,5 +1,12 @@
 [
  {
+  "data": "15/12/2026 23:26",
+  "titulo": "Atualização 15/12",
+  "itens": [
+   "Mods novos: gaboulibs, GlitchCore, Serene Seasons, Serene Seasons Plus"
+  ]
+ },
+ {
   "data": "15/12/2026 22:17",
   "titulo": "Atualização 15/12",
   "itens": [
@@ -142,14 +149,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Relatório de erro ligado ao canal privado.",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 18:43",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Botão de relatório no canto inferior esquerdo; evita envio duplo.",
    "Launcher/tela inicial atualizados"
   ]
  }
