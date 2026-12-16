@@ -1,5 +1,15 @@
 [
  {
+  "data": "16/12/2026 16:17",
+  "titulo": "Atualização 16/12",
+  "itens": [
+   "Árvore de profissões redesenhada, Once Upon A Stroll, Vertical Slabs Compat e ajustes de desempenho",
+   "Mods novos: Once Upon A Stroll, Vertical Slabs Compat",
+   "Mods atualizados: 1",
+   "Ajustes de configuração"
+  ]
+ },
+ {
   "data": "16/12/2026 15:49",
   "titulo": "Atualização 16/12",
   "itens": [
@@ -147,13 +157,6 @@
   "itens": [
    "Resolução e tela cheia: janela redimensionável (funciona no Windows e no Linux).",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 18:50",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Tela cheia corrigida e botão de relatório reposicionado."
   ]
  }
 ]
