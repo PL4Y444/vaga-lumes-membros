@@ -1,5 +1,12 @@
 [
  {
+  "data": "15/12/2026 21:21",
+  "titulo": "Atualização 15/12",
+  "itens": [
+   "Mods novos: KubeJS, Rhino"
+  ]
+ },
+ {
   "data": "15/12/2026 20:45",
   "titulo": "Atualização 15/12",
   "itens": [
@@ -144,14 +151,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Botão de relatório mudado pro canto inferior esquerdo.",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 18:33",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Botão □ no topo: alterna tela cheia.",
    "Launcher/tela inicial atualizados"
   ]
  }

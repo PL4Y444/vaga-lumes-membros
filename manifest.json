@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-15 21:19",
+ "versao": "2026-12-15 21:21",
  "app": [
   {
    "path": "main.py",
@@ -579,6 +579,11 @@
    "size": 7364729
   },
   {
+   "path": "mods/kubejs-neoforge-2101.7.2-build.381.jar",
+   "sha1": "b282ba250cdd247f319c016df02ff9e600caadb1",
+   "size": 2295092
+  },
+  {
    "path": "mods/letsdo-candlelight-neoforge-2.1.17.jar",
    "sha1": "a390938d8b751e784db3d49f4dfe31441a19c1ab",
    "size": 2499459
@@ -702,6 +707,11 @@
    "path": "mods/reliquified_ars_nouveau-1.21.1-0.6.1.jar",
    "sha1": "882aba237860441a7ad2943775ffa3cc4d6324a9",
    "size": 1079396
+  },
+  {
+   "path": "mods/rhino-2101.2.8-build.91.jar",
+   "sha1": "56eab1d464ed0811c64040c64bd047df5cbc3aad",
+   "size": 980936
   },
   {
    "path": "mods/rightclickharvest-neoforge-4.7.2-1.21.1.jar",
