@@ -1,5 +1,13 @@
 [
  {
+  "data": "17/12/2026 13:13",
+  "titulo": "Atualização 17/12",
+  "itens": [
+   "Mochila aumenta peso, sem receitas de bancada, Vampirism removido",
+   "Mods removidos: Vampirism"
+  ]
+ },
+ {
   "data": "17/12/2026 13:00",
   "titulo": "Atualização 17/12",
   "itens": [
@@ -152,13 +160,6 @@
   "itens": [
    "Launcher: Java 21 próprio fixo, log do launcher, relatório com mais info, downloads com retry",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 19:51",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Relatório de erro com erros do jogo, sem dados pessoais; termo atualizado."
   ]
  }
 ]

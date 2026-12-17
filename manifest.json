@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-17 13:00",
+ "versao": "2026-12-17 13:13",
  "app": [
   {
    "path": "main.py",
@@ -262,11 +262,6 @@
    "path": "mods/TreeChop-1.21.1-neoforge-0.19.3.jar",
    "sha1": "7bf7c1bde0f574e3fb9077115a2d4f59e534486c",
    "size": 517750
-  },
-  {
-   "path": "mods/Vampirism-1.21-1.10.13.jar",
-   "sha1": "97cf2aca57ace7eff257aa217f5b9ac2fcd4ca84",
-   "size": 12478474
   },
   {
    "path": "mods/additional_rpg_jewelry-neoforge-2.4.0+1.21.1.jar",
