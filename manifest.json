@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-17 12:37",
+ "versao": "2026-12-17 12:46",
  "app": [
   {
    "path": "main.py",
@@ -875,8 +875,8 @@
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "8fc63de7f7cd04772f5abc1070bbec49126ac4db",
-   "size": 82174
+   "sha1": "1e655b20180ce466da64020578b36846777542fa",
+   "size": 83163
   },
   {
    "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",
