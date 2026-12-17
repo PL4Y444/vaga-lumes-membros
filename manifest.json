@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-17 18:02",
+ "versao": "2026-12-17 18:34",
  "app": [
   {
    "path": "main.py",
@@ -2020,6 +2020,11 @@
   },
   {
    "path": "resourcepacks/VagaLumes-Mesa.zip",
+   "sha1": "072af14cc7e6a884d8c9105771ac0f5ca6689f40",
+   "size": 52101
+  },
+  {
+   "path": "resourcepacks/VagaLumes-Mesa.zip.bak-1217",
    "sha1": "1e90dbeb2e13870afc1e01a013329f25e524fc83",
    "size": 49565
   },
