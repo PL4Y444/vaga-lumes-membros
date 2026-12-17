@@ -7,6 +7,13 @@
   ]
  },
  {
+  "data": "17/12/2026 18:34",
+  "titulo": "Atualização 17/12",
+  "itens": [
+   "Pacotes de textura/shaders alterados"
+  ]
+ },
+ {
   "data": "17/12/2026 18:02",
   "titulo": "Atualização 17/12",
   "itens": [
@@ -150,14 +157,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Mods novos: KubeJS, Rhino"
-  ]
- },
- {
-  "data": "15/12/2026 20:45",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Correções internas do launcher",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
