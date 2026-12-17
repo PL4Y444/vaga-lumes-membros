@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-17 12:46",
+ "versao": "2026-12-17 13:00",
  "app": [
   {
    "path": "main.py",
@@ -855,8 +855,8 @@
   },
   {
    "path": "mods/vagalumes_especies-1.0.0.jar",
-   "sha1": "727e69d7ab1b756ea4bbf1e3a4cbe979400512dc",
-   "size": 3024814
+   "sha1": "73002098d75621e40c1c0a3013d0752c248f1874",
+   "size": 3043592
   },
   {
    "path": "mods/vagalumes_mapa-1.0.0.jar",
