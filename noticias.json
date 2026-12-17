@@ -1,5 +1,13 @@
 [
  {
+  "data": "17/12/2026 12:27",
+  "titulo": "Atualização 17/12",
+  "itens": [
+   "Balões de fala, chat sobre a cabeça e sons novos dos NPCs",
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "17/12/2026 12:25",
   "titulo": "Atualização 17/12",
   "itens": [
@@ -151,13 +159,6 @@
   "itens": [
    "Java: automático usa só Java 21 (corrige jogo que não abria com Java 25).",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 19:07",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Relatório: sem limite diário, 30 s entre envios; relatório sem dados de chat."
   ]
  }
 ]
