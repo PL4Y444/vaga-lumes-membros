@@ -1,5 +1,14 @@
 [
  {
+  "data": "16/12/2026 21:27",
+  "titulo": "Atualização 16/12",
+  "itens": [
+   "Mapa do Viajante, NPCs mais rápidos, ajustes",
+   "Mods novos: Vaga-Lumes Mapa",
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "16/12/2026 21:06",
   "titulo": "Atualização 16/12",
   "itens": [
@@ -149,14 +158,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Relatório de erro: sem limite diário; intervalo de 30 segundos entre envios.",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 19:02",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Corrigido envio de relatório em PCs com config antiga.",
    "Launcher/tela inicial atualizados"
   ]
  }

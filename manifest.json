@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-16 21:06",
+ "versao": "2026-12-16 21:27",
  "app": [
   {
    "path": "main.py",
@@ -859,14 +859,19 @@
    "size": 3024814
   },
   {
+   "path": "mods/vagalumes_mapa-1.0.0.jar",
+   "sha1": "49d30ba077d5a59f7392494f56fcd96a85d0ca3f",
+   "size": 29274
+  },
+  {
    "path": "mods/vagalumes_menu-1.0.0.jar",
    "sha1": "9bccacf9c3c50ac65d7859238bc81fa367524554",
    "size": 12332159
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "db968c65c7be2c1d4dd5efc3e8deb98f7025ce37",
-   "size": 97009
+   "sha1": "4bd66d1bdbd2aaa0d7a3ffac98c5b5fdba439d38",
+   "size": 97112
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
