@@ -1,5 +1,14 @@
 [
  {
+  "data": "16/12/2026 21:06",
+  "titulo": "Atualização 16/12",
+  "itens": [
+   "NPCs na cidade, botão Skins no menu, bloqueio de crafts",
+   "Mods novos: Vaga-Lumes NPCs",
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "16/12/2026 21:04",
   "titulo": "Atualização 16/12",
   "itens": [
@@ -148,14 +157,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Corrigido envio de relatório em PCs com config antiga.",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 19:00",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Relatório de erro: 1 por dia por PC e descrição obrigatória (mín. 10 caracteres).",
    "Launcher/tela inicial atualizados"
   ]
  }
