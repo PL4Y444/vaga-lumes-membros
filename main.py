@@ -562,9 +562,28 @@ class Api:
                 self._progress(min(99, 92 + int((time.monotonic() - ini) / 15)), "Etapa 4/4: abrindo o Minecraft (pode demorar um minuto)")
             vlog.log("Jogo aberto" if aberto else "Jogo vivo, sem latest.log ainda")
             self._progress(100, "Minecraft aberto! Boa jornada, vaga-lume.", "ok")
-            if self.cfg.get("close_on_launch"):
+            esconder = bool(self.cfg.get("close_on_launch"))
+            if esconder:
                 time.sleep(1.5)
-                self.window.destroy()
+                try:
+                    self.window.hide()   # some enquanto joga; volta quando o jogo fecha
+                except Exception:
+                    esconder = False
+            threading.Thread(target=self._espera_fechar, args=(proc, esconder), daemon=True).start()
+
+    def _espera_fechar(self, proc, escondido: bool) -> None:
+        """Quando o Minecraft fecha, o launcher volta para a tela."""
+        code = proc.wait()
+        vlog.log(f"Minecraft fechou (código {code})")
+        if escondido:
+            try:
+                self.window.show()
+            except Exception:
+                vlog.exc("Não consegui mostrar o launcher de novo")
+        if code == 0:
+            self._progress(100, "Minecraft fechou. Pode jogar de novo!", "ok")
+        else:
+            self._progress(100, f"O Minecraft fechou com erro (código {code}). Veja os logs se foi inesperado.", "erro")
 
     def update(self) -> dict:
         """Botão principal em modo ATUALIZAR: launcher primeiro (reabre se mudou), senão sincroniza o modpack sem abrir o jogo."""

@@ -1,5 +1,12 @@
 [
  {
+  "data": "17/12/2026 18:02",
+  "titulo": "Atualização 17/12",
+  "itens": [
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "17/12/2026 13:28",
   "titulo": "Atualização 17/12",
   "itens": [
@@ -151,14 +158,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Botão Jogar: carregamento por etapas, detecta se o jogo abriu, tentar de novo e relatório em erro",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "15/12/2026 20:00",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Corrige jogo fechando ao abrir (flag experimental do Java)",
    "Launcher/tela inicial atualizados"
   ]
  }
