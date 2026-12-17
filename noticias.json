@@ -1,5 +1,12 @@
 [
  {
+  "data": "17/12/2026 12:25",
+  "titulo": "Atualização 17/12",
+  "itens": [
+   "Balões de fala, chat sobre a cabeça e sons novos dos NPCs"
+  ]
+ },
+ {
   "data": "16/12/2026 21:27",
   "titulo": "Atualização 16/12",
   "itens": [
@@ -151,14 +158,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Relatório: sem limite diário, 30 s entre envios; relatório sem dados de chat."
-  ]
- },
- {
-  "data": "15/12/2026 19:04",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Relatório de erro: sem limite diário; intervalo de 30 segundos entre envios.",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
