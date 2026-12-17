@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-17 12:27",
+ "versao": "2026-12-17 12:37",
  "app": [
   {
    "path": "main.py",
@@ -870,8 +870,8 @@
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "f0fb2b611eff1e676dee4cc6a2061c4b706c5978",
-   "size": 287694
+   "sha1": "c4bba4baf5dc55d7c2bcd112bf067b045157def5",
+   "size": 287798
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
