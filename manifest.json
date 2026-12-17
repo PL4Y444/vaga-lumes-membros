@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-16 16:19",
+ "versao": "2026-12-16 21:04",
  "app": [
   {
    "path": "main.py",
@@ -1710,6 +1710,11 @@
   },
   {
    "path": "config/magic_coins-client.toml",
+   "sha1": "3987b283c16bfd775570bfff9bcc3644f65ef4e1",
+   "size": 2078
+  },
+  {
+   "path": "config/magic_coins-client.toml.bak-curios",
    "sha1": "d0da7c3556c1a9c23373238f3188a6db3012d7da",
    "size": 2081
   },
