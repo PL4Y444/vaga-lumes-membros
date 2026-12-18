@@ -1,5 +1,6 @@
 """Log próprio do launcher (game_dir/logs/launcher.log). Nunca levanta erro."""
 import hashlib
+import os
 import shutil
 import time
 import traceback
@@ -17,7 +18,7 @@ def init(game_dir) -> None:
         _arq = Path(str(game_dir)) / "logs" / "launcher.log"
         _arq.parent.mkdir(parents=True, exist_ok=True)
         if _arq.exists() and _arq.stat().st_size > MAX:
-            _arq.replace(_arq.with_name("launcher.old.log"))
+            os.replace(_arq, _arq.with_name("launcher.old.log"))
     except Exception:
         pass
 
@@ -58,11 +59,17 @@ def _sha1_arq(p: Path) -> str:
     return h.hexdigest()
 
 
+def _prepara_rede() -> None:
+    from launcher import winsafe
+    winsafe.preparar_rede()
+
+
 def baixar(url: str, dest: Path, headers: dict, timeout: float = 60, sha1: str = "", tentativas: int = 5) -> None:
     """Baixa url -> dest. Tenta de novo (espera 2,4,8,16 s), retoma o .part com Range, confere sha1 se vier.
     404/401 não repetem. Em falha final, a mensagem leva tipo da exceção + URL."""
     global ultima_falha
     import threading
+    _prepara_rede()
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_name(f"{dest.name}.{threading.get_ident()}.part")
     ultimo, desistir = None, False
@@ -86,7 +93,8 @@ def baixar(url: str, dest: Path, headers: dict, timeout: float = 60, sha1: str =
             if sha1 and _sha1_arq(tmp) != sha1:
                 tmp.unlink(missing_ok=True)    # corrompido: recomeça do zero
                 raise RuntimeError("sha1 diferente (arquivo corrompido ou alterado no servidor)")
-            tmp.replace(dest)
+            from launcher import winsafe
+            winsafe.substituir(tmp, dest)   # antivírus escaneando o .part: espera e tenta de novo
             return
         except Exception as e:
             ultimo = e
@@ -94,6 +102,9 @@ def baixar(url: str, dest: Path, headers: dict, timeout: float = 60, sha1: str =
             log(f"download falhou ({i + 1}/{tentativas}): {ultima_falha}")
             if isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403, 404, 410) and e.code != 403:
                 desistir = True
+            if isinstance(e, OSError) and not isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError)) \
+                    and (getattr(e, "errno", None) in (28, 13, 36) or getattr(e, "winerror", None) in (112, 206)):
+                desistir = True   # disco cheio / sem permissão / caminho longo: repetir não resolve
             if desistir or i == tentativas - 1:
                 break
             espera = 2 ** (i + 1)

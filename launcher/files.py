@@ -8,6 +8,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from launcher import winsafe
+
 # Mods opcionais: chave -> (nome, padrão do arquivo do jar)
 OPTIONAL_MODS = {
     "shaders": ("Shaders (Iris)", re.compile(r"^iris-", re.I)),
@@ -120,17 +122,17 @@ def sync(source: Path, game: Path, optional: dict, progress, deep: bool = False)
         dest, off = mods_dir / p.name, mods_dir / (p.name + ".disabled")
         if not enabled:
             if dest.exists():
-                dest.replace(off)
+                winsafe.substituir(dest, off)
             if not off.exists():
-                shutil.copy2(p, off)
+                winsafe.copiar(p, off)
             continue
         if off.exists():
-            off.replace(dest)
+            winsafe.substituir(off, dest)
         if not dest.exists() or dest.stat().st_size != p.stat().st_size:
-            shutil.copy2(p, dest)
+            winsafe.copiar(p, dest)
             copied += 1
         elif deep and _sha1(dest) != _sha1(p):
-            shutil.copy2(p, dest)
+            winsafe.copiar(p, dest)
             repaired += 1
     # configs: só copia o que falta, nunca sobrescreve o que o jogador mudou
     progress(85, "Verificando configurações")
@@ -142,7 +144,7 @@ def sync(source: Path, game: Path, optional: dict, progress, deep: bool = False)
                     d = game / folder / f.relative_to(s)
                     if not d.exists():
                         d.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copy2(f, d)
+                        winsafe.copiar(f, d)
                         copied += 1
     # resource packs e shaders: copia os que faltam
     progress(92, "Verificando resource packs e shaders")
@@ -157,7 +159,7 @@ def sync(source: Path, game: Path, optional: dict, progress, deep: bool = False)
                 if f.is_dir():
                     shutil.copytree(f, d)
                 else:
-                    shutil.copy2(f, d)
+                    winsafe.copiar(f, d)
                 copied += 1
     return {"copied": copied, "repaired": repaired, "total": total}
 

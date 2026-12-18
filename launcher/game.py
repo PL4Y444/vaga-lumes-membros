@@ -5,6 +5,7 @@ Minecraft (inheritsFrom) -> baixa bibliotecas e assets que faltam -> monta o com
 """
 import hashlib
 import json
+import os
 import platform
 import shlex
 import shutil
@@ -16,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from launcher import log as vlog
+from launcher import winsafe
 
 MC_VERSION = "1.21.1"
 NEOFORGE_VERSION = "21.1.268"
@@ -260,21 +262,34 @@ def download_java(game: Path, progress) -> str:
     url = f"https://api.adoptium.net/v3/binary/latest/21/ga/{sistema}/{arch}/jre/hotspot/normal/eclipse"
     arq = game / ".cache" / ("java21.zip" if sistema == "windows" else "java21.tar.gz")
     _download(url, arq)
-    base.mkdir(parents=True, exist_ok=True)
-    if sistema == "windows":
-        with zipfile.ZipFile(arq) as z:
-            z.extractall(base)
-    else:
-        with tarfile.open(arq) as t:
-            try:
-                t.extractall(base, filter="data")
-            except TypeError:   # Python antigo sem o parâmetro filter
-                t.extractall(base)
-    arq.unlink(missing_ok=True)
+    # extrai numa pasta temporária e só então renomeia: extração cortada (antivírus/queda) nunca vira "java instalado"
+    tmp = game / "java21.tmp"
+    winsafe.apagar_pasta(tmp)
+    tmp.mkdir(parents=True, exist_ok=True)
+    try:
+        if sistema == "windows":
+            with zipfile.ZipFile(arq) as z:
+                z.extractall(tmp)
+        else:
+            with tarfile.open(arq) as t:
+                try:
+                    t.extractall(tmp, filter="data")
+                except TypeError:   # Python antigo sem o parâmetro filter
+                    t.extractall(tmp)
+    except (zipfile.BadZipFile, tarfile.TarError, EOFError) as e:
+        winsafe.apagar_pasta(tmp)
+        winsafe.apagar(arq)   # download corrompido: da próxima vez baixa de novo
+        raise RuntimeError(f"O arquivo do Java veio corrompido ({type(e).__name__}). Tente de novo.") from e
+    winsafe.apagar_pasta(base)
+    winsafe.tentar(os.replace, str(tmp), str(base))   # antivírus escaneando a pasta nova segura o rename
+    winsafe.apagar(arq)
     achado = next(base.rglob(f"bin/{exe}"), None)
     if not achado:
         raise RuntimeError("Não consegui instalar o Java 21.")
-    achado.chmod(0o755)
+    try:
+        achado.chmod(0o755)
+    except OSError:
+        pass
     return str(achado)
 
 

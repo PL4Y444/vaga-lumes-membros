@@ -4,6 +4,7 @@ import base64
 import json
 import re
 import subprocess
+import tempfile
 import threading
 import time
 import webbrowser
@@ -11,7 +12,7 @@ from pathlib import Path
 
 import webview
 
-from launcher import core, files, remoto
+from launcher import core, files, remoto, winsafe
 from launcher import log as vlog
 from launcher import game as game_mod
 
@@ -66,6 +67,11 @@ def versao_launcher() -> str:
 def mensagem_amigavel(e: Exception) -> str:
     """Erro técnico -> frase simples em pt-BR (o detalhe completo fica no launcher.log)."""
     t = f"{type(e).__name__} {e}".lower()
+    if isinstance(e, OSError) and getattr(e, "winerror", None):
+        t += f" winerror {e.winerror}]"
+    win = winsafe.causa_windows(t)
+    if win:
+        return win
     if isinstance(e, PermissionError) or "permission" in t or "acesso negado" in t or "winerror 5" in t or "winerror 32" in t:
         return "O Windows ou o antivírus bloqueou um arquivo. Feche outros jogos/launchers e tente de novo."
     if "no space" in t or "errno 28" in t or "winerror 112" in t:
@@ -231,9 +237,19 @@ class Api:
             f"Launcher: {versao_launcher()} ({core.EDICAO})",
             f"Último passo: {getattr(self, '_passo', '') or '(nenhum)'}",
         ]
+        game_cfg = Path(str(self.cfg.get("game_dir") or ""))
+        gd = str(game_cfg)
+        linhas.append(f"Disco livre: {winsafe.livre_gb(game_cfg):.0f} GB | RAM livre: "
+                      + (f"{winsafe.memoria_livre_gb():.1f} GB" if winsafe.memoria_livre_gb() is not None else "?"))
+        linhas.append(f"Pasta do jogo: {len(gd)} caracteres, acentos: {'não' if winsafe.so_ascii(gd) else 'sim'}, "
+                      f"OneDrive: {'sim' if 'onedrive' in gd.lower() else 'não'}, "
+                      f"gravável: {'sim' if winsafe.pode_escrever(game_cfg) else 'NÃO'}")
         causa = getattr(self, "_causa", "") or vlog.ultima_falha
         if causa:
             linhas.append(f"Causa técnica: {limpa(causa)[:260]}")
+            win = winsafe.causa_windows(causa)
+            if win:
+                linhas.append(f"Provável causa do Windows/PC: {limpa(win)[:200]}")
         erro = Path(str(self.cfg.get("game_dir") or "")) / "erro.txt"
         if erro.is_file():
             linhas += ["", "--- erro.txt (fim) ---", limpa(erro.read_text(encoding="utf-8", errors="replace")[-300:])]
@@ -417,7 +433,10 @@ class Api:
     def open_folder(self) -> dict:
         game = Path(self.cfg["game_dir"])
         game.mkdir(parents=True, exist_ok=True)
-        opener = {"Windows": ["explorer"], "Darwin": ["open"]}.get(core.platform.system(), ["xdg-open"])
+        if core.platform.system() == "Windows":
+            os.startfile(str(game))   # explorer + caminho com acento/espaço sem depender de aspas
+            return {"ok": True}
+        opener = {"Darwin": ["open"]}.get(core.platform.system(), ["xdg-open"])
         subprocess.Popen(opener + [str(game)])
         return {"ok": True}
 
@@ -541,6 +560,7 @@ class Api:
 
     def _jogar(self) -> None:
             source, game = self._paths()
+            self._preflight(game)
             self._progress(0, "Etapa 1/4: verificando os mods")
             self._sync(self._progress)
             self._progress(0, "Etapa 2/4: verificando o Java")
@@ -556,7 +576,7 @@ class Api:
                 time.sleep(0.5)
                 if proc.poll() is not None:
                     try:
-                        log = (logs / "launcher-saida.log").read_text(errors="replace").strip().splitlines()
+                        log = (logs / "launcher-saida.log").read_text(encoding="utf-8", errors="replace").strip().splitlines()
                     except OSError:
                         log = []
                     motivo = next((l for l in reversed(log) if "Exception" in l or "Error" in l or "rror:" in l), log[-1] if log else "")
@@ -579,6 +599,21 @@ class Api:
                 except Exception:
                     esconder = False
             threading.Thread(target=self._espera_fechar, args=(proc, esconder), daemon=True).start()
+
+    def _preflight(self, game: Path) -> None:
+        """Antes de baixar/iniciar: pasta gravável, caminho, espaço em disco e RAM. Erro claro em pt-BR."""
+        instalado = game_mod.installed(game)
+        winsafe.checar_pasta_jogo(game, 1.0 if instalado else 8.0)
+        total = files.total_ram_gb()
+        livre = winsafe.memoria_livre_gb()
+        ram = int(self.cfg.get("ram_gb", 4))
+        vlog.log(f"Pré-checagem: disco livre {winsafe.livre_gb(game):.1f} GB, RAM {total} GB (livre {livre}), jogo usa {ram} GB")
+        if total < 6:
+            self._progress(0, f"Aviso: o PC tem só {total} GB de RAM. O jogo pode ficar lento ou fechar. Feche outros programas.")
+            time.sleep(3)
+        elif livre is not None and livre < min(ram, 4):
+            self._progress(0, f"Aviso: pouca memória livre ({livre:.1f} GB). Feche navegador e outros programas para o jogo não travar.")
+            time.sleep(3)
 
     def _espera_fechar(self, proc, escondido: bool) -> None:
         """Quando o Minecraft fecha, o launcher volta para a tela."""
@@ -621,8 +656,8 @@ class Api:
         self._progress(1, "Preparando o Java 21 do launcher")
         exe = game_mod.download_java(game, self._progress)
         if files.java_version(exe) != 21:  # extração cortada/corrompida: apaga e baixa de novo uma vez
-            import shutil
-            shutil.rmtree(game / "java21", ignore_errors=True)
+            vlog.log(f"Java 21 não respondeu ({exe}): apagando e baixando de novo")
+            winsafe.apagar_pasta(game / "java21")
             exe = game_mod.download_java(game, self._progress)
         if files.java_version(exe) != 21:
             raise RuntimeError("O Java 21 do launcher não funcionou (antivírus pode ter bloqueado). Apague a pasta java21 e tente de novo.")
@@ -642,10 +677,18 @@ def build_html() -> str:
 
 def pagina() -> str:
     """Grava a interface num arquivo e abre por ele (html grande demais em texto deixa a janela branca no Windows)."""
-    html = (ROOT / "ui" / "index.html").read_text(encoding="utf-8").replace("../assets/", "assets/")
+    html = (ROOT / "ui" / "index.html").read_text(encoding="utf-8")
     arq = ROOT / "janela.html"
-    arq.write_text(html, encoding="utf-8")
-    return str(arq)
+    try:
+        winsafe.tentar(arq.write_text, html.replace("../assets/", "assets/"), encoding="utf-8")
+        return str(arq)
+    except OSError:
+        # pasta do launcher bloqueada (OneDrive/Defender): grava numa pasta temporária, com os assets em caminho absoluto
+        vlog.exc("janela.html não gravou na pasta do launcher")
+        alt = winsafe.pasta_gravavel(Path(tempfile.gettempdir()) / "Vaga-Lumes") / "janela.html"
+        base = (ROOT / "assets").as_uri() + "/"
+        alt.write_text(html.replace("../assets/", base), encoding="utf-8")
+        return str(alt)
 
 
 # marca de "esta cadeia já reabriu": a cópia nova herda a variável e não reabre de novo (evita loop de abrir/fechar)
@@ -730,6 +773,7 @@ def _ajusta_inicio(api) -> None:
 def main():
     import sys
     sys.excepthook = lambda *a: vlog.log("Erro não tratado: " + "".join(__import__("traceback").format_exception(*a)))
+    winsafe.preparar_rede()
     auto_update()
     if sys.platform == "win32":
         threading.Thread(target=icone_atalhos, daemon=True).start()

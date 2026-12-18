@@ -15,6 +15,7 @@ import urllib.request
 from pathlib import Path
 
 from launcher import log as vlog
+from launcher import winsafe
 
 UA = {"User-Agent": "VagaLumesLauncher/1.0"}
 
@@ -54,7 +55,9 @@ def salvar_cache() -> None:
     with _cache_lock:
         if _cache_sujo and _cache is not None:
             try:
-                _CACHE_ARQ.write_text(json.dumps(_cache), encoding="utf-8")
+                tmp = _CACHE_ARQ.with_name(_CACHE_ARQ.name + ".tmp")
+                tmp.write_text(json.dumps(_cache), encoding="utf-8")
+                winsafe.substituir(tmp, _CACHE_ARQ)
                 _cache_sujo = False
             except OSError:
                 pass
@@ -87,6 +90,7 @@ def fetch(url: str, timeout: float = 15, max_idade: float = 0) -> dict:
     v = _ult_fetch.get(url)
     if max_idade and v and time.monotonic() - v[0] < max_idade:
         return v[1]
+    winsafe.preparar_rede()
     req = urllib.request.Request(url, headers={**UA, "Cache-Control": "no-cache"})
     for i in range(3):   # manifesto: até 3 tentativas (rede instável)
         try:
@@ -187,7 +191,7 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
     for p in antes:
         if p not in agora:
             for alvo in (game / p, game / (p + ".disabled")):
-                alvo.unlink(missing_ok=True)
+                winsafe.apagar(alvo)
 
     copied = repaired = 0
     total = len(agora)
@@ -199,12 +203,12 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
             off = game / (p + ".disabled")
             if not optional.get(k, True):
                 if dest.exists():
-                    dest.replace(off)
+                    winsafe.substituir(dest, off)
                 if not off.exists():
                     _baixar(_url(base, "modpack", p), off, f["sha1"])
                 continue
             if off.exists():
-                off.replace(dest)
+                winsafe.substituir(off, dest)
         if p.startswith(("config/", "defaultconfigs/")):
             # config: só sobrescreve se o dono mudou (preserva ajuste do jogador)
             if dest.exists() and antes.get(p) == f["sha1"]:
@@ -221,7 +225,9 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
             _baixar(_url(base, "modpack", p), dest, f["sha1"])
             repaired += 1
     game.mkdir(parents=True, exist_ok=True)
-    estado.write_text(json.dumps(man), encoding="utf-8")
+    tmp_estado = estado.with_name(estado.name + ".tmp")
+    tmp_estado.write_text(json.dumps(man), encoding="utf-8")
+    winsafe.substituir(tmp_estado, estado)
     salvar_cache()
     return {"copied": copied, "repaired": repaired, "total": total}
 
