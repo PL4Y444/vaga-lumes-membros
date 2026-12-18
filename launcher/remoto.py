@@ -9,9 +9,12 @@ import json
 import shutil
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+from launcher import log as vlog
 
 UA = {"User-Agent": "VagaLumesLauncher/1.0"}
 
@@ -85,29 +88,23 @@ def fetch(url: str, timeout: float = 15, max_idade: float = 0) -> dict:
     if max_idade and v and time.monotonic() - v[0] < max_idade:
         return v[1]
     req = urllib.request.Request(url, headers={**UA, "Cache-Control": "no-cache"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        man = json.loads(r.read().decode("utf-8"))
+    for i in range(3):   # manifesto: até 3 tentativas (rede instável)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                man = json.loads(r.read().decode("utf-8"))
+            break
+        except Exception as e:
+            vlog.ultima_falha = f"{type(e).__name__}: {e} | {url}"[:300]
+            vlog.log(f"manifesto falhou ({i + 1}/3): {vlog.ultima_falha}")
+            if i == 2 or (isinstance(e, urllib.error.HTTPError) and e.code in (401, 404)):
+                raise
+            time.sleep(1 + i * 2)
     _ult_fetch[url] = (time.monotonic(), man)
     return man
 
 
 def _baixar(url: str, dest: Path, sha1: str) -> None:
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest.with_name(f"{dest.name}.{threading.get_ident()}.part")
-    ultimo = None
-    for i in range(4):  # rede ruim / antivírus segurando o arquivo: tenta de novo
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(tmp, "wb") as f:
-                shutil.copyfileobj(r, f)
-            if _sha1_real(tmp) != sha1:
-                tmp.unlink(missing_ok=True)
-                raise RuntimeError(f"arquivo corrompido no download: {dest.name}")
-            tmp.replace(dest)
-            return
-        except Exception as e:
-            ultimo = e
-            time.sleep(1 + i * 2)
-    raise RuntimeError(f"Falha ao baixar {dest.name}: {type(ultimo).__name__} {ultimo}")
+    vlog.baixar(url, dest, UA, timeout=120, sha1=sha1)
 
 
 def _url(base: str, pasta: str, path: str) -> str:

@@ -71,6 +71,10 @@ def mensagem_amigavel(e: Exception) -> str:
     if "no space" in t or "errno 28" in t or "winerror 112" in t:
         return "Sem espaço no disco. Libere uns 10 GB e tente de novo."
     if any(x in t for x in ("urlerror", "timed out", "timeout", "getaddrinfo", "connection", "httperror", "ssl", "falha ao baixar")):
+        if "http error 404" in t:
+            return "Arquivo não encontrado no servidor de downloads (provável atualização em andamento). Tente de novo em alguns minutos."
+        if "http error 429" in t or "http error 403" in t:
+            return "O servidor de downloads limitou o acesso por um momento. Espere uns minutos e tente de novo."
         return "Problema de internet ao baixar os arquivos. Confira a conexão e tente de novo."
     return str(e)[:200]
 
@@ -227,6 +231,9 @@ class Api:
             f"Launcher: {versao_launcher()} ({core.EDICAO})",
             f"Último passo: {getattr(self, '_passo', '') or '(nenhum)'}",
         ]
+        causa = getattr(self, "_causa", "") or vlog.ultima_falha
+        if causa:
+            linhas.append(f"Causa técnica: {limpa(causa)[:260]}")
         erro = Path(str(self.cfg.get("game_dir") or "")) / "erro.txt"
         if erro.is_file():
             linhas += ["", "--- erro.txt (fim) ---", limpa(erro.read_text(encoding="utf-8", errors="replace")[-300:])]
@@ -497,12 +504,14 @@ class Api:
             if self.busy:
                 return {"ok": False, "msg": "Já tem uma tarefa em andamento."}
             self.busy = True
+            self._causa = ""
 
         def wrapper():
             try:
                 job()
             except Exception as e:  # mostra a causa em linguagem simples
                 vlog.exc("Erro na tarefa")
+                self._causa = f"{type(e).__name__}: {e}"[:300]
                 self._progress(100, f"Erro: {mensagem_amigavel(e)}", "erro")
             finally:
                 self.busy = False

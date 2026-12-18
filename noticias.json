@@ -1,5 +1,13 @@
 [
  {
+  "data": "18/12/2026 10:35",
+  "titulo": "Atualização 18/12",
+  "itens": [
+   "Downloads mais robustos: 5 tentativas, retomada e causa real no relatório",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "17/12/2026 18:34",
   "titulo": "Atualização 17/12",
   "itens": [
@@ -150,13 +158,6 @@
   "titulo": "Atualização 15/12",
   "itens": [
    "Mods novos: Kaleidoscope ChineseFood, Kaleidoscope Tavern, Kaleidoscope world liquor, Kaleidoscope: ImmersiveEating"
-  ]
- },
- {
-  "data": "15/12/2026 21:21",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Mods novos: KubeJS, Rhino"
   ]
  }
 ]

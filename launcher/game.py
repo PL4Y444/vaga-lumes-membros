@@ -15,6 +15,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+from launcher import log as vlog
+
 MC_VERSION = "1.21.1"
 NEOFORGE_VERSION = "21.1.268"
 VERSION_ID = f"neoforge-{NEOFORGE_VERSION}"
@@ -26,20 +28,7 @@ UA = {"User-Agent": "VagaLumesLauncher/1.0"}
 
 # ---------------------------------------------------------------- util
 def _download(url: str, dest: Path) -> None:
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest.with_name(f"{dest.name}.{threading.get_ident()}.part")  # um .part por thread
-    ultimo = None
-    for i in range(4):  # rede ruim / antivírus segurando o arquivo: tenta de novo
-        try:
-            req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
-                shutil.copyfileobj(r, f)
-            tmp.replace(dest)
-            return
-        except Exception as e:
-            ultimo = e
-            time.sleep(1 + i * 2)
-    raise RuntimeError(f"Falha ao baixar {dest.name}: {type(ultimo).__name__} {ultimo}")
+    vlog.baixar(url, dest, UA, timeout=60)
 
 
 def _sha1(path: Path) -> str:
