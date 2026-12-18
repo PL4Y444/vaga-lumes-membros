@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-18 12:13",
+ "versao": "2026-12-18 12:15",
  "app": [
   {
    "path": "requirements.txt",
@@ -870,8 +870,8 @@
   },
   {
    "path": "mods/vagalumes_menu-1.0.0.jar",
-   "sha1": "9bccacf9c3c50ac65d7859238bc81fa367524554",
-   "size": 12332159
+   "sha1": "03ee6a57eca59d248c49359472c4c0680f903842",
+   "size": 165550
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",

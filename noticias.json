@@ -1,5 +1,13 @@
 [
  {
+  "data": "18/12/2026 12:16",
+  "titulo": "Atualização 18/12",
+  "itens": [
+   "Novo menu do jogo no visual Vaga-Lumes",
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "18/12/2026 12:14",
   "titulo": "Atualização 18/12",
   "itens": [
@@ -146,15 +154,6 @@
   "itens": [
    "Mapa do Viajante, NPCs mais rápidos, ajustes",
    "Mods novos: Vaga-Lumes Mapa",
-   "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "16/12/2026 21:06",
-  "titulo": "Atualização 16/12",
-  "itens": [
-   "NPCs na cidade, botão Skins no menu, bloqueio de crafts",
-   "Mods novos: Vaga-Lumes NPCs",
    "Mods atualizados: 1"
   ]
  }
