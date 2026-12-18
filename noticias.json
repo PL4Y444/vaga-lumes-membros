@@ -1,5 +1,14 @@
 [
  {
+  "data": "18/12/2026 10:44",
+  "titulo": "Atualização 18/12",
+  "itens": [
+   "Corrige erro de download na atualização",
+   "Pacotes de textura/shaders alterados",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "18/12/2026 10:38",
   "titulo": "Atualização 18/12",
   "itens": [
@@ -152,13 +161,6 @@
    "Mods novos: Vaga-Lumes Arrastar",
    "Pacotes de textura/shaders alterados",
    "Ajustes de configuração"
-  ]
- },
- {
-  "data": "15/12/2026 23:26",
-  "titulo": "Atualização 15/12",
-  "itens": [
-   "Mods novos: gaboulibs, GlitchCore, Serene Seasons, Serene Seasons Plus"
   ]
  }
 ]

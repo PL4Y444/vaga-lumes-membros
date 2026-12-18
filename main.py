@@ -77,11 +77,16 @@ def mensagem_amigavel(e: Exception) -> str:
     if "no space" in t or "errno 28" in t or "winerror 112" in t:
         return "Sem espaço no disco. Libere uns 10 GB e tente de novo."
     if any(x in t for x in ("urlerror", "timed out", "timeout", "getaddrinfo", "connection", "httperror", "ssl", "falha ao baixar")):
+        det = _sem_pasta_usuario(f"{type(e).__name__}: {e}")[:230]   # causa técnica + URL visíveis para o jogador
         if "http error 404" in t:
-            return "Arquivo não encontrado no servidor de downloads (provável atualização em andamento). Tente de novo em alguns minutos."
-        if "http error 429" in t or "http error 403" in t:
-            return "O servidor de downloads limitou o acesso por um momento. Espere uns minutos e tente de novo."
-        return "Problema de internet ao baixar os arquivos. Confira a conexão e tente de novo."
+            base = "Arquivo não encontrado no servidor de downloads (provável atualização em andamento). Tente de novo em alguns minutos."
+        elif "http error 429" in t or "http error 403" in t:
+            base = "O servidor de downloads limitou o acesso por um momento. Espere uns minutos e tente de novo."
+        elif "sha1 diferente" in t:
+            base = "Um arquivo baixou corrompido. Tente de novo; se repetir, o antivírus/proxy pode estar alterando downloads."
+        else:
+            base = "Problema de internet ao baixar os arquivos. Confira a conexão e tente de novo."
+        return f"{base}\nDetalhe: {det}"
     return str(e)[:200]
 
 

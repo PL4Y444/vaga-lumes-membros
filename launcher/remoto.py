@@ -107,8 +107,15 @@ def fetch(url: str, timeout: float = 15, max_idade: float = 0) -> dict:
     return man
 
 
-def _baixar(url: str, dest: Path, sha1: str) -> None:
-    vlog.baixar(url, dest, UA, timeout=120, sha1=sha1)
+def _baixar(url: str, dest: Path, sha1: str, tolera_404: bool = False) -> None:
+    try:
+        vlog.baixar(url, dest, UA, timeout=120, sha1=sha1)
+    except RuntimeError as e:
+        # arquivo que não é mod e sumiu do servidor (404): não trava a atualização inteira
+        if tolera_404 and "HTTP Error 404" in str(e):
+            vlog.log(f"ignorado (404, não essencial): {url}")
+            return
+        raise
 
 
 def _url(base: str, pasta: str, path: str) -> str:
@@ -215,14 +222,14 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
                 continue
             if dest.exists() and _sha1(dest) == f["sha1"]:
                 continue
-            _baixar(_url(base, "modpack", p), dest, f["sha1"])
+            _baixar(_url(base, "modpack", p), dest, f["sha1"], tolera_404=not p.startswith("mods/"))
             copied += 1
             continue
         if not dest.exists() or dest.stat().st_size != f["size"]:
-            _baixar(_url(base, "modpack", p), dest, f["sha1"])
+            _baixar(_url(base, "modpack", p), dest, f["sha1"], tolera_404=not p.startswith("mods/"))
             copied += 1
         elif deep and _sha1(dest, cache=False) != f["sha1"]:
-            _baixar(_url(base, "modpack", p), dest, f["sha1"])
+            _baixar(_url(base, "modpack", p), dest, f["sha1"], tolera_404=not p.startswith("mods/"))
             repaired += 1
     game.mkdir(parents=True, exist_ok=True)
     tmp_estado = estado.with_name(estado.name + ".tmp")

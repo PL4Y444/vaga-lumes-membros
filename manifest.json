@@ -1,10 +1,10 @@
 {
- "versao": "2026-12-18 10:38",
+ "versao": "2026-12-18 10:44",
  "app": [
   {
    "path": "main.py",
-   "sha1": "54fc756e4da6fd843c90482321ffa7f0e7bf854a",
-   "size": 38556
+   "sha1": "bf687638d8819614ee3bd28b41ba10931400188b",
+   "size": 38899
   },
   {
    "path": "requirements.txt",
@@ -43,8 +43,8 @@
   },
   {
    "path": "launcher/remoto.py",
-   "sha1": "8600af8e02758a075688611809da8847c454e0d7",
-   "size": 8497
+   "sha1": "c9485a9a7a334370be46165afd41e6916e450c09",
+   "size": 8926
   },
   {
    "path": "launcher/log.py",
@@ -2027,11 +2027,6 @@
    "path": "resourcepacks/VagaLumes-Mesa.zip",
    "sha1": "072af14cc7e6a884d8c9105771ac0f5ca6689f40",
    "size": 52101
-  },
-  {
-   "path": "resourcepacks/backups/VagaLumes-Mesa.zip.bak-1797524898",
-   "sha1": "ac70592d81dd9ea8e375ca029dda1337b88509e3",
-   "size": 6476
   },
   {
    "path": "shaderpacks/ComplementaryReimagined_r5.10.1.zip",
