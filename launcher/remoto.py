@@ -1,6 +1,7 @@
 """Atualização pela internet: lê o manifest.json do GitHub e baixa só o que mudou.
 
-manifest = {"versao": "...", "app": [{"path","sha1","size"}], "modpack": [{"path","sha1","size"}]}
+manifest = {"versao": "...", "serie": N, "app": [{"path","sha1","sha256","size"}], "modpack": [{"path","sha1","sha256","size"}]}
+O manifesto só vale com manifest.json.sig (Ed25519, ver launcher/assinatura.py): sem assinatura boa nada é aplicado.
 - app: arquivos do próprio launcher (se atualiza sozinho)
 - modpack: mods/, config/, defaultconfigs/, resourcepacks/, shaderpacks/ (caminho relativo à pasta do jogo)
 """
@@ -14,8 +15,10 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from launcher import assinatura
 from launcher import log as vlog
 from launcher import winsafe
+from launcher.assinatura import AtualizacaoNaoVerificada
 
 UA = {"User-Agent": "VagaLumesLauncher/1.0"}
 
@@ -83,33 +86,69 @@ def _base(url: str) -> str:
 
 
 _ult_fetch = {}
+ULTIMO_VERIFICADO = {}   # último manifesto com assinatura boa por URL (sem prazo; usado para ler o endereço do relay sem rede)
+
+
+def _ler_bytes(url: str, timeout: float, tentativas: int = 3) -> bytes:
+    winsafe.preparar_rede()
+    req = urllib.request.Request(url, headers={**UA, "Cache-Control": "no-cache"})
+    for i in range(tentativas):   # até 3 tentativas (rede instável)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:
+            vlog.ultima_falha = f"{type(e).__name__}: {e} | {url}"[:300]
+            vlog.log(f"download falhou ({i + 1}/{tentativas}): {vlog.ultima_falha}")
+            if i == tentativas - 1 or (isinstance(e, urllib.error.HTTPError) and e.code in (401, 404)):
+                raise
+            time.sleep(1 + i * 2)
+
+
+def fetch_json(url: str, timeout: float = 15, max_idade: float = 0):
+    """JSON SEM assinatura: só para texto de exibição (noticias.json, mostrado como texto puro na tela). Nunca para arquivos."""
+    v = _ult_fetch.get(("json", url))
+    if max_idade and v and time.monotonic() - v[0] < max_idade:
+        return v[1]
+    dado = json.loads(_ler_bytes(url, timeout).decode("utf-8"))
+    _ult_fetch[("json", url)] = (time.monotonic(), dado)
+    return dado
 
 
 def fetch(url: str, timeout: float = 15, max_idade: float = 0) -> dict:
-    """max_idade > 0: reaproveita o manifesto baixado há menos de max_idade segundos."""
+    """Baixa manifest.json + manifest.json.sig e SÓ devolve se a assinatura, os hashes e a série estiverem certos
+    (senão AtualizacaoNaoVerificada: nada é aplicado). max_idade > 0: reaproveita o manifesto verificado há menos de max_idade s."""
     v = _ult_fetch.get(url)
     if max_idade and v and time.monotonic() - v[0] < max_idade:
         return v[1]
-    winsafe.preparar_rede()
-    req = urllib.request.Request(url, headers={**UA, "Cache-Control": "no-cache"})
-    for i in range(3):   # manifesto: até 3 tentativas (rede instável)
+    ultimo = None
+    for tent in range(2):   # o CDN pode entregar manifesto novo com .sig velho por uns minutos: uma segunda chance
+        bruto = _ler_bytes(url, timeout)
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                man = json.loads(r.read().decode("utf-8"))
+            sig = _ler_bytes(url + ".sig", timeout)
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 404):
+                raise AtualizacaoNaoVerificada("assinatura ausente")
+            raise
+        try:
+            man = assinatura.verificar_manifesto(bruto, sig)
             break
-        except Exception as e:
-            vlog.ultima_falha = f"{type(e).__name__}: {e} | {url}"[:300]
-            vlog.log(f"manifesto falhou ({i + 1}/3): {vlog.ultima_falha}")
-            if i == 2 or (isinstance(e, urllib.error.HTTPError) and e.code in (401, 404)):
-                raise
-            time.sleep(1 + i * 2)
+        except AtualizacaoNaoVerificada as e:
+            ultimo = e
+            vlog.log(f"manifesto NÃO verificado ({tent + 1}/2): {e.motivo}")
+            if tent == 0:
+                time.sleep(3)
+    else:
+        raise ultimo
+    if man.get("serie", 0) > assinatura.ler_serie():
+        assinatura.gravar_serie(man["serie"])
     _ult_fetch[url] = (time.monotonic(), man)
+    ULTIMO_VERIFICADO[url] = man
     return man
 
 
-def _baixar(url: str, dest: Path, sha1: str, tolera_404: bool = False, tentativas: int = 5) -> None:
+def _baixar(url: str, dest: Path, sha1: str, tolera_404: bool = False, tentativas: int = 5, sha256: str = "") -> None:
     try:
-        vlog.baixar(url, dest, UA, timeout=120, sha1=sha1, tentativas=tentativas)
+        vlog.baixar(url, dest, UA, timeout=120, sha1=sha1, tentativas=tentativas, sha256=sha256)
     except RuntimeError as e:
         # arquivo que não é mod e sumiu do servidor (404): não trava a atualização inteira
         if tolera_404 and "HTTP Error 404" in str(e):
@@ -124,7 +163,8 @@ def _url(base: str, pasta: str, path: str) -> str:
 
 # ---------------------------------------------------------------- launcher
 def _app_igual(dest: Path, f: dict) -> bool:
-    return dest.exists() and dest.stat().st_size == f["size"] and _sha1(dest) == f["sha1"]
+    return (dest.exists() and dest.stat().st_size == f["size"] and _sha1(dest) == f["sha1"]
+            and assinatura.sha256_arquivo(dest) == f["sha256"])
 
 
 def atualizar_app(url: str, root: Path) -> int:
@@ -141,7 +181,7 @@ def atualizar_app(url: str, root: Path) -> int:
     winsafe.apagar_pasta(stage)
     try:
         for f in pend:
-            _baixar(base + urllib.parse.quote(f["path"]), stage / f["path"], f["sha1"], tentativas=3)
+            _baixar(base + urllib.parse.quote(f["path"]), stage / f["path"], f["sha1"], tentativas=3, sha256=f["sha256"])
     except Exception:
         winsafe.apagar_pasta(stage)
         raise   # nada foi trocado: continua com a versão que já funciona
@@ -185,11 +225,10 @@ def app_pendente(url: str, root: Path) -> int:
     try:
         man = fetch(url, max_idade=30)
     except Exception:
-        return 0
+        return 0   # sem rede ou não verificado: não oferece atualização (quem aplica é atualizar_app, que também verifica)
     n = 0
     for f in man.get("app", []):
-        dest = root / f["path"]
-        if not (dest.exists() and dest.stat().st_size == f["size"] and _sha1(dest) == f["sha1"]):
+        if not _app_igual(root / f["path"], f):
             n += 1
     salvar_cache()
     return n
@@ -209,6 +248,8 @@ def _opt_key(path: str, optional_mods: dict):
 def quick_check(url: str, game: Path, optional: dict, optional_mods: dict) -> dict:
     try:
         man = fetch(url, max_idade=30)
+    except AtualizacaoNaoVerificada as e:
+        return {"ok": False, "missing": 0, "reason": assinatura.MSG_NAO_VERIFICADA, "nao_verificada": True}
     except Exception:
         return {"ok": False, "missing": 0, "reason": "sem conexão com o servidor de atualização"}
     falta = 0
@@ -255,7 +296,7 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
                 if dest.exists():
                     winsafe.substituir(dest, off)
                 if not off.exists():
-                    _baixar(_url(base, "modpack", p), off, f["sha1"])
+                    _baixar(_url(base, "modpack", p), off, f["sha1"], sha256=f["sha256"])
                 continue
             if off.exists():
                 winsafe.substituir(off, dest)
@@ -265,14 +306,14 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
                 continue
             if dest.exists() and _sha1(dest) == f["sha1"]:
                 continue
-            _baixar(_url(base, "modpack", p), dest, f["sha1"], tolera_404=not p.startswith("mods/"))
+            _baixar(_url(base, "modpack", p), dest, f["sha1"], tolera_404=not p.startswith("mods/"), sha256=f["sha256"])
             copied += 1
             continue
         if not dest.exists() or dest.stat().st_size != f["size"]:
-            _baixar(_url(base, "modpack", p), dest, f["sha1"], tolera_404=not p.startswith("mods/"))
+            _baixar(_url(base, "modpack", p), dest, f["sha1"], tolera_404=not p.startswith("mods/"), sha256=f["sha256"])
             copied += 1
         elif deep and _sha1(dest, cache=False) != f["sha1"]:
-            _baixar(_url(base, "modpack", p), dest, f["sha1"], tolera_404=not p.startswith("mods/"))
+            _baixar(_url(base, "modpack", p), dest, f["sha1"], tolera_404=not p.startswith("mods/"), sha256=f["sha256"])
             repaired += 1
     game.mkdir(parents=True, exist_ok=True)
     tmp_estado = estado.with_name(estado.name + ".tmp")

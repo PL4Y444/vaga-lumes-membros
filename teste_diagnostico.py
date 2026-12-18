@@ -48,7 +48,7 @@ def teste_sanitizador():
             "IPv6 2804:14d:5c80:1234::1a2b e fe80::1ff:fe23:4567:890a e 2001:0db8:85a3:0000:0000:8a2e:0370:7334",
             "MAC AA:BB:CC:11:22:33 e aa-bb-cc-11-22-33",
             "UUID 123e4567-e89b-12d3-a456-426614174000",
-            "token: abc123SECRETtoken e access_token=ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 e Authorization: Bearer abcdefghij.klmnop",
+            "token: abc123SECRETtoken e access_token=ghp" "_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 e Authorization: Bearer abcdefghij.klmnop",
             "java -cp x net.Main --accessToken eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0In0.sig --uuid 11112222333344445555666677778888 "
             "--username Joao --gameDir C:\\Users\\Pc\\.vagalumes --xuid 2535400000000000",
             "hex longo 0123456789abcdef0123456789abcdef e b64 QWxhZGRpbjpvcGVuIHNlc2FtZTEyMw== e senha=Mudar123",
@@ -334,6 +334,28 @@ api.set_diag(True, True)
 novo = api.apagar_meu_id()
 ok(novo["ok"] and api.cfg["install_id"] != iid and novo["id_antigo_curto"] == D.id_curto(iid), "apagar_meu_id gera novo ID")
 ok(api.cfg["install_id"] != iid, "ID antigo esquecido")
+import os
+# sem relay (report_url vazio): NADA é enviado, o relatório é salvo em relatorios/ com o mesmo texto da prévia
+api.cfg["relatorios_enviados"] = []
+api.cfg["report_url"] = ""
+ok(api._url_relatorio() == "", "sem report_url não há destino de envio")
+t4 = api.preparar_relatorio()
+r = api.enviar_relatorio("Descrição: o jogo trava ao abrir o menu\n\n" + t4, "o jogo trava ao abrir o menu")
+ok(r.get("ok") and r.get("sem_envio") is True and os.path.isfile(r.get("salvo", "")), "sem relay: salvo em arquivo (sem_envio): %%r" %% (r,))
+ok(re.search(r"relatorios[/\\\\]relatorio-\d{4}-\d\d-\d\d-\d{4}(-\d+)?\.txt$", r.get("salvo", "")), "nome relatorio-AAAA-MM-DD-HHMM.txt em <launcher>/relatorios")
+ok(open(r["salvo"], encoding="utf-8").read().endswith(t4), "arquivo salvo = texto da prévia")
+r2 = api.enviar_relatorio("Descrição: o jogo trava ao abrir o menu\n\n" + t4, "o jogo trava ao abrir o menu")
+ok(r2.get("ok") and r2["salvo"] != r["salvo"], "dois relatórios no mesmo minuto não se sobrescrevem")
+ok(api.abrir_pasta_relatorios is not None and os.path.isdir(os.path.dirname(r["salvo"])), "pasta de relatórios existe para abrir")
+# webhook do Discord em config antiga é apagado ao carregar; relay só https e host permitido
+api.cfg["report_url"] = "https://discord.com/api/web" + "hooks/123/abc"
+api._limpa_report_url()
+ok(api.cfg["report_url"] == "", "webhook do Discord no config.json é apagado")
+api.cfg["report_url"] = "https://exemplo.com/x"; api._limpa_report_url()
+ok(api.cfg["report_url"] == "", "host fora da lista é apagado")
+api.cfg["report_url"] = "https://relay.exemplo.workers.dev/r"; api._limpa_report_url()
+ok(api.cfg["report_url"] == "https://relay.exemplo.workers.dev/r" and api._url_relatorio().startswith("https://relay."), "relay https workers.dev aceito")
+api.cfg["report_url"] = ""
 ok(api.enviar_relatorio("x", "descricao longa o bastante") is not None, "enviar_relatorio mantém assinatura")
 print(json.dumps(res))
 '''
@@ -350,6 +372,7 @@ print(json.dumps(res))
         else:
             for c, m in json.loads(saida[-1]):
                 ok(c, m)
+        ok(len(_H.visto) == 1, "sem relay não houve nenhuma chamada de rede (só o envio ao servidor local de teste): %d" % len(_H.visto))
         # anexo do envio ok = descrição + texto exato mostrado
         if _H.visto:
             ct, body, _ = _H.visto[0]

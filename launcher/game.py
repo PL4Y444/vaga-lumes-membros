@@ -336,8 +336,8 @@ def build_command(game: Path, version: dict, java: str, cfg: dict) -> list[str]:
                 out.append(v)
         return out
 
-    from launcher.core import EDICAO
-    cmd = [java, f"-Dvagalumes.edicao={EDICAO}"]
+    # a propriedade só serve de marca para achar o processo do jogo (jogo_pids) e para o mod; não existe mais edição adm
+    cmd = [java, "-Dvagalumes.edicao=membro"]
     # memoria e flags do GC: perfil por faixa de RAM (launcher/otimiza.py). Qualquer falha cai no padrao antigo.
     try:
         from launcher import otimiza
@@ -370,24 +370,9 @@ PACKS = 'resourcePacks:["serilum_mod_translations","vanilla","fabric","mod_resou
 
 
 def aplicar_packs(game: Path) -> None:
-    """Membro: pacotes sempre os do modpack. Adm: só na primeira vez (depois escolhe à vontade)."""
-    from launcher.core import EDICAO
+    """Pacotes de recursos: sempre os do modpack (não há mais edição com pacotes livres)."""
     op = game / "options.txt"
     linhas = op.read_text(encoding="utf-8").splitlines() if op.exists() else []
-    if EDICAO == "adm" and any(l.startswith("resourcePacks:") for l in linhas):
-        # adm escolhe os pacotes, mas o de ajustes do Vaga-Lumes vai sempre
-        extra = ['"file/VagaLumes-Ajustes.zip"', '"file/VagaLumes-Mesa.zip"']
-        def _ajusta(l):
-            if not l.startswith("resourcePacks:"):
-                return l
-            for aj in extra:
-                if aj not in l:
-                    l = l[:-1] + ("," if l.rstrip().endswith('"]') else "") + aj + "]"
-            return l
-        novas = [_ajusta(l) for l in linhas]
-        if novas != linhas:
-            op.write_text("\n".join(novas) + "\n", encoding="utf-8")
-        return
     linhas = [l for l in linhas if not l.startswith(("resourcePacks:", "incompatibleResourcePacks:"))]
     linhas += [PACKS, "incompatibleResourcePacks:[]"]
     op.write_text("\n".join(linhas) + "\n", encoding="utf-8")

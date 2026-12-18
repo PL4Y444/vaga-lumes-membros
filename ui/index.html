@@ -980,7 +980,13 @@ $('rel-enviar').onclick = async () => {
   const corpo = 'Descrição: ' + desc + '\n\n' + $('rel-texto').textContent;
   let r;
   try { r = await api().enviar_relatorio(corpo, desc); } catch (e) { r = { ok: false, motivo: 'Não deu pra enviar.' }; }
-  $('rel-msg').textContent = r.ok ? 'Relatório enviado. Obrigado!' : (r.motivo || 'Falhou ao enviar.');
+  if (r.ok && r.sem_envio) {
+    $('rel-msg').textContent = 'Relatório salvo em ' + r.salvo + '. Envie este arquivo ao dono.';
+    const ab = document.createElement('button'); ab.type = 'button'; ab.className = 'btn sec'; ab.textContent = 'Abrir pasta';
+    ab.onclick = () => api().abrir_pasta_relatorios(); $('rel-msg').appendChild(document.createElement('br')); $('rel-msg').appendChild(ab);
+  } else {
+    $('rel-msg').textContent = r.ok ? 'Relatório enviado. Obrigado!' : (r.motivo || 'Falhou ao enviar.');
+  }
   window._relEnviando = false; relAtualizaBotao();
 };
 

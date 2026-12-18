@@ -792,12 +792,35 @@ def _multipart(campos: dict, arquivo: tuple) -> "tuple[bytes, str]":
     return b"".join(partes), f"multipart/form-data; boundary={lim}"
 
 
+# Destino do relatório: só um relay HTTPS do dono (ex.: Cloudflare Worker), NUNCA um webhook do Discord no cliente.
+HOSTS_RELAY_CONFIG = (".workers.dev",)   # host permitido quando o endereço vem do config.json (editável pelo usuário)
+
+
+def url_relay_valida(url: str, _config: bool = False) -> "tuple[bool, str]":
+    """(ok, motivo). Exige https, sem usuário/senha, que não seja Discord/webhook. Vindo do config.json o host precisa estar
+    em HOSTS_RELAY_CONFIG; vindo do manifesto ASSINADO qualquer host https serve (a assinatura já é a confiança)."""
+    try:
+        p = urllib.parse.urlsplit(str(url or "").strip())
+        host = (p.hostname or "").lower()
+    except ValueError:
+        return False, "endereço inválido"
+    if p.scheme != "https" or not host or p.username or p.password:
+        return False, "precisa ser https"
+    if "discord" in host or "/webhooks/" in p.path.lower():
+        return False, "webhook do Discord não é aceito no cliente"
+    if _config and not host.endswith(HOSTS_RELAY_CONFIG):
+        return False, "host não permitido"
+    return True, ""
+
+
 def enviar_webhook(url: str, conteudo: str, nome_arquivo: str, anexo: bytes, timeout: float = 20.0,
-                   _teste_http_local: bool = False) -> dict:
+                   _teste_http_local: bool = False, extra_headers: dict = None) -> dict:
     """Envia `conteudo` (curto) + anexo. Nunca imprime/loga a URL. Retorna {ok, motivo, status}."""
     try:
         p = urllib.parse.urlsplit(url)
         local = p.hostname in ("127.0.0.1", "localhost")
+        if "discord" in (p.hostname or "").lower():
+            return {"ok": False, "motivo": "O launcher não envia direto ao Discord; use um relay.", "status": 0}
         if not (p.scheme == "https" or (_teste_http_local and p.scheme == "http" and local)):
             return {"ok": False, "motivo": "Destino do relatório precisa ser HTTPS.", "status": 0}
         nome_arquivo = re.sub(r"[^A-Za-z0-9._-]", "_", nome_arquivo)[:60] or "relatorio.txt"
@@ -812,7 +835,7 @@ def enviar_webhook(url: str, conteudo: str, nome_arquivo: str, anexo: bytes, tim
             handlers = [urllib.request.ProxyHandler({})]
         op = urllib.request.build_opener(_SemRedirect(), *handlers)
         req = urllib.request.Request(url, data=corpo, method="POST",
-                                     headers={"Content-Type": ctype, "User-Agent": "VagaLumes-Launcher"})
+                                     headers={"Content-Type": ctype, "User-Agent": "VagaLumes-Launcher", **(extra_headers or {})})
         with op.open(req, timeout=timeout) as r:
             ok = 200 <= r.status < 300
             return {"ok": ok, "status": r.status, "motivo": "" if ok else f"Resposta inesperada ({r.status})."}

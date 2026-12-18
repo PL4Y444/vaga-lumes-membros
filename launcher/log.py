@@ -60,12 +60,22 @@ def _sha1_arq(p: Path) -> str:
     return h.hexdigest()
 
 
+def _hashes_arq(p: Path) -> tuple:
+    """(sha1, sha256) numa leitura só."""
+    h1, h2 = hashlib.sha1(), hashlib.sha256()
+    with open(p, "rb") as f:
+        for c in iter(lambda: f.read(1 << 18), b""):
+            h1.update(c)
+            h2.update(c)
+    return h1.hexdigest(), h2.hexdigest()
+
+
 def _prepara_rede() -> None:
     from launcher import winsafe
     winsafe.preparar_rede()
 
 
-def baixar(url: str, dest: Path, headers: dict, timeout: float = 60, sha1: str = "", tentativas: int = 5) -> None:
+def baixar(url: str, dest: Path, headers: dict, timeout: float = 60, sha1: str = "", tentativas: int = 5, sha256: str = "") -> None:
     """Baixa url -> dest. Tenta de novo (espera 2,4,8,16 s), retoma o .part com Range, confere sha1 se vier.
     404/401 não repetem. Em falha final, a mensagem leva tipo da exceção + URL."""
     global ultima_falha
@@ -91,7 +101,10 @@ def baixar(url: str, dest: Path, headers: dict, timeout: float = 60, sha1: str =
                 modo = "ab" if (ja and getattr(r, "status", 200) == 206) else "wb"
                 with open(tmp, modo) as f:
                     shutil.copyfileobj(r, f)
-            recebido = _sha1_arq(tmp) if sha1 else ""
+            recebido, recebido256 = _hashes_arq(tmp) if (sha1 or sha256) else ("", "")
+            if sha256 and recebido256 != sha256:
+                tmp.unlink(missing_ok=True)
+                raise RuntimeError("sha256 diferente (arquivo corrompido ou alterado no servidor)")
             if sha1 and recebido != sha1:
                 falha_info.update({"sha1_esperado": sha1, "sha1_recebido": recebido})
                 tmp.unlink(missing_ok=True)    # corrompido: recomeça do zero
@@ -102,7 +115,7 @@ def baixar(url: str, dest: Path, headers: dict, timeout: float = 60, sha1: str =
         except Exception as e:
             ultimo = e
             ultima_falha = f"{type(e).__name__}: {e} | {url}"[:300]
-            if not (isinstance(e, RuntimeError) and "sha1" in str(e)):
+            if not (isinstance(e, RuntimeError) and ("sha1" in str(e) or "sha256" in str(e))):
                 falha_info.pop("sha1_esperado", None)
                 falha_info.pop("sha1_recebido", None)
             falha_info.update({"tipo": type(e).__name__, "url": url, "http": getattr(e, "code", None)})

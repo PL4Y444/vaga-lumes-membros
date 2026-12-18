@@ -4,3 +4,13 @@ backups/
 *.part
 assets/fundo-v1.png
 assets/cena.jpg
+# segurança: nunca publicar
+relatorios/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+.vl-serie
+vagalumes-ed25519*
+CHAVES-LEIA-ME.md

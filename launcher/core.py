@@ -7,15 +7,12 @@ from pathlib import Path
 APP_NAME = "Vaga-Lumes"
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config.json"
-# edição: "adm" (repo privado, com Um Jogador e pacotes livres) ou "membro" (repo público)
-_ed = ROOT / "edicao.txt"
-EDICAO = _ed.read_text(encoding="utf-8").strip() if _ed.exists() else "membro"
-REPO = "vaga-lumes-membros"   # as duas edições baixam do repo público (sem token)
+REPO = "vaga-lumes-membros"   # repositório público de onde o launcher baixa (sem token); só vale com manifesto assinado
 DEFAULT_CONFIG = {
     "manifest_url": f"https://raw.githubusercontent.com/PL4Y444/{REPO}/main/manifest.json",
     "server_host": "jensen-scribble.tun.ply.gg",   # endereço público (playit)
     "server_port": 7788,
-    "github_token": "",            # token de leitura do repo privado
+    "github_token": "",            # (legado, não usado: o repositório é público)
     "game_dir": str(Path.home() / ".vaga-lumes"),
     "ram_gb": 4,
 }

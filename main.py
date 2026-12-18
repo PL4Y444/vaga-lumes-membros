@@ -23,8 +23,8 @@ def _versao_boot() -> str:
 
 
 def _curar_pelo_manifesto() -> int:
-    """Só biblioteca padrão (funciona mesmo com o resto do launcher quebrado): baixa do manifesto
-    os arquivos do app que diferem. Retorna quantos trocou (0 = nada novo ou sem rede)."""
+    """Só biblioteca padrão (funciona mesmo com o resto do launcher quebrado): baixa do manifesto ASSINADO
+    os arquivos do app que diferem. Sem assinatura válida não aplica nada. Retorna quantos trocou (0 = nada novo ou sem rede)."""
     import hashlib, urllib.parse, urllib.request
     url = "https://raw.githubusercontent.com/PL4Y444/vaga-lumes-membros/main/manifest.json"
     try:
@@ -37,20 +37,28 @@ def _curar_pelo_manifesto() -> int:
     def ler(u):
         with urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=15) as r:
             return r.read()
-    man = json.loads(ler(url).decode("utf-8"))
+    try:   # o verificador é um módulo do próprio launcher: se ele mesmo estiver quebrado, não há como confiar em nada
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("vl_assinatura", str(ROOT / "launcher" / "assinatura.py"))
+        ass = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ass)
+    except Exception:
+        raise RuntimeError("Atualização não verificada; não foi aplicada. (verificador indisponível)")
+    man = ass.verificar_manifesto(ler(url), ler(url + ".sig"))
     base = url.rsplit("/", 1)[0] + "/"
     pend = []   # (destino, bytes): primeiro baixa e confere TUDO; só depois grava (main.py por último)
     for f in man.get("app", []):
         dest = ROOT / f["path"]
         try:
-            if dest.exists() and hashlib.sha1(dest.read_bytes()).hexdigest() == f["sha1"]:
+            d0 = dest.read_bytes() if dest.exists() else None
+            if d0 is not None and hashlib.sha1(d0).hexdigest() == f["sha1"] and hashlib.sha256(d0).hexdigest() == f["sha256"]:
                 continue
         except OSError:
             pass
         u = base + urllib.parse.quote(f["path"])
         dado = ler(u)
-        if hashlib.sha1(dado).hexdigest() != f["sha1"]:
-            raise RuntimeError("sha1 diferente em " + f["path"] + " (cache do GitHub, até 5 min: tente de novo depois)")
+        if hashlib.sha1(dado).hexdigest() != f["sha1"] or hashlib.sha256(dado).hexdigest() != f["sha256"]:
+            raise RuntimeError("hash diferente em " + f["path"] + " (cache do GitHub, até 5 min: tente de novo depois)")
         pend.append((dest, dado))
     pend.sort(key=lambda x: x[0].name == "main.py" and x[0].parent == ROOT)
     for dest, dado in pend:
@@ -65,6 +73,8 @@ def _curar_pelo_manifesto() -> int:
                 if i == 5:
                     raise
                 time.sleep(0.5 * (i + 1))
+    if man.get("serie", 0) > ass.ler_serie():
+        ass.gravar_serie(man["serie"])
     return len(pend)
 
 
@@ -84,11 +94,7 @@ def _falha_de_inicio(tb: str) -> None:
                 os._exit(0)
         except Exception:
             extra = "autocura falhou: " + traceback.format_exc().strip().splitlines()[-1]
-    try:
-        ed = (ROOT / "edicao.txt").read_text(encoding="utf-8").strip()
-    except Exception:
-        ed = "?"
-    txt = (f"Vaga-Lumes launcher {_versao_boot()} ({ed})\n{time.strftime('%Y-%m-%d %H:%M:%S')}\n"
+    txt = (f"Vaga-Lumes launcher {_versao_boot()}\n{time.strftime('%Y-%m-%d %H:%M:%S')}\n"
            f"{platform.platform()} | Python {platform.python_version()} | pasta {ROOT}\n{extra}\n\n{tb}")
     try:
         (ROOT / "erro.txt").write_text(txt, encoding="utf-8")
@@ -135,7 +141,7 @@ DEFAULTS = {
     "width": 1920,
     "height": 1080,
     "fullscreen": False,
-    "report_url": "https://discord.com/api/webhooks/1582512194174722170/lYB9ZXGFkoqkoyheI3tQR57KkMo4NxXbpWKPyOD2eVPl1rizmj6h65J4KpkDVmyHYy_Y",              # destino do relatório (webhook que só recebe). Vazio = envio desligado
+    "report_url": "",              # relay HTTPS do dono (nunca um webhook do Discord). Vazio = não envia: salva o relatório em relatorios/
     "relatorios_enviados": [],     # horários dos últimos envios (limite de relatórios)
     "termo_aceito": "",            # preenchido quando o jogador digita "li e aceito" no termo
     "install_id": "",              # uuid4 aleatório (nunca derivado de hardware); criado só ao preparar um relatório
@@ -190,7 +196,7 @@ def mensagem_amigavel(e: Exception) -> str:
             base = "Arquivo não encontrado no servidor de downloads (provável atualização em andamento). Tente de novo em alguns minutos."
         elif "http error 429" in t or "http error 403" in t:
             base = "O servidor de downloads limitou o acesso por um momento. Espere uns minutos e tente de novo."
-        elif "sha1 diferente" in t:
+        elif "sha1 diferente" in t or "sha256 diferente" in t or "hash diferente" in t:
             base = "Um arquivo baixou corrompido. Tente de novo; se repetir, o antivírus/proxy pode estar alterando downloads."
         else:
             base = "Problema de internet ao baixar os arquivos. Confira a conexão e tente de novo."
@@ -299,10 +305,22 @@ class Api:
                 self.cfg["ram_min_gb"] = min(self.cfg.get("ram_min_gb", 2), self.cfg["ram_gb"])
         except Exception:
             pass
+        self._limpa_report_url()
         self.tela_cheia = bool(self.cfg.get("fullscreen"))
         remoto.set_token(self.cfg.get("github_token", ""))
         vlog.init(self.cfg.get("game_dir") or "")
         self._passo = ""
+
+    def _limpa_report_url(self) -> None:
+        """config.json de versões antigas guardava um webhook do Discord (segredo exposto): apaga na hora.
+        Só endereço HTTPS de relay permitido (diagnostico.url_relay_valida) pode ficar."""
+        atual = str(self.cfg.get("report_url") or "").strip()
+        if atual and not (diagnostico is not None and diagnostico.url_relay_valida(atual, _config=True)[0]):
+            self.cfg["report_url"] = ""
+            try:
+                self._save()
+            except Exception:
+                pass
 
     # ------------------------------------------------------------ util
     def _js(self, code: str) -> None:
@@ -332,7 +350,14 @@ class Api:
     def _sync(self, progress, deep=False) -> dict:
         source, game = self._paths()
         if self._remoto():
-            return remoto.sync(self.cfg["manifest_url"], game, self.cfg["optional"], files.OPTIONAL_MODS, progress, deep)
+            try:
+                return remoto.sync(self.cfg["manifest_url"], game, self.cfg["optional"], files.OPTIONAL_MODS, progress, deep)
+            except remoto.AtualizacaoNaoVerificada as e:
+                vlog.log(f"atualização do modpack NÃO verificada: {e}")
+                if not (game / remoto.ESTADO).exists():   # nada instalado ainda: não há versão boa para usar
+                    raise
+                progress(100, remoto.assinatura.MSG_NAO_VERIFICADA + " Usando a versão instalada.", "run")
+                return {"copied": 0, "repaired": 0, "total": 0, "nao_verificada": True}
         return files.sync(source, game, self.cfg["optional"], progress, deep=deep)
 
     def _aviso_reiniciar(self, r: dict, game: Path) -> None:
@@ -359,7 +384,7 @@ class Api:
             f"Memória: {files.total_ram_gb()} GB",
             "Java: 21 próprio do launcher",
             f"Versão do Python: {platform.python_version()}",
-            f"Launcher: {versao_launcher()} ({core.EDICAO})",
+            f"Launcher: {versao_launcher()}",
             f"Último passo: {getattr(self, '_passo', '') or '(nenhum)'}",
         ]
         game_cfg = Path(str(self.cfg.get("game_dir") or ""))
@@ -371,7 +396,7 @@ class Api:
                 iid, mudou = diagnostico.garantir_install_id(self.cfg)
                 if mudou:
                     self._save()
-                ctx = {"cfg": self.cfg, "game": game_cfg, "root": ROOT, "launcher": f"{versao_launcher()} ({core.EDICAO})",
+                ctx = {"cfg": self.cfg, "game": game_cfg, "root": ROOT, "launcher": f"{versao_launcher()}",
                        "id_curto": diagnostico.id_curto(iid), "falha": dict(vlog.falha_info)}
                 linhas_extra = diagnostico.linhas_diagnostico(diagnostico.coletar(ctx), ctx)
             except Exception:
@@ -444,16 +469,55 @@ class Api:
             return False
         return self._termo_versao() == "v2" or not DIAG_EXIGE_V2
 
+    def _url_relatorio(self) -> str:
+        """Relay HTTPS para o relatório: config (host permitido) ou o endereço que vem no manifesto ASSINADO.
+        Vazio = não envia nada (o relatório é só salvo em arquivo). Nunca webhook do Discord."""
+        if diagnostico is None:
+            return ""
+        cfg_url = str(self.cfg.get("report_url") or "").strip()
+        if cfg_url and diagnostico.url_relay_valida(cfg_url, _config=True)[0]:
+            return cfg_url
+        try:   # só usa manifesto JÁ verificado nesta sessão (sem rede no clique); qualquer falha = sem relay
+            man = remoto.ULTIMO_VERIFICADO.get(self.cfg.get("manifest_url") or "") or {}
+            u = str(man.get("relatorio_url") or "").strip()
+            if u and diagnostico.url_relay_valida(u)[0]:
+                return u
+        except Exception:
+            pass
+        return ""
+
     def enviar_relatorio(self, texto: str, descricao: str = "") -> dict:
-        """Envia SÓ quando a pessoa clicou em enviar e viu o texto. Destino vem da config. Anexo .txt + resumo curto."""
-        # sempre a URL atual do código (config salva em PCs antigos pode ter URL de webhook apagado)
-        url = (DEFAULTS.get("report_url") or "").strip()
-        if not url or diagnostico is None:
-            return {"ok": False, "motivo": "Envio de relatório ainda não está configurado."}
-        return self._enviar_para(url, texto, descricao)
+        """Só age quando a pessoa clicou e viu o texto. Com relay configurado envia o anexo .txt + resumo curto;
+        SEM relay não envia nada: salva o mesmo texto em relatorios/ e a pessoa manda o arquivo ao dono."""
+        if diagnostico is None:
+            return {"ok": False, "motivo": "O envio de relatório não está disponível."}
+        return self._enviar_para(self._url_relatorio(), texto, descricao)
+
+    def _pasta_relatorios(self) -> Path:
+        return ROOT / "relatorios"
+
+    def _salvar_relatorio(self, conteudo: str) -> Path:
+        pasta = self._pasta_relatorios()
+        pasta.mkdir(parents=True, exist_ok=True)
+        base = "relatorio-" + time.strftime("%Y-%m-%d-%H%M")
+        alvo, n = pasta / (base + ".txt"), 1
+        while alvo.exists():
+            n += 1
+            alvo = pasta / f"{base}-{n}.txt"
+        alvo.write_text(conteudo, encoding="utf-8")
+        return alvo
+
+    def abrir_pasta_relatorios(self) -> dict:
+        pasta = self._pasta_relatorios()
+        pasta.mkdir(parents=True, exist_ok=True)
+        if core.platform.system() == "Windows":
+            os.startfile(str(pasta))
+            return {"ok": True}
+        subprocess.Popen({"Darwin": ["open"]}.get(core.platform.system(), ["xdg-open"]) + [str(pasta)])
+        return {"ok": True}
 
     def _enviar_para(self, url: str, texto: str, descricao: str = "", _teste_http_local: bool = False) -> dict:
-        if not self.cfg.get("diagnostico_enviar", True):
+        if url and not self.cfg.get("diagnostico_enviar", True):
             return {"ok": False, "motivo": "O envio de relatórios está desligado nas suas configurações de privacidade."}
         # descrição obrigatória: validada aqui (o JS é só atalho de UX)
         desc = (descricao or "").strip()
@@ -478,13 +542,20 @@ class Api:
         desc_txt = diagnostico.limpa(cab if cab else "Descrição: " + desc, min_nome=4)[: diagnostico.DESC_MAX + 20]
         anexo_txt = diagnostico.truncar_bytes(desc_txt + "\n\n" + prev, diagnostico.LIMITE_BYTES + 8192)
         h = diagnostico.sha256_texto(prev)
+        if not url:   # sem relay: nada sai deste PC. Grava o mesmo texto que a pessoa viu.
+            try:
+                alvo = self._salvar_relatorio(anexo_txt)
+            except OSError as e:
+                return {"ok": False, "motivo": f"Não consegui salvar o relatório ({type(e).__name__})."}
+            return {"ok": True, "sem_envio": True, "salvo": str(alvo), "sha256": h[:12], "bytes": len(anexo_txt.encode("utf-8"))}
         iid = str(self.cfg.get("install_id") or "")
         causa = getattr(self, "_causa", "") or vlog.ultima_falha
         import platform
-        resumo = diagnostico.resumo_content(f"{versao_launcher()} ({core.EDICAO})", f"{platform.system()} {platform.release()}",
+        resumo = diagnostico.resumo_content(f"{versao_launcher()}", f"{platform.system()} {platform.release()}",
                                             causa, h[:10])
         nome = f"relatorio-{diagnostico.id_curto(iid) if iid and self._diag_extra_ativo() else 'anon'}.txt"
-        r = diagnostico.enviar_webhook(url, resumo, nome, anexo_txt.encode("utf-8"), _teste_http_local=_teste_http_local)
+        r = diagnostico.enviar_webhook(url, resumo, nome, anexo_txt.encode("utf-8"), _teste_http_local=_teste_http_local,
+                                       extra_headers={"X-VL-Cliente": "VagaLumes", "X-VL-Versao": str(versao_launcher())[:40]})
         if r.get("ok"):
             self.cfg["relatorios_enviados"] = diagnostico.registrar_envio(enviados, agora)
             self._save()
@@ -554,7 +625,7 @@ class Api:
         if url:
             try:
                 remoto.set_token(self.cfg.get("github_token", ""))
-                n = remoto.fetch(url.rsplit("/", 1)[0] + "/noticias.json", timeout=8, max_idade=300)
+                n = remoto.fetch_json(url.rsplit("/", 1)[0] + "/noticias.json", timeout=8, max_idade=300)
                 try:
                     (ROOT / "noticias.json").write_text(json.dumps(n, ensure_ascii=False), encoding="utf-8")
                 except OSError:
@@ -1063,7 +1134,7 @@ def main():
             vlog.exc("WebView2 falhou")
     api = Api()
     import platform
-    vlog.log(f"Launcher {versao_launcher()} ({core.EDICAO}) | {platform.platform()} | Python {platform.python_version()} | RAM {files.total_ram_gb()} GB | game_dir={api.cfg.get('game_dir')}")
+    vlog.log(f"Launcher {versao_launcher()} | {platform.platform()} | Python {platform.python_version()} | RAM {files.total_ram_gb()} GB | game_dir={api.cfg.get('game_dir')}")
     api.window = webview.create_window(
         "Vaga-Lumes",
         url=pagina(),
