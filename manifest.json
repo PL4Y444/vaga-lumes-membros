@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-18 16:19",
- "serie": 1797621559,
+ "versao": "2026-12-18 16:46",
+ "serie": 1797623201,
  "app": [
   {
    "path": "requirements.txt",
@@ -172,15 +172,15 @@
   },
   {
    "path": "ui/index.html",
-   "sha1": "ea8386368833fcf6da63b0b3d5ec89745840a7b6",
-   "sha256": "96285b741ed94dda73211d52f6f74277e96affd10e59df7002f04e3d9d92536c",
-   "size": 170895
+   "sha1": "6ba54c5aa1522089ddccdf9ce25e4fd205c9d22c",
+   "sha256": "e2d889826e915f3d55ca8e32dbbfc94fda2566978c09a72ca1ce05423a52f5c0",
+   "size": 172470
   },
   {
    "path": "main.py",
-   "sha1": "d932147e888eb6552a28f0a57f5993bb4f0e4da5",
-   "sha256": "350cf052695c9ce8b0ac42cec17e08057c75a37daf499668e9e6ee25ea2611a2",
-   "size": 57704
+   "sha1": "f5a279989efad94f7ee1cdb64e33c49271715b86",
+   "sha256": "902d66c8c4639351332a84d51399aad17a37f12e3d82e43955599adee385a53a",
+   "size": 59293
   }
  ],
  "modpack": [
@@ -2482,5 +2482,9 @@
    "sha256": "da0929b38f5fd99befaaa8cd141cbf60e1fad05b92d916d0eeeee7c79f86c0fd",
    "size": 3857333
   }
- ]
+ ],
+ "manutencao": {
+  "ativo": true,
+  "mensagem": "Estamos em atualização. Volte em breve!"
+ }
 }

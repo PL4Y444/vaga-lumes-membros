@@ -88,3 +88,12 @@ adm-admin desbloquear <usuario|IP>    # tira bloqueio por tentativas
 
 ## Ver a tela de login sem deploy (demo local, só no staging ~/vaga-lumes-adm)
 `~/vaga-lumes-adm/demo-login.sh` sobe o backend em 127.0.0.1 com banco/chaves temporários em /tmp, cria o usuário `demo` com senha aleatória (aparece no terminal), 2FA desligado, e abre a janela real do launcher ADM (800x612, fixa). Ao fechar, apaga o temporário. Sem janela: `preview/login.html` (stub) e `preview/prints.sh` (capturas). A tela é gerada por `ferramentas-adm/gerar-tela.py` (modelo + fontes/cenário em base64); `adm/tela.py` não se edita à mão.
+
+## 7) O que ficou rodando NESTE PC (deploy 18/12)
+- `vagalumes-adm.service` (systemd --user): backend em 127.0.0.1:8787, reinicia sozinho; banco em `~/.vaga-lumes-adm-dados` (700), segredos em `~/.vaga-lumes-chaves` (600). `loginctl enable-linger` ligado: sobe no boot mesmo sem login.
+- `vagalumes-adm-tunel.service`: `cloudflared` quick tunnel (sem conta) + `~/vaga-lumes-ferramentas/adm-tunel.py`, que espera o túnel registrar e o DNS resolver e então publica `adm-endpoint.json` (URL atual assinada com a chave de respostas do backend, Ed25519) no repo público `vaga-lumes-membros` (só URL + assinatura).
+- Status/logs: `systemctl --user status vagalumes-adm vagalumes-adm-tunel`, `journalctl --user -u vagalumes-adm-tunel -f`, `adm-admin status|log -n 50|listar`. URL atual: `cat ~/.vaga-lumes-adm-dados/tunel-url.txt`.
+- Contas: `adm-admin criar NOME --digitar` (senha min. 12, sem eco) ou sem a flag para gerar. Trocar senha: `adm-admin trocar-senha NOME [--gerar]`. Revogar: ver seção 6.
+- Descoberta: o cliente lê o `adm-endpoint.json` (confere a assinatura com a chave pública embutida) e usa a URL do arquivo; se falhar, usa a URL embutida (fallback). Empacotar com `--descoberta https://raw.githubusercontent.com/PL4Y444/vaga-lumes-membros/main/adm-endpoint.json`.
+- LIMITAÇÃO do endereço temporário: toda vez que o túnel reinicia (reboot, queda longa), a URL muda; o DNS novo leva ~3-5 min e o cache do raw.githubusercontent até ~5 min. Nesse intervalo o login falha ("Não foi possível iniciar"); a URL embutida no cliente só vale até o primeiro reinício. Solução definitiva: túnel nomeado com domínio (seção 3). Ver `journalctl` se o login não voltar em ~10 min.
+- O cliente pronto fica em `~/vaga-lumes-adm-dist` (não publicar release; entregar em privado, ex.: zip por mensagem direta). Requer Python + `pip install pywebview`.

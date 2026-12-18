@@ -249,6 +249,11 @@ input[type=range]{width:100%;accent-color:#ffb84d}
 .caixa.peq .acoes{justify-content:center}
 .btn.ouro{background:#ffb84d;color:#2b1205;box-shadow:inset 0 3px 0 #ffe29a,inset 0 -4px 0 #c9701f}
 .btn.ouro:hover:not(:disabled){background:#ffc566}
+#manutencao{z-index:70;background:rgba(6,4,15,.97)}
+.caixa.man svg{display:block;margin:0 auto 14px;animation:pulse 2.6s ease-in-out infinite}
+.caixa.man h2{font-size:20px}
+.caixa.man p{font-size:16px;color:#f4efff}
+.caixa.man .peq-txt{font-size:12px;color:#9a90c4;margin-top:14px}
 #termo-erro{color:#ffb3c0;min-height:1.3em;margin:6px 0 4px;font-size:13px}
 #toast{display:none;position:absolute;left:50%;bottom:124px;transform:translateX(-50%);z-index:60;padding:12px 20px;background:#1f1844;box-shadow:inset 0 0 0 2px #43358a;font-size:14px;color:#f4efff;max-width:700px;text-align:center}
 #toast.vis{display:block}
@@ -396,6 +401,15 @@ input[type=range]{width:100%;accent-color:#ffb84d}
     </div>
   </div>
 
+  <div id="manutencao" class="modal" role="alertdialog" aria-modal="true" aria-labelledby="man-t">
+    <div class="caixa peq man">
+      <svg width="56" height="56" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffb84d" d="M5 0h2v1H5zM4 1h1v1H4zM7 1h1v1H7zM3 2h6v1H3zM3 3h1v4H3zM8 3h1v4H8zM3 7h6v1H3zM4 8h4v1H4z"/><path fill="#ffb84d" d="M4 3h4v4H4z"/><path fill="#fff1c1" d="M5 4h2v2H5z"/></svg>
+      <h2 id="man-t">Em manutenção</h2>
+      <p id="man-msg">Estamos em atualização. Volte em breve!</p>
+      <p class="peq-txt">O jogo está indisponível por enquanto. Pode fechar o launcher.</p>
+    </div>
+  </div>
+
   <div id="termo" class="modal" role="dialog" aria-modal="true" aria-labelledby="termo-t">
     <div class="caixa">
       <h2 id="termo-t">Termo de uso do launcher Vaga-Lumes</h2>
@@ -471,18 +485,27 @@ async function recarregar() {
   if (!S.cfg.termo_aceito) mostrarTermo();
   carregarNoticias();
   api().server_status().then(r => { S.server = r; renderServidor(); });
+  api().get_manutencao().then(aplicaManutencao).catch(() => {});
   api().check_state().then(r => {
     S.check = r.check; S.optional = r.optional; S.appUpdate = r.app_update; renderCheck(); renderBotao();
     if (abaAtual === 'config' && abaCfg === 'modpack') renderConfig();
     tentarLiberar(false);
   });
 }
+// modo manutenção (campo assinado no manifesto): tela de aviso por cima de tudo e botões desligados; sem rede = nada muda
+let emManutencao = false;
+function aplicaManutencao(m) {
+  emManutencao = !!(m && m.ativo);
+  if (emManutencao) $('man-msg').textContent = String(m.mensagem || 'Estamos em atualização. Volte em breve!');
+  $('manutencao').classList.toggle('vis', emManutencao);
+  atualizaJogar();
+}
 /* splash: some só com 5 s passados E S.check carregado; trava de segurança em 15 s */
 const SPLASH_MIN = 5000, SPLASH_MAX = 15000;
 const T_INICIO = Date.now();
 let liberado = false;
 function atualizaJogar() {
-  $('jogar').disabled = !liberado || ocupado || !!(ultimoProg && ultimoProg[2] === 'run');
+  $('jogar').disabled = emManutencao || !liberado || ocupado || !!(ultimoProg && ultimoProg[2] === 'run');
 }
 function tentarLiberar(forcar) {
   if (liberado) return;
@@ -892,12 +915,13 @@ $('c-sim').onclick = async () => {
   avisoReiniciar(false); ocupado = true; atualizaJogar();
   try {
     const r = await api().reiniciar_jogo();
+    if (r.manutencao) { ocupado = false; aplicaManutencao({ativo: true, mensagem: r.msg}); setProgress(0, '', 'aviso'); return; }
     if (!r.ok) { ocupado = false; toast(r.msg); }
   } catch (e) { ocupado = false; setProgress(100, 'Erro: não consegui falar com o launcher. Feche e abra de novo.', 'erro'); }
 };
 function atualizou() { S.appUpdate = 0; S.check = { ok: true, missing: 0 }; renderCheck(); renderBotao(); }
 async function acaoJogar() {
-  if (!liberado || ocupado) return;
+  if (!liberado || ocupado || emManutencao) return;
   ocupado = true; atualizaJogar();
   try {
     let r;

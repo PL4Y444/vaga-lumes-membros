@@ -845,7 +845,33 @@ class Api:
         return self.tela_cheia
 
     # ------------------------------------------------------------ verificar / jogar
+    # ------------------------------------------------------------ modo manutenção
+    MSG_MANUTENCAO = "Estamos em atualização. Volte em breve!"
+
+    def _manutencao_info(self, max_idade: float = 0) -> dict:
+        """Modo manutenção = campo `manutencao` do manifesto ASSINADO (remoto.fetch só devolve manifesto com assinatura boa;
+        sem assinatura válida o campo nunca é visto). Fail-safe: qualquer falha (sem rede, sem assinatura, erro) = NÃO está em manutenção.
+        Não vale para o launcher ADM (carregado do pacote como `vl_main`, fluxo próprio via login), nem para cópia git/dono (usa pasta local)."""
+        try:
+            if __name__ == "vl_main" or (ROOT / ".git").exists() or not self._remoto():
+                return {"ativo": False}
+            man = remoto.fetch(self.cfg["manifest_url"], timeout=8, max_idade=max_idade)
+            m = man.get("manutencao")
+            if isinstance(m, dict) and m.get("ativo") is True:
+                msg = m.get("mensagem")
+                return {"ativo": True, "mensagem": (msg.strip()[:300] if isinstance(msg, str) and msg.strip() else self.MSG_MANUTENCAO)}
+        except Exception:
+            pass
+        return {"ativo": False}
+
+    def get_manutencao(self) -> dict:
+        """Para a tela: {ativo, mensagem}."""
+        return self._manutencao_info(max_idade=60)
+
     def _run(self, job) -> dict:
+        man = self._manutencao_info(max_idade=300)   # barra instalar/atualizar/verificar/jogar (não baixa nada, não abre o jogo)
+        if man["ativo"]:
+            return {"ok": False, "msg": man["mensagem"], "manutencao": True}
         with self._trava:   # teste e marca juntos: dois cliques seguidos não abrem duas tarefas
             if self.busy:
                 return {"ok": False, "msg": "Já tem uma tarefa em andamento."}

@@ -1,5 +1,12 @@
 [
  {
+  "data": "18/12/2026 16:47",
+  "titulo": "Atualização 18/12",
+  "itens": [
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "18/12/2026 15:50",
   "titulo": "Atualização 18/12",
   "itens": [
@@ -146,14 +153,6 @@
   "titulo": "Atualização 17/12",
   "itens": [
    "Nome dos NPCs com tamanho corrigido",
-   "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "17/12/2026 12:27",
-  "titulo": "Atualização 17/12",
-  "itens": [
-   "Balões de fala, chat sobre a cabeça e sons novos dos NPCs",
    "Mods atualizados: 1"
   ]
  }
