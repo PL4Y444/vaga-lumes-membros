@@ -107,9 +107,9 @@ def fetch(url: str, timeout: float = 15, max_idade: float = 0) -> dict:
     return man
 
 
-def _baixar(url: str, dest: Path, sha1: str, tolera_404: bool = False) -> None:
+def _baixar(url: str, dest: Path, sha1: str, tolera_404: bool = False, tentativas: int = 5) -> None:
     try:
-        vlog.baixar(url, dest, UA, timeout=120, sha1=sha1)
+        vlog.baixar(url, dest, UA, timeout=120, sha1=sha1, tentativas=tentativas)
     except RuntimeError as e:
         # arquivo que não é mod e sumiu do servidor (404): não trava a atualização inteira
         if tolera_404 and "HTTP Error 404" in str(e):
@@ -123,18 +123,61 @@ def _url(base: str, pasta: str, path: str) -> str:
 
 
 # ---------------------------------------------------------------- launcher
+def _app_igual(dest: Path, f: dict) -> bool:
+    return dest.exists() and dest.stat().st_size == f["size"] and _sha1(dest) == f["sha1"]
+
+
 def atualizar_app(url: str, root: Path) -> int:
-    """Baixa arquivos do launcher que mudaram. Retorna quantos trocou."""
+    """Atualiza os arquivos do launcher que mudaram. Retorna quantos trocou.
+    Tudo-ou-nada: baixa e confere TUDO numa pasta de staging e só então troca (main.py por último, com volta atrás
+    se algo falhar). Assim uma falha de rede/cache no meio nunca deixa main.py novo com módulos velhos."""
     man = fetch(url, timeout=6)
-    base, n = _base(url), 0
-    for f in man.get("app", []):
-        dest = root / f["path"]
-        if dest.exists() and dest.stat().st_size == f["size"] and _sha1(dest) == f["sha1"]:
-            continue
-        _baixar(base + urllib.parse.quote(f["path"]), dest, f["sha1"])
-        n += 1
+    base = _base(url)
+    pend = [f for f in man.get("app", []) if not _app_igual(root / f["path"], f)]
+    if not pend:
+        salvar_cache()
+        return 0
+    stage = root / ".atualizando"
+    winsafe.apagar_pasta(stage)
+    try:
+        for f in pend:
+            _baixar(base + urllib.parse.quote(f["path"]), stage / f["path"], f["sha1"], tentativas=3)
+    except Exception:
+        winsafe.apagar_pasta(stage)
+        raise   # nada foi trocado: continua com a versão que já funciona
+    pend.sort(key=lambda f: f["path"] == "main.py")   # estável: main.py por último
+    feitos = []
+    try:
+        for f in pend:
+            dest = root / f["path"]
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            velho = None
+            if dest.exists():
+                velho = dest.with_name(dest.name + ".velho")
+                winsafe.copiar(dest, velho)
+            feitos.append((dest, velho))
+            winsafe.substituir(stage / f["path"], dest)
+    except Exception:
+        vlog.exc("troca de arquivos do launcher falhou: voltando à versão anterior")
+        for dest, velho in reversed(feitos):
+            try:
+                if velho is not None:
+                    winsafe.substituir(velho, dest)
+                else:
+                    winsafe.apagar(dest)
+            except Exception:
+                vlog.exc(f"não consegui restaurar {dest}")
+        winsafe.apagar_pasta(stage)
+        raise
+    for dest, velho in feitos:
+        if velho is not None:
+            try:
+                winsafe.apagar(velho)
+            except Exception:
+                pass
+    winsafe.apagar_pasta(stage)
     salvar_cache()
-    return n
+    return len(pend)
 
 
 def app_pendente(url: str, root: Path) -> int:

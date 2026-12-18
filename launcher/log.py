@@ -73,6 +73,7 @@ def baixar(url: str, dest: Path, headers: dict, timeout: float = 60, sha1: str =
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_name(f"{dest.name}.{threading.get_ident()}.part")
     ultimo, desistir = None, False
+    url_orig = url
     for i in range(tentativas):
         try:
             h = dict(headers)
@@ -92,6 +93,8 @@ def baixar(url: str, dest: Path, headers: dict, timeout: float = 60, sha1: str =
                     shutil.copyfileobj(r, f)
             if sha1 and _sha1_arq(tmp) != sha1:
                 tmp.unlink(missing_ok=True)    # corrompido: recomeça do zero
+                # cache velho do CDN (raw.githubusercontent guarda ~5 min): a próxima tentativa usa outra URL
+                url = url_orig + ("&" if "?" in url_orig else "?") + "cb=" + sha1[:10]
                 raise RuntimeError("sha1 diferente (arquivo corrompido ou alterado no servidor)")
             from launcher import winsafe
             winsafe.substituir(tmp, dest)   # antivírus escaneando o .part: espera e tenta de novo
