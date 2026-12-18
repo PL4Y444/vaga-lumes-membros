@@ -3,6 +3,9 @@ on: workflow_dispatch
 jobs:
   build:
     runs-on: windows-latest
+    strategy:
+      matrix:
+        edicao: [membro, adm]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,10 +18,11 @@ jobs:
           cp launcher/*.py app/launcher/
           cp ui/index.html app/ui/
           cp assets/* app/assets/ || true
+          echo ${{ matrix.edicao }} > app/edicao.txt
       - run: pyinstaller --onedir --icon assets/lampiao.ico --noconsole --collect-all webview --collect-all clr_loader --collect-all pythonnet --hidden-import _cffi_backend --collect-all cffi --name Vaga-Lumes --add-data "app;app" tools/boot.py
       - run: pyinstaller --onefile --icon assets/lampiao.ico --noconsole --collect-all webview --collect-all clr_loader --collect-all pythonnet --hidden-import _cffi_backend --collect-all cffi --name Instalar-Vaga-Lumes --add-data "dist/Vaga-Lumes;payload" --workpath build2 tools/boot.py
       - uses: actions/upload-artifact@v4
-        with: {name: "exe-launcher", path: dist/Instalar-Vaga-Lumes.exe}
+        with: {name: "exe-${{ matrix.edicao }}", path: dist/Instalar-Vaga-Lumes.exe}
       - name: teste
         shell: pwsh
         run: |
@@ -46,4 +50,4 @@ jobs:
           $bmp.Save("print.png")
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "print-launcher", path: print.png}
+        with: {name: "print-${{ matrix.edicao }}", path: print.png}
