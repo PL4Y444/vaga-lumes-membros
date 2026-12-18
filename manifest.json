@@ -1,6 +1,11 @@
 {
- "versao": "2026-12-18 11:19",
+ "versao": "2026-12-18 10:58",
  "app": [
+  {
+   "path": "main.py",
+   "sha1": "171e8f57ac37f7b1b194cc12b3dbcad6e2245c37",
+   "size": 43763
+  },
   {
    "path": "requirements.txt",
    "sha1": "16a79fc397a6d7fcedf3290a83cdde6b8cf9f1e4",
@@ -22,19 +27,9 @@
    "size": 0
   },
   {
-   "path": "launcher/winsafe.py",
-   "sha1": "c0894cbcf4fd87f3c588db92685a9a751dd90027",
-   "size": 9308
-  },
-  {
-   "path": "launcher/log.py",
-   "sha1": "d6b636ea87d40429631d29a1f4fa368703c1cf33",
-   "size": 4710
-  },
-  {
    "path": "launcher/core.py",
-   "sha1": "0021609f164d24ce845c7d662841701b511d51b3",
-   "size": 3799
+   "sha1": "49635539e3c991ead45970c84cae3010f2b08f2f",
+   "size": 3836
   },
   {
    "path": "launcher/files.py",
@@ -48,8 +43,23 @@
   },
   {
    "path": "launcher/remoto.py",
-   "sha1": "fa2b3b95a506bd4eda2a220f8dc631ba05f57f17",
-   "size": 10698
+   "sha1": "c9485a9a7a334370be46165afd41e6916e450c09",
+   "size": 8926
+  },
+  {
+   "path": "launcher/log.py",
+   "sha1": "8b4be72d9fbcef4c6d8382eb5d87e459127a21aa",
+   "size": 4493
+  },
+  {
+   "path": "launcher/winsafe.py",
+   "sha1": "703df53a18b9e37831e22658e09b26cc871bb082",
+   "size": 8357
+  },
+  {
+   "path": "ui/index.html",
+   "sha1": "23d0c13180202727a5e2305f55356dcc803b519b",
+   "size": 75263
   },
   {
    "path": "assets/fundo.webp",
@@ -125,16 +135,6 @@
    "path": "assets/roxo-esp4.png",
    "sha1": "00b438117e32576031c69bd4cb4934b8e9d4b564",
    "size": 39918
-  },
-  {
-   "path": "ui/index.html",
-   "sha1": "23d0c13180202727a5e2305f55356dcc803b519b",
-   "size": 75263
-  },
-  {
-   "path": "main.py",
-   "sha1": "7ab41625389254c1fa77197f645912ec1e65f602",
-   "size": 44699
   }
  ],
  "modpack": [

@@ -90,31 +90,6 @@ def pasta_padrao() -> str:
     return str(padrao)
 
 
-def tem_jogo(pasta) -> bool:
-    """A pasta tem um jogo instalado de verdade (e não só um logs/ criado por acidente)?"""
-    try:
-        p = Path(pasta)
-        return any((p / n).exists() for n in (".vl-manifest.json", "mods", "versions", "libraries", "saves", "options.txt"))
-    except OSError:
-        return False
-
-
-def escolher_pasta_jogo(padrao_antigo: str) -> str:
-    """Pasta do jogo quando o config.json não diz qual. Ordem: pasta antiga com jogo > C:\\VagaLumes com jogo >
-    pasta nova recomendada (Windows com caminho problemático) > padrão antigo. Nunca levanta erro."""
-    try:
-        antiga = Path(padrao_antigo)
-        if tem_jogo(antiga):
-            return str(antiga)
-        if WINDOWS:
-            curta = Path(os.environ.get("SystemDrive", "C:") + "\\") / "VagaLumes"
-            if tem_jogo(curta):
-                return str(curta)
-        return pasta_padrao()
-    except Exception:
-        return padrao_antigo
-
-
 def pode_escrever(pasta) -> bool:
     try:
         Path(pasta).mkdir(parents=True, exist_ok=True)

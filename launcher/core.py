@@ -33,11 +33,13 @@ def load_config() -> dict:
     except (OSError, ValueError):
         pass  # config.json ausente ou corrompido (queda de energia no meio da gravação): usa o padrão
     if not salvo.get("game_dir"):
-        # instalação nova: no Windows com usuário acentuado/OneDrive/caminho longo usa uma pasta curta (C:\VagaLumes).
-        # Quem já joga numa pasta (com jogo de verdade dentro) continua nela; qualquer falha aqui = comportamento antigo.
+        # instalação nova: no Windows com usuário acentuado/OneDrive/caminho longo usa uma pasta curta (C:\VagaLumes)
+        # (a pasta antiga ~/.vaga-lumes continua valendo para quem já joga com ela)
         try:
             from launcher import winsafe
-            cfg["game_dir"] = winsafe.escolher_pasta_jogo(cfg["game_dir"])
+            antiga = Path.home() / ".vaga-lumes"
+            if not antiga.exists():
+                cfg["game_dir"] = winsafe.pasta_padrao()
         except Exception:
             pass
     return cfg
@@ -47,7 +49,7 @@ def save_config(cfg: dict) -> None:
     tmp = CONFIG_PATH.with_name(CONFIG_PATH.name + ".tmp")
     tmp.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
     from launcher import winsafe
-    winsafe.substituir(tmp, CONFIG_PATH)   # troca atômica (nunca deixa config.json pela metade) com retry se o antivírus segurar o arquivo
+    winsafe.substituir(tmp, CONFIG_PATH)   # antivírus pode segurar o arquivo por um instante   # troca atômica: nunca deixa config.json pela metade
 
 
 def _varint(n: int) -> bytes:
