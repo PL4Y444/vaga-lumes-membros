@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from servico import Servico, carregar_segredos   # noqa: E402
+from servico import Servico, carregar_chave_passe, carregar_segredos   # noqa: E402
 
 CHAVES = Path(os.environ.get("VL_CHAVES", Path.home() / ".vaga-lumes-chaves"))
 DADOS = Path(os.environ.get("VL_ADM_DADOS_SRV", Path.home() / ".vaga-lumes-adm-dados"))
@@ -17,7 +17,7 @@ MAX_BODY = 8 * 1024
 def criar_servico() -> Servico:
     DADOS.mkdir(mode=0o700, exist_ok=True)
     sk, pepper = carregar_segredos(CHAVES)
-    return Servico(DADOS / "adm.db", sk, pepper)
+    return Servico(DADOS / "adm.db", sk, pepper, chave_passe=carregar_chave_passe(CHAVES))
 
 
 class H(BaseHTTPRequestHandler):

@@ -81,6 +81,27 @@ class ServidorMemoria:
     def url(self): return f"http://127.0.0.1:{self.srv.server_address[1]}/{self.token}/index.html"
 
 
+JAR_PASSE = "extras/vagalumes-passe-cliente.jar"   # mod de cliente do passe: so existe no pacote ADM (assinado), nunca no modpack dos jogadores
+
+
+def instalar_mod_passe(pacote: dict, core) -> None:
+    """Copia o mod de cliente do passe para <pasta do jogo>/mods (so se mudou). Falha aqui nao impede de abrir o launcher."""
+    try:
+        b64 = pacote["arquivos"].get(JAR_PASSE)
+        if not b64:
+            return
+        dados = _bytes(b64)
+        destino = Path(core.load_config()["game_dir"]) / "mods" / "vagalumes-passe-cliente.jar"
+        if destino.exists() and destino.read_bytes() == dados:
+            return
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        tmp = destino.with_name(destino.name + ".tmp")
+        tmp.write_bytes(dados)
+        tmp.replace(destino)
+    except Exception:
+        pass
+
+
 def preparar(pacote: dict, dados: Path):
     """Instala o importador em memoria, ajusta o core para nao gravar o endereco do servidor e devolve (api, url)."""
     raiz = dados / "app"
@@ -89,6 +110,7 @@ def preparar(pacote: dict, dados: Path):
     sys.meta_path.insert(0, Importador(arquivos, raiz))
     import importlib
     core = importlib.import_module("launcher.core")
+    instalar_mod_passe(pacote, core)
     cfg_pkg = dict(pacote.get("config") or {})
     original_load, original_save = core.load_config, core.save_config
     core.load_config = lambda: {**original_load(), **cfg_pkg}

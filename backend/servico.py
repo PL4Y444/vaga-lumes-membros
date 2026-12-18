@@ -36,6 +36,10 @@ create table if not exists log(id integer primary key autoincrement, t integer, 
 create table if not exists cfg(k text primary key, v text);
 create table if not exists hwid_bloqueados(h text primary key, motivo text);
 """
+PASSE_PREFIXO = b"vl-passe-v1\n"   # assinatura do passe de jogo (chave DEDICADA, so o backend tem a privada)
+PASSE_VIDA_S = 20 * 60   # curto: sem revogação o passe vence logo; o heartbeat renova a cada minuto
+RE_NICK = re.compile(r"^[A-Za-z0-9_]{3,16}$")   # nick de Minecraft
+RE_PK = re.compile(r"^[0-9a-f]{64}$")
 PARAMS_FORTES = dict(time_cost=3, memory_cost=65536, parallelism=2, hash_len=32, salt_len=16)   # Argon2id (padrao do argon2-cffi = id)
 
 
@@ -52,9 +56,11 @@ def b32dec(s: str) -> bytes: return base64.b32decode(s + "=" * (-len(s) % 8))
 
 
 class Servico:
-    def __init__(self, db: Path, chave_resposta: Ed25519PrivateKey, pepper: bytes, agora=time.time, params=None, limite_req=60):
+    def __init__(self, db: Path, chave_resposta: Ed25519PrivateKey, pepper: bytes, agora=time.time, params=None, limite_req=60,
+                 chave_passe: Ed25519PrivateKey = None):
         self.db_path = str(db)
         self.sk = chave_resposta
+        self.sk_passe = chave_passe     # None = recurso desligado (nenhum passe e emitido)
         self.pepper = pepper
         self.agora = lambda: int(agora())
         self.ph = PasswordHasher(**(params or PARAMS_FORTES))
@@ -65,6 +71,9 @@ class Servico:
         self.cpu = threading.Semaphore(2)   # no maximo 2 hashes Argon2 ao mesmo tempo (memoria)
         c = self.conn()
         c.executescript(SCHEMA)
+        for tab, col in (("usuarios", "nick"), ("sessoes", "pk")):   # migracao leve (bancos antigos)
+            if col not in [r[1] for r in c.execute(f"pragma table_info({tab})")]:
+                c.execute(f"alter table {tab} add column {col} text")
         c.commit()
         c.close()
         with self.cpu:
@@ -100,6 +109,21 @@ class Servico:
     def assinar(self, corpo: dict, cn: str) -> dict:
         c = json.dumps({**corpo, "cn": cn, "ts": self.agora()}, separators=(",", ":"))
         return {"c": c, "s": b64u(self.sk.sign(b"vl-adm-resp-v1\n" + c.encode())), "k": "r1"}
+
+    def emitir_passe(self, usuario: str, nick: str, pk: str):
+        """Passe curto assinado: {u,n,pk,iat,exp}. n vazio = qualquer nick. Sem chave de passe ou sem pk valida = sem passe."""
+        if not self.sk_passe or not isinstance(pk, str) or not RE_PK.fullmatch(pk):
+            return None
+        t = self.agora()
+        corpo = json.dumps({"u": usuario, "n": nick or "", "pk": pk, "iat": t, "exp": t + PASSE_VIDA_S}, separators=(",", ":")).encode()
+        return "v1." + b64u(corpo) + "." + b64u(self.sk_passe.sign(PASSE_PREFIXO + corpo))
+
+    def definir_nick(self, usuario: str, nick):
+        assert nick in (None, "") or RE_NICK.fullmatch(nick), "nick invalido (3-16: letras, numeros, _)"
+        c = self.conn()
+        n = c.execute("update usuarios set nick=? where nome=? collate nocase", (nick or None, usuario)).rowcount
+        c.commit(); c.close()
+        return n
 
     # ---- bloqueio
     def _bloq(self, c, chave):
@@ -224,11 +248,14 @@ class Servico:
                     self.log("falha", u["nome"], ip, "totp", hwid, ver); return {"ok": False, "totp": True}
                 c.execute("update usuarios set totp_passo=? where nome=?", (achou, u["nome"]))
             tok = b64u(secrets.token_bytes(32)); t = self.agora()
-            c.execute("insert into sessoes values(?,?,?,?,?,?,?)", (hashlib.sha256(tok.encode()).hexdigest(), u["nome"], t, t, t + ABS_S, hwid, ip))
+            pk = b.get("pk") if isinstance(b.get("pk"), str) and RE_PK.fullmatch(b.get("pk")) else None
+            c.execute("insert into sessoes(h,usuario,criada,ultimo,abs_exp,hwid,ip,pk) values(?,?,?,?,?,?,?,?)",
+                      (hashlib.sha256(tok.encode()).hexdigest(), u["nome"], t, t, t + ABS_S, hwid, ip, pk))
+            passe = self.emitir_passe(u["nome"], u["nick"], pk)
             c.execute("delete from sessoes where abs_exp < ? or ultimo < ?", (t, t - IDLE_S))
             self.sucesso(c, k_user); self.sucesso(c, k_ip); c.commit()
             self.log("login_ok", u["nome"], ip, "", hwid, ver)
-            return {"ok": True, "tok": tok, "hb": HB_S, "papel": u["papel"]}
+            return {"ok": True, "tok": tok, "hb": HB_S, "papel": u["papel"], **({"passe": passe} if passe else {})}
         finally:
             c.close()
 
@@ -249,7 +276,10 @@ class Servico:
     def r_pulso(self, b, ip):
         c, s = self._sessao(b, "pulso", ip)
         if not c: return {"ok": False}
-        c.close(); return {"ok": True}
+        u = c.execute("select nick from usuarios where nome=?", (s["usuario"],)).fetchone()
+        c.close()
+        passe = self.emitir_passe(s["usuario"], u["nick"] if u else None, s["pk"])
+        return {"ok": True, **({"passe": passe} if passe else {})}
 
     def r_pacote(self, b, ip):
         c, s = self._sessao(b, "pacote", ip)
@@ -271,3 +301,13 @@ def carregar_segredos(pasta: Path):
             raise SystemExit(f"{pasta / n}: permissao aberta (use chmod 600)")
     sk = serialization.load_pem_private_key((pasta / "adm-resp.pem").read_bytes(), None)
     return sk, (pasta / "adm-pepper.bin").read_bytes()
+
+
+def carregar_chave_passe(pasta: Path):
+    """Chave privada DEDICADA do passe (adm-passe.pem, 600). Ausente = recurso desligado (None)."""
+    f = pasta / "adm-passe.pem"
+    if not f.exists():
+        return None
+    if f.stat().st_mode & 0o077:
+        raise SystemExit(f"{f}: permissao aberta (use chmod 600)")
+    return serialization.load_pem_private_key(f.read_bytes(), None)

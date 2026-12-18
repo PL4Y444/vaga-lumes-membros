@@ -76,4 +76,31 @@ class T_(unittest.TestCase):
     def test_assinatura_de_outra_chave_nao_vale(self):
         st, env = self.s.tratar("entrar", {"cn": "cn00000000", "usuario": "a", "senha": "b", "info": info()}, "9.9.9.9")
         with self.assertRaises(Exception): Ed25519PrivateKey.generate().public_key().verify(S.base64.urlsafe_b64decode(env["s"] + "=="), b"vl-adm-resp-v1\n" + env["c"].encode())
+    # ---- passe de jogo
+    def passe_ok(self, passe, sk_passe):
+        pre, corpo, sig = passe.split("."); self.assertEqual(pre, "v1")
+        raw = S.base64.urlsafe_b64decode(corpo + "=="); sk_passe.public_key().verify(S.base64.urlsafe_b64decode(sig + "=="), S.PASSE_PREFIXO + raw)
+        return json.loads(raw)
+    def test_passe_emitido_no_login_e_pulso(self):
+        kp = Ed25519PrivateKey.generate(); self.s.sk_passe = kp; pk = "ab" * 32
+        self.s.definir_nick("ana", "AnaMC")
+        r = self.entra(pk=pk); p = self.passe_ok(r["passe"], kp)
+        self.assertEqual((p["u"], p["n"], p["pk"], p["exp"] - p["iat"]), ("ana", "AnaMC", pk, 6 * 3600))
+        T[0] += 60; r2 = self.chama("pulso", {"tok": r["tok"], "build": 5}); p2 = self.passe_ok(r2["passe"], kp); self.assertEqual(p2["iat"], p["iat"] + 60)
+        self.s.definir_nick("ana", None); T[0] += 60
+        self.assertEqual(self.passe_ok(self.chama("pulso", {"tok": r["tok"], "build": 5})["passe"], kp)["n"], "")   # sem nick = qualquer
+    def test_passe_nao_sai_sem_chave_pk_ou_login(self):
+        self.assertNotIn("passe", self.entra(pk="ab" * 32))              # chave de passe ausente = desligado
+        self.s.sk_passe = Ed25519PrivateKey.generate()
+        self.assertNotIn("passe", self.entra())                          # sem pk
+        self.assertNotIn("passe", self.entra(pk="zz" * 32))              # pk invalida
+        self.assertNotIn("passe", self.entra(p="errada-errada-1", pk="ab" * 32))
+        r = self.entra(pk="ab" * 32); self.chama("sair", {"tok": r["tok"], "build": 5})
+        self.assertNotIn("passe", self.chama("pulso", {"tok": r["tok"], "build": 5}))
+    def test_passe_conta_revogada_nao_renova(self):
+        self.s.sk_passe = Ed25519PrivateKey.generate(); r = self.entra(pk="ab" * 32)
+        c = self.s.conn(); c.execute("update usuarios set estado='revogada'"); c.commit()
+        self.assertEqual(self.chama("pulso", {"tok": r["tok"], "build": 5}).get("passe"), None)
+    def test_nick_invalido(self):
+        with self.assertRaises(AssertionError): self.s.definir_nick("ana", "x y;")
 if __name__ == "__main__": unittest.main()

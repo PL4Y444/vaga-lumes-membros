@@ -13,6 +13,7 @@ MSG_CRED = "Usuário ou senha inválidos"
 MSG_GENERICA = "Não foi possível iniciar."
 MAX_ERROS_LOCAIS = 5
 PREFIXO_PACOTE = b"vaga-lumes-adm-pacote-v1\n"
+ENV_PASSE = "VL_PASSE_ARQ"   # o mod de cliente (vagalumes_passe) le o passe daqui; so existe em processos filhos deste launcher ADM
 
 
 def sair_duro(atraso: float = 0.0) -> None:
@@ -47,6 +48,8 @@ class Portal:
         self.dados = dados or sistema.dados_dir()
         self.erros = 0
         self.tok = None
+        self.seed = os.urandom(32)       # chave de ESTA sessao; a publica vai ao backend, a privada so serve para provar posse ao servidor
+        self.pk = ed25519.publica(self.seed).hex()
         self._ocupado = threading.Lock()
 
     # tela: mostra exatamente o que sera enviado (nada sai antes do clique em Entrar com o consentimento marcado)
@@ -69,7 +72,7 @@ class Portal:
             return {"ok": False, "msg": "Aguarde…"}
         try:
             info = json.dumps(sistema.info(), separators=(",", ":"))
-            r = rede.post("entrar", {"usuario": str(usuario)[:64], "senha": str(senha)[:256], "totp": str(totp or "")[:8], "info": info})
+            r = rede.post("entrar", {"usuario": str(usuario)[:64], "senha": str(senha)[:256], "totp": str(totp or "")[:8], "info": info, "pk": self.pk})
             if r.get("ok") and r.get("tok"):
                 self.tok = r["tok"]
                 self.hb = max(15, min(int(r.get("hb", 60)), 120))
@@ -84,6 +87,7 @@ class Portal:
                 pac = verifica_pacote(p["pacote"], ant)
                 self.dados.mkdir(parents=True, exist_ok=True)
                 serie_arq.write_text(str(pac["serie"]))
+                self.grava_passe(r.get("passe"))
                 self._pulso()
                 threading.Thread(target=self.ao_entrar, args=(pac,), daemon=True).start()
                 return {"ok": True}
@@ -100,6 +104,32 @@ class Portal:
         finally:
             self._ocupado.release()
 
+    def arq_passe(self):
+        return self.dados / "passe" / "passe.json"
+
+    def grava_passe(self, passe) -> None:
+        """Grava o passe (e a chave da sessao) para o mod de cliente. Arquivo 600, troca atomica. Sem passe do backend = nao grava."""
+        if not (isinstance(passe, str) and passe.startswith("v1.") and len(passe) < 3000):
+            return
+        try:
+            arq = self.arq_passe()
+            arq.parent.mkdir(parents=True, exist_ok=True)
+            tmp = arq.with_name("passe.json.tmp")
+            fd = os.open(str(tmp), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+            with os.fdopen(fd, "w") as f:
+                json.dump({"passe": passe, "seed": self.seed.hex()}, f)
+            os.replace(tmp, arq)
+            os.environ[ENV_PASSE] = str(arq)
+        except Exception:
+            pass   # sem passe o jogo ainda abre; o servidor decide
+
+    def apaga_passe(self) -> None:
+        try:
+            self.arq_passe().unlink()
+        except Exception:
+            pass
+        os.environ.pop(ENV_PASSE, None)
+
     def _pulso(self) -> None:
         def laco():
             falhas = 0
@@ -109,15 +139,18 @@ class Portal:
                     r = rede.post("pulso", {"tok": self.tok, "build": C.BUILD}, timeout=15)
                     if not r.get("ok"):
                         break               # revogada/expirada/build velha: fecha
+                    self.grava_passe(r.get("passe"))
                     falhas = 0
                 except Exception:
                     falhas += 1
                     if falhas >= 3:
                         break
+            self.apaga_passe()
             self.sair()
         threading.Thread(target=laco, daemon=True).start()
 
     def encerrar_sessao(self) -> None:
+        self.apaga_passe()
         try:
             if self.tok:
                 rede.post("sair", {"tok": self.tok, "build": C.BUILD}, timeout=5)
