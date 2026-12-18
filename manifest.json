@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-18 11:22",
+ "versao": "2026-12-18 11:43",
  "app": [
   {
    "path": "requirements.txt",
@@ -128,8 +128,8 @@
   },
   {
    "path": "ui/index.html",
-   "sha1": "23d0c13180202727a5e2305f55356dcc803b519b",
-   "size": 75263
+   "sha1": "eed80b8d1ff5e6b2e8a3b9c0c085ec7ae83c5837",
+   "size": 167951
   },
   {
    "path": "main.py",

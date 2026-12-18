@@ -1,5 +1,13 @@
 [
  {
+  "data": "18/12/2026 11:43",
+  "titulo": "Atualização 18/12",
+  "itens": [
+   "Visual novo do launcher (design do dono): menu lateral, notícias, barra de ação com RAM e resolução",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "18/12/2026 11:22",
   "titulo": "Atualização 18/12",
   "itens": [
@@ -147,16 +155,6 @@
   "titulo": "Atualização 16/12",
   "itens": [
    "NPCs na cidade, botão Skins no menu, bloqueio de crafts",
-   "Ajustes de configuração"
-  ]
- },
- {
-  "data": "16/12/2026 16:17",
-  "titulo": "Atualização 16/12",
-  "itens": [
-   "Árvore de profissões redesenhada, Once Upon A Stroll, Vertical Slabs Compat e ajustes de desempenho",
-   "Mods novos: Once Upon A Stroll, Vertical Slabs Compat",
-   "Mods atualizados: 1",
    "Ajustes de configuração"
   ]
  }
