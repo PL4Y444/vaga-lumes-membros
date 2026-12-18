@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-18 17:28",
- "serie": 1797625687,
+ "versao": "2026-12-18 18:13",
+ "serie": 1797628416,
  "app": [
   {
    "path": "requirements.txt",
@@ -172,9 +172,9 @@
   },
   {
    "path": "ui/index.html",
-   "sha1": "6ba54c5aa1522089ddccdf9ce25e4fd205c9d22c",
-   "sha256": "e2d889826e915f3d55ca8e32dbbfc94fda2566978c09a72ca1ce05423a52f5c0",
-   "size": 172470
+   "sha1": "49ed4c797212988a2c7a7d366a78929eafe57f43",
+   "sha256": "894bc80bca43bf5ff9c8ae2eee5302d9b1a730454acf6a1e8fd00128891bd8e0",
+   "size": 173294
   },
   {
    "path": "main.py",

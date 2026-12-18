@@ -32,7 +32,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 body.parado *{animation-play-state:paused !important}
 
 /* ---------- barra de título ---------- */
-#topo{position:relative;height:36px;flex:none;display:flex;align-items:center;padding-left:16px;border-bottom:1px solid #1c1540;gap:10px}
+#topo{position:relative;height:37px;flex:none;display:flex;align-items:center;padding-left:16px;border-bottom:1px solid #1c1540;gap:10px}
 #arrastar{position:absolute;left:0;top:0;right:0;bottom:0;z-index:0}
 #topo>*:not(#arrastar){position:relative;z-index:1}
 #topo .t1{font-size:11px;letter-spacing:.08em;color:#b7abd9;pointer-events:none}
@@ -79,7 +79,8 @@ body.parado *{animation-play-state:paused !important}
 .menu-sep{height:2px;background:#1f1840;margin:6px 0}
 .av{flex:none;image-rendering:pixelated}
 #redes{display:flex;align-items:center;justify-content:space-between;padding:10px 4px 0;font-size:10px}
-#redes .links{display:flex;gap:12px}
+#redes .links{display:flex;gap:9px}
+#redes .ver{color:#8a7fb0;font-size:10px;white-space:nowrap;margin-left:8px}
 #redes button{background:transparent;border:0;padding:0;font-family:'Silkscreen','Courier New',monospace;font-size:10px;color:#b7abd9}
 #redes button:hover{color:#f1ecff}
 
@@ -120,6 +121,7 @@ body.parado *{animation-play-state:paused !important}
 .nt .tag{display:block;font-family:'Silkscreen','Courier New',monospace;font-size:10px;color:#c7b8ff;letter-spacing:.06em;margin-bottom:6px}
 .nt h3{margin:0 0 6px;font-size:14px;font-weight:600;line-height:1.3;color:#f4efff}
 .nt ul{margin:0;padding:0;list-style:none}
+.nt p{margin:0;font-size:13px;line-height:1.45;color:#a99cc9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .nt li{font-size:13px;line-height:1.45;color:#a99cc9;padding-left:12px;position:relative;margin-bottom:3px}
 .nt li:before{content:'';position:absolute;left:0;top:8px;width:4px;height:4px;background:#ffb84d}
 .thumb{height:96px;margin-bottom:10px;background-position:-470px -226px}
@@ -195,7 +197,7 @@ input[type=range]{width:100%;accent-color:#ffb84d}
 .conta-l .grow{flex:1}
 
 /* ---------- barra de ação ---------- */
-#acao{flex:1;background:#100c22;border-top:1px solid #241c48;display:flex;align-items:center;padding:0 24px;gap:20px;min-height:0}
+#acao{flex:1;overflow:hidden;background:#100c22;border-top:1px solid #241c48;display:flex;align-items:center;padding:0 24px;gap:20px;min-height:0}
 #inst{display:flex;align-items:center;gap:14px;width:224px;flex:none}
 #inst .ico{width:52px;height:52px;flex:none;background:#1b1438;display:grid;place-items:center;box-shadow:inset 0 2px 0 #2a2054}
 #inst .tx{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -205,10 +207,10 @@ input[type=range]{width:100%;accent-color:#ffb84d}
 #c-status.ok{color:#7fe0a0}
 #c-status.pend{color:#ffc27a}
 .vsep{width:2px;height:52px;background:#241c48;flex:none}
-.grp{display:flex;flex-direction:column;gap:6px}
+.grp{display:flex;flex-direction:column;gap:6px;min-width:0}
 .grp .rot{font-size:10px;letter-spacing:.08em;color:#a99cc9}
-#c-ram{display:flex;gap:4px}
-.seg{height:40px;min-width:44px;padding:0 6px;white-space:nowrap;border:0;font-size:13px;font-weight:600;background:#151030;color:#a99cc9}
+#c-ram{display:flex;gap:4px;min-width:0}
+.seg{height:40px;min-width:44px;flex:0 1 auto;padding:0 8px;white-space:nowrap;border:0;font-size:13px;font-weight:600;background:#151030;color:#a99cc9}
 .seg:hover:not(:disabled){background:#1f1844;color:#f1ecff}
 .seg.on{background:#2c2258;color:#fff;box-shadow:inset 0 2px 0 #43358a,inset 0 -2px 0 #1a1438}
 .seg:disabled{opacity:.35}
@@ -217,7 +219,7 @@ input[type=range]{width:100%;accent-color:#ffb84d}
 .selwrap option{background:#151030;color:#f1ecff}
 .selwrap svg{position:absolute;right:12px;top:14px;pointer-events:none;color:#a99cc9}
 .esticar2{flex:1}
-#cta-wrap{flex:none}
+#cta-wrap{flex:none;margin-left:auto}
 #jogar{width:252px;height:68px;border:0;display:flex;align-items:center;justify-content:center;gap:14px;background:#ffb84d;color:#2b1205;box-shadow:inset 0 4px 0 #ffe29a,inset 0 -6px 0 #c9701f}
 #jogar:hover:not(:disabled){background:#ffc566}
 #jogar:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 4px 0 #ffe29a,inset 0 -3px 0 #c9701f}
@@ -317,6 +319,7 @@ input[type=range]{width:100%;accent-color:#ffb84d}
           <button class="rede" id="r-tiktok" data-link="tiktok" type="button" title="TikTok">TikTok</button>
           <button class="rede" id="r-site" data-link="site" type="button" title="Site">Site</button>
         </div>
+        <span class="ver sil" id="c-ver"></span>
       </div>
     </aside>
 
@@ -464,6 +467,7 @@ let S = null;
 let abaCfg = 'java';
 let abaAtual = 'inicio';
 let modo = '';   // o que está rodando: update | play | verif (só muda o rótulo do botão)
+const VERSAO_LAUNCHER = '1.0.0';
 const RAM_OPCOES = [2, 2.5, 3, 4, 6, 8, 12, 16];
 const gbTxt = g => String(g).replace('.', ',') + ' GB';
 const avisoRam = () => (S && S.aviso_ram) || '';
@@ -542,13 +546,16 @@ function renderCheck() {
   const cs = $('c-status');
   if (!S.check) { cs.className = ''; cs.textContent = 'Verificando...'; return; }
   if (S.check.ok) { cs.className = 'ok'; cs.textContent = 'Tudo atualizado!'; }
-  else { cs.className = 'pend'; cs.textContent = S.check.reason || `${S.check.missing} arquivo(s) para atualizar`; }
+  else { cs.className = 'pend'; cs.textContent = S.check.reason || (S.check.missing === 1 ? '1 arquivo para atualizar' : `${S.check.missing} arquivos para atualizar`); }
 }
 function renderRam() {
   const c = S.cfg;
   const ops = RAM_OPCOES.slice();
   if (!ops.includes(c.ram_gb)) { ops.push(c.ram_gb); ops.sort((a, b) => a - b); }
-  $('c-ram').innerHTML = ops.map(g => {
+  // a barra tem lugar para ~5 botões (JOGAR não pode ser cortado): só o que o PC aguenta; com muitas opções, o conjunto do design (4 GB para cima) + o valor atual
+  let vis = ops.filter(g => g <= S.ram_total || g === c.ram_gb);
+  if (vis.length > 5) vis = vis.filter(g => g >= 4 || g === c.ram_gb);
+  $('c-ram').innerHTML = vis.map(g => {
     const on = g === c.ram_gb, off = g > S.ram_total;
     return `<button type="button" class="seg px${on ? ' on' : ''}" data-ram="${g}" aria-pressed="${on}" ${off ? `disabled title="Este PC tem ${S.ram_total} GB de RAM"` : ''}>${gbTxt(g)}</button>`;
   }).join('');
@@ -575,6 +582,7 @@ async function atualizaML() {
 }
 function render() {
   const c = S.cfg;
+  $('c-ver').textContent = 'v' + VERSAO_LAUNCHER;
   renderServidor();
   $('conta-nome').textContent = c.active;
   $('conta-av').innerHTML = AV(40);
@@ -646,11 +654,11 @@ let NOTICIAS = null;
 async function carregarNoticias() {
   try { NOTICIAS = await api().get_noticias(); } catch (e) { NOTICIAS = []; }
   if (!Array.isArray(NOTICIAS)) NOTICIAS = [];
-  const lista = NOTICIAS.slice(0, 6);
+  const lista = NOTICIAS.slice(0, 3);
   $('nt-lista').innerHTML = lista.length ? lista.map((n, i) => `<button type="button" class="nt">
       ${i === 0 ? '<div class="thumb cena px" role="img" aria-label="Torres do castelo à noite"></div>' : ''}
-      <span class="tag">${esc(n.data || 'Novidade')}</span><h3>${esc(n.titulo)}</h3>
-      <ul>${(n.itens || []).slice(0, 3).map(i2 => `<li>${esc(i2)}</li>`).join('')}${(n.itens || []).length > 3 ? '<li>...</li>' : ''}</ul></button>`).join('')
+      <span class="tag">${esc(n.categoria || n.tag || 'Atualização')}${n.data ? ' · ' + esc(String(n.data).slice(0, 10)) : ''}</span><h3>${esc(n.titulo)}</h3>
+      ${(n.itens || [])[0] ? `<p>${esc(n.itens[0])}</p>` : (n.texto ? `<p>${esc(n.texto)}</p>` : '')}</button>`).join('')
     : `<div class="vazio"><svg width="48" height="48" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#3a2f66" d="M5 0h2v1H5zM4 1h1v1H4zM7 1h1v1H7zM3 2h6v1H3zM3 3h1v4H3zM8 3h1v4H8zM3 7h6v1H3zM4 8h4v1H4z"/><path fill="#1f1840" d="M4 3h4v4H4z"/><path fill="#ffb84d" d="M5 5h2v1H5z"/></svg><p style="margin:0">Nenhuma notícia por enquanto.<br>Volte mais tarde, vaga-lume!</p></div>`;
   $('nt-lista').querySelectorAll('.nt').forEach(d => d.onclick = () => abrirAba('noticias'));
   if (abaAtual === 'noticias') renderNoticias();
