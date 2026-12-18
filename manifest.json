@@ -1,5 +1,5 @@
 {
- "versao": "2026-12-18 11:43",
+ "versao": "2026-12-18 12:13",
  "app": [
   {
    "path": "requirements.txt",
@@ -23,13 +23,13 @@
   },
   {
    "path": "launcher/winsafe.py",
-   "sha1": "c0894cbcf4fd87f3c588db92685a9a751dd90027",
-   "size": 9308
+   "sha1": "ad372fd695d7753cab1cb24c8e8d572ffb3ba8bd",
+   "size": 9483
   },
   {
    "path": "launcher/log.py",
-   "sha1": "8b4be72d9fbcef4c6d8382eb5d87e459127a21aa",
-   "size": 4493
+   "sha1": "841e23040bc815a6730c8cfea52e9bc1e5d44560",
+   "size": 5042
   },
   {
    "path": "launcher/core.py",
@@ -50,6 +50,11 @@
    "path": "launcher/remoto.py",
    "sha1": "fa2b3b95a506bd4eda2a220f8dc631ba05f57f17",
    "size": 10698
+  },
+  {
+   "path": "launcher/diagnostico.py",
+   "sha1": "c585f7be853080817cdde9bd0d12886a5f9e79e1",
+   "size": 37414
   },
   {
    "path": "assets/fundo.webp",
@@ -133,8 +138,8 @@
   },
   {
    "path": "main.py",
-   "sha1": "cc90c6f5fbc3147a6caece90d6aed639e9ead0d8",
-   "size": 44609
+   "sha1": "70ed280ab8f4571282ee45dc81779911ac651d86",
+   "size": 50954
   }
  ],
  "modpack": [

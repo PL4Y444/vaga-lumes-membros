@@ -115,6 +115,11 @@ except Exception:   # módulo quebrado/faltando: o launcher se cura sozinho e te
     import traceback as _tb
     _falha_de_inicio(_tb.format_exc())
 
+try:   # diagnóstico é opcional: se falhar, o launcher abre normal e o relatório volta ao formato mínimo
+    from launcher import diagnostico
+except Exception:
+    diagnostico = None
+
 MODRINTH_PROFILE = Path.home() / ".var/app/com.modrinth.ModrinthApp/data/ModrinthApp/profiles/NeoForge 1.21.1 (1)"
 
 DEFAULTS = {
@@ -133,6 +138,9 @@ DEFAULTS = {
     "report_url": "https://discord.com/api/webhooks/1582512194174722170/lYB9ZXGFkoqkoyheI3tQR57KkMo4NxXbpWKPyOD2eVPl1rizmj6h65J4KpkDVmyHYy_Y",              # destino do relatório (webhook que só recebe). Vazio = envio desligado
     "relatorios_enviados": [],     # horários dos últimos envios (limite de relatórios)
     "termo_aceito": "",            # preenchido quando o jogador digita "li e aceito" no termo
+    "install_id": "",              # uuid4 aleatório (nunca derivado de hardware); criado só ao preparar um relatório
+    "diagnostico_enviar": True,        # False = o botão de enviar relatório fica bloqueado
+    "diagnostico_coletar_extra": True, # False = relatório mínimo (sem GPU, CPU, rede etc.)
     "close_on_launch": True,
     "optional": {"shaders": True, "minimap": True, "voicechat": True},
     "accounts": [{"name": "Jogador", "type": "offline"}],
@@ -152,6 +160,8 @@ RE_COORD = re.compile(r"-?\d+(?:\.\d+)?(?:\s*,\s*|\s+)-?\d+(?:\.\d+)?(?:\s*,\s*|
 RE_LOG_NIVEL = re.compile(r"(?:ERROR|FATAL|WARN)\]|Caused by|Exception")
 LOG_EXCLUI = ("[CHAT]", "ChatComponent", "Setting user", "logged in", "joined the game", "left the game")
 LOG_MAX_LINHAS = 15
+DIAG_EXIGE_V2 = True   # coleta extra (GPU etc.) só depois do aceite do termo v2 (EULA.md); v1 antigo continua valendo p/ o resto
+TERMO_VERSAO = "v2"
 
 
 def versao_launcher() -> str:
@@ -226,6 +236,11 @@ def limpa_relatorio(texto: str, nomes=()) -> str:
     for nome in nomes:
         if nome and len(nome) >= 3:
             t = re.sub(r"\b" + re.escape(nome) + r"\b", "[nome]", t, flags=re.IGNORECASE)
+    if diagnostico is not None:   # filtro reforçado (tokens, e-mail, MAC, IPv6, hostname, URL com query...)
+        try:
+            t = diagnostico.limpa(t, nomes)
+        except Exception:
+            pass
     return t
 
 
@@ -342,6 +357,18 @@ class Api:
         ]
         game_cfg = Path(str(self.cfg.get("game_dir") or ""))
         gd = str(game_cfg)
+        extra_ativo = self._diag_extra_ativo()
+        linhas_extra = []
+        if extra_ativo:   # coleta só agora (nunca na abertura): GPU, CPU, Windows, runtimes, integridade, conflitos, rede...
+            try:
+                iid, mudou = diagnostico.garantir_install_id(self.cfg)
+                if mudou:
+                    self._save()
+                ctx = {"cfg": self.cfg, "game": game_cfg, "root": ROOT, "launcher": f"{versao_launcher()} ({core.EDICAO})",
+                       "id_curto": diagnostico.id_curto(iid), "falha": dict(vlog.falha_info)}
+                linhas_extra = diagnostico.linhas_diagnostico(diagnostico.coletar(ctx), ctx)
+            except Exception:
+                linhas_extra = ["", "--- Diagnóstico ---", "(coleta falhou: ?)"]
         linhas.append(f"Disco livre: {winsafe.livre_gb(game_cfg):.0f} GB | RAM livre: "
                       + (f"{winsafe.memoria_livre_gb():.1f} GB" if winsafe.memoria_livre_gb() is not None else "?"))
         linhas.append(f"Pasta do jogo: {len(gd)} caracteres, acentos: {'não' if winsafe.so_ascii(gd) else 'sim'}, "
@@ -384,52 +411,123 @@ class Api:
         crash = _trecho_crash(Path(str(self.cfg.get("game_dir") or "")))
         if crash:
             linhas += [""] + [limpa(l)[:LOG_LINHA_MAX] for l in crash]
-        cabeca = "\n".join(linhas) + "\n"
-        teto = 1900 - len(cabeca) - len("\n".join(bloco_log)) - 1
-        # corta as linhas mais antigas do log até caber (fica com as últimas)
-        while len("\n".join(corpo_log)) > teto and len(corpo_log) > 1:
-            corpo_log.pop(0)
-        return limpa(cabeca + "\n".join(bloco_log + corpo_log))[:1900]
+        if diagnostico is not None and extra_ativo:
+            # texto completo (até 60 KB) montado por campos conhecidos e filtrado linha a linha; vai como anexo
+            texto = diagnostico.finalizar(linhas[:7] + linhas_extra + linhas[7:] + [""] + bloco_log[1:] + corpo_log,
+                                          nomes + [usuario])
+        else:
+            cabeca = "\n".join(linhas) + "\n"
+            teto = 1900 - len(cabeca) - len("\n".join(bloco_log)) - 1
+            # corta as linhas mais antigas do log até caber (fica com as últimas)
+            while len("\n".join(corpo_log)) > teto and len(corpo_log) > 1:
+                corpo_log.pop(0)
+            texto = limpa(cabeca + "\n".join(bloco_log + corpo_log))[:1900]
+        if diagnostico is not None:   # guarda o que foi mostrado: só este texto (mesmo hash) pode ser enviado
+            self._rel_texto = texto
+            self._rel_hash = diagnostico.sha256_texto(texto)
+        return texto
+
+    def _termo_versao(self) -> str:
+        t = str(self.cfg.get("termo_aceito") or "").strip().lower()
+        return "v2" if t.startswith("v2") else ("v1" if t else "")
+
+    def _diag_extra_ativo(self) -> bool:
+        """Coleta extra (GPU etc.): ligada na config E (se DIAG_EXIGE_V2) com o termo v2 aceito."""
+        if diagnostico is None or not self.cfg.get("diagnostico_coletar_extra", True):
+            return False
+        return self._termo_versao() == "v2" or not DIAG_EXIGE_V2
 
     def enviar_relatorio(self, texto: str, descricao: str = "") -> dict:
-        """Envia SÓ quando a pessoa clicou em enviar e viu o texto. Destino vem da config."""
+        """Envia SÓ quando a pessoa clicou em enviar e viu o texto. Destino vem da config. Anexo .txt + resumo curto."""
         # sempre a URL atual do código (config salva em PCs antigos pode ter URL de webhook apagado)
         url = (DEFAULTS.get("report_url") or "").strip()
-        if not url:
+        if not url or diagnostico is None:
             return {"ok": False, "motivo": "Envio de relatório ainda não está configurado."}
+        return self._enviar_para(url, texto, descricao)
+
+    def _enviar_para(self, url: str, texto: str, descricao: str = "", _teste_http_local: bool = False) -> dict:
+        if not self.cfg.get("diagnostico_enviar", True):
+            return {"ok": False, "motivo": "O envio de relatórios está desligado nas suas configurações de privacidade."}
         # descrição obrigatória: validada aqui (o JS é só atalho de UX)
         desc = (descricao or "").strip()
         if len(desc) < 10:
             return {"ok": False, "motivo": "Descreva o que aconteceu (mínimo 10 caracteres)."}
-        # limite: no máx. 1 relatório por dia (24 h) neste PC
-        import time as _t
-        agora = _t.time()
-        usados = [t for t in self.cfg.get("relatorios_enviados", []) if agora - t < 3600][-20:]
-        if usados and agora - usados[-1] < 30:
-            return {"ok": False, "motivo": "Espere 30 segundos entre um relatório e outro."}
-        import json, urllib.request
-        body = json.dumps({"content": (texto or "")[:1900], "allowed_mentions": {"parse": []}}).encode("utf-8")
-        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "User-Agent": "VagaLumes-Launcher"})
-        try:
-            with urllib.request.urlopen(req, timeout=15) as r:
-                ok = 200 <= r.status < 300
-            if ok:
-                usados.append(agora)
-                self.cfg["relatorios_enviados"] = usados
-                self._save()
-            return {"ok": ok}
-        except Exception as e:
-            codigo = getattr(e, "code", None)
-            return {"ok": False, "motivo": f"Não deu pra enviar (erro {codigo or type(e).__name__})."}
+        if len(desc) > diagnostico.DESC_MAX:
+            return {"ok": False, "motivo": f"Descrição longa demais (máximo {diagnostico.DESC_MAX} caracteres)."}
+        agora = time.time()
+        enviados = [t for t in self.cfg.get("relatorios_enviados", []) if isinstance(t, (int, float))]
+        liberado, motivo = diagnostico.checar_limites(enviados, agora)
+        if not liberado:
+            return {"ok": False, "motivo": motivo}
+        # só vai o texto que a pessoa viu (mesmo hash). A interface manda "Descrição: ...\n\n" + prévia.
+        prev = getattr(self, "_rel_texto", None)
+        if not prev or diagnostico.sha256_texto(prev) != getattr(self, "_rel_hash", ""):
+            return {"ok": False, "motivo": "Abra o relatório de novo para ver o texto antes de enviar."}
+        texto = texto or ""
+        if not texto.endswith(prev):
+            return {"ok": False, "motivo": "O texto mudou depois da prévia. Feche e abra o relatório de novo."}
+        cab = texto[: len(texto) - len(prev)].strip()
+        # a descrição é texto livre: passa pelo filtro de dados pessoais/segredos (nomes curtos do sistema ficam de fora)
+        desc_txt = diagnostico.limpa(cab if cab else "Descrição: " + desc, min_nome=4)[: diagnostico.DESC_MAX + 20]
+        anexo_txt = diagnostico.truncar_bytes(desc_txt + "\n\n" + prev, diagnostico.LIMITE_BYTES + 8192)
+        h = diagnostico.sha256_texto(prev)
+        iid = str(self.cfg.get("install_id") or "")
+        causa = getattr(self, "_causa", "") or vlog.ultima_falha
+        import platform
+        resumo = diagnostico.resumo_content(f"{versao_launcher()} ({core.EDICAO})", f"{platform.system()} {platform.release()}",
+                                            causa, h[:10])
+        nome = f"relatorio-{diagnostico.id_curto(iid) if iid and self._diag_extra_ativo() else 'anon'}.txt"
+        r = diagnostico.enviar_webhook(url, resumo, nome, anexo_txt.encode("utf-8"), _teste_http_local=_teste_http_local)
+        if r.get("ok"):
+            self.cfg["relatorios_enviados"] = diagnostico.registrar_envio(enviados, agora)
+            self._save()
+            return {"ok": True, "sha256": h[:12], "bytes": len(anexo_txt.encode("utf-8"))}
+        return {"ok": False, "motivo": r.get("motivo") or "Não deu pra enviar."}
 
-    def aceitar_termo(self, texto: str) -> dict:
-        """Só aceita se a pessoa digitou exatamente 'li e aceito'."""
+    def aceitar_termo(self, texto: str, versao: str = "v1") -> dict:
+        """Só aceita se a pessoa digitou exatamente 'li e aceito'. UI antiga (sem 2º argumento) grava v1; a UI nova passa 'v2'."""
         if (texto or "").strip().lower() != "li e aceito":
             return {"ok": False}
         import datetime
-        self.cfg["termo_aceito"] = "v1 " + datetime.date.today().isoformat()
+        v = "v2" if str(versao or "").lower().startswith("v2") else "v1"
+        if v == "v1" and self._termo_versao() == "v2":
+            return {"ok": True}   # nunca rebaixa
+        self.cfg["termo_aceito"] = v + " " + datetime.date.today().isoformat()
         self._save()
         return {"ok": True}
+
+    def termo_texto(self) -> str:
+        """Texto do termo v2 (EULA.md) para a interface mostrar."""
+        try:
+            return (ROOT / "EULA.md").read_text(encoding="utf-8")
+        except OSError:
+            return ""
+
+    def get_diag_estado(self) -> dict:
+        iid = str(self.cfg.get("install_id") or "")
+        agora = time.time()
+        hoje = [t for t in self.cfg.get("relatorios_enviados", []) if isinstance(t, (int, float)) and agora - t < 86400]
+        return {"termo": self._termo_versao(), "termo_atual": TERMO_VERSAO, "precisa_termo_v2": self._termo_versao() != "v2",
+                "coletar_extra": bool(self.cfg.get("diagnostico_coletar_extra", True)),
+                "enviar": bool(self.cfg.get("diagnostico_enviar", True)),
+                "extra_ativo": self._diag_extra_ativo(), "id_curto": diagnostico.id_curto(iid) if diagnostico and iid else "",
+                "enviados_hoje": len(hoje), "max_por_dia": 5}
+
+    def set_diag(self, coletar_extra: bool, enviar: bool) -> dict:
+        self.cfg["diagnostico_coletar_extra"] = bool(coletar_extra)
+        self.cfg["diagnostico_enviar"] = bool(enviar)
+        self._save()
+        return self.get_diag_estado()
+
+    def apagar_meu_id(self) -> dict:
+        """Troca o ID da instalação por outro aleatório e esquece o antigo (devolve o antigo só para a pessoa citar num pedido de exclusão)."""
+        if diagnostico is None:
+            return {"ok": False}
+        antigo = diagnostico.id_curto(self.cfg.get("install_id") or "") if self.cfg.get("install_id") else ""
+        self.cfg["install_id"] = ""
+        novo, _ = diagnostico.garantir_install_id(self.cfg)
+        self._save()
+        return {"ok": True, "id_antigo_curto": antigo, "id_curto": diagnostico.id_curto(novo)}
 
     def get_state(self) -> dict:
         """Só o que é instantâneo: a janela aparece pronta. Rede/arquivos vêm em server_status/check_state."""

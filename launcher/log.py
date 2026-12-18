@@ -49,6 +49,7 @@ def cauda(n: int = 2000) -> str:
 
 # ---------------------------------------------------------------- download com retry/retomada
 ultima_falha = ""   # "Tipo: detalhe | URL" da última falha de download (vai no relatório)
+falha_info = {}     # dados estruturados da última falha (tipo, url, http, sha1 esperado/recebido); só vai ao relatório filtrado
 
 
 def _sha1_arq(p: Path) -> str:
@@ -90,7 +91,9 @@ def baixar(url: str, dest: Path, headers: dict, timeout: float = 60, sha1: str =
                 modo = "ab" if (ja and getattr(r, "status", 200) == 206) else "wb"
                 with open(tmp, modo) as f:
                     shutil.copyfileobj(r, f)
-            if sha1 and _sha1_arq(tmp) != sha1:
+            recebido = _sha1_arq(tmp) if sha1 else ""
+            if sha1 and recebido != sha1:
+                falha_info.update({"sha1_esperado": sha1, "sha1_recebido": recebido})
                 tmp.unlink(missing_ok=True)    # corrompido: recomeça do zero
                 raise RuntimeError("sha1 diferente (arquivo corrompido ou alterado no servidor)")
             from launcher import winsafe
@@ -99,6 +102,10 @@ def baixar(url: str, dest: Path, headers: dict, timeout: float = 60, sha1: str =
         except Exception as e:
             ultimo = e
             ultima_falha = f"{type(e).__name__}: {e} | {url}"[:300]
+            if not (isinstance(e, RuntimeError) and "sha1" in str(e)):
+                falha_info.pop("sha1_esperado", None)
+                falha_info.pop("sha1_recebido", None)
+            falha_info.update({"tipo": type(e).__name__, "url": url, "http": getattr(e, "code", None)})
             log(f"download falhou ({i + 1}/{tentativas}): {ultima_falha}")
             if isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403, 404, 410) and e.code != 403:
                 desistir = True

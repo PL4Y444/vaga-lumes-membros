@@ -1,5 +1,13 @@
 [
  {
+  "data": "18/12/2026 12:14",
+  "titulo": "Atualização 18/12",
+  "itens": [
+   "Relatório de erro mais seguro: enviado como anexo, com prévia e limites",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "18/12/2026 11:43",
   "titulo": "Atualização 18/12",
   "itens": [
@@ -148,14 +156,6 @@
    "NPCs na cidade, botão Skins no menu, bloqueio de crafts",
    "Mods novos: Vaga-Lumes NPCs",
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "16/12/2026 21:04",
-  "titulo": "Atualização 16/12",
-  "itens": [
-   "NPCs na cidade, botão Skins no menu, bloqueio de crafts",
-   "Ajustes de configuração"
   ]
  }
 ]

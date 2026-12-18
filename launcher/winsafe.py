@@ -163,6 +163,17 @@ def checar_pasta_jogo(game: Path, precisa_gb: float) -> None:
 _ssl_ok = False
 
 
+def contexto_ssl() -> "ssl.SSLContext":
+    """Contexto SSL verificado (certificados do sistema + certifi se existir). Nunca desliga a verificação."""
+    ctx = ssl.create_default_context()   # no Windows já carrega o repositório de certificados do sistema
+    try:
+        import certifi
+        ctx.load_verify_locations(cafile=certifi.where())   # reforço para Windows sem certificado atualizado
+    except Exception:
+        pass
+    return ctx
+
+
 def preparar_rede() -> None:
     """HTTPS com os certificados do sistema (+ certifi se existir) e o proxy do Windows (urllib já lê o registro)."""
     global _ssl_ok
@@ -170,12 +181,7 @@ def preparar_rede() -> None:
         return
     _ssl_ok = True
     try:
-        ctx = ssl.create_default_context()   # no Windows já carrega o repositório de certificados do sistema
-        try:
-            import certifi
-            ctx.load_verify_locations(cafile=certifi.where())   # reforço para Windows sem certificado atualizado
-        except Exception:
-            pass
+        ctx = contexto_ssl()
         op = urllib.request.build_opener(urllib.request.ProxyHandler(), urllib.request.HTTPSHandler(context=ctx))
         urllib.request.install_opener(op)
     except Exception:
