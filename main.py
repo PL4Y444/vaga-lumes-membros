@@ -131,7 +131,7 @@ DEFAULTS = {
     "java_path": "",               # vazio = detectar sozinho
     "ram_min_gb": 4,
     "ram_gb": 6,
-    "jvm_args": "-XX:+UseG1GC -XX:MaxGCPauseMillis=130 -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:InitiatingHeapOccupancyPercent=15 -XX:+ParallelRefProcEnabled -XX:+PerfDisableSharedMem -XX:+DisableExplicitGC",
+    "jvm_args": "",                # vazio = perfil automatico por faixa de RAM (launcher/otimiza.py)
     "width": 1920,
     "height": 1080,
     "fullscreen": False,
@@ -292,6 +292,13 @@ class Api:
         self.cfg = core.load_config()
         for k, v in DEFAULTS.items():
             self.cfg.setdefault(k, v)
+        try:   # instalacao nova (config.json sem ram_gb): 4 GB se o PC tem >= 8 GB, senao 3 GB. Quem ja tem RAM salva nao muda.
+            salvo = json.loads(core.CONFIG_PATH.read_text(encoding="utf-8-sig")) if core.CONFIG_PATH.exists() else {}
+            if not isinstance(salvo, dict) or "ram_gb" not in salvo:
+                self.cfg["ram_gb"] = 4 if files.total_ram_gb() >= 8 else 3
+                self.cfg["ram_min_gb"] = min(self.cfg.get("ram_min_gb", 2), self.cfg["ram_gb"])
+        except Exception:
+            pass
         self.tela_cheia = bool(self.cfg.get("fullscreen"))
         remoto.set_token(self.cfg.get("github_token", ""))
         vlog.init(self.cfg.get("game_dir") or "")
@@ -532,7 +539,14 @@ class Api:
     def get_state(self) -> dict:
         """Só o que é instantâneo: a janela aparece pronta. Rede/arquivos vêm em server_status/check_state."""
         self._ajusta_ram()
-        return {"cfg": self.cfg, "ram_total": files.total_ram_gb()}
+        extra = {}
+        try:
+            from launcher import otimiza
+            extra = {"aviso_ram": otimiza.aviso_ram(self.cfg.get("ram_gb", 4), files.total_ram_gb()),
+                     "modo_leve": bool(self.cfg.get("modo_leve_aplicado"))}
+        except Exception:
+            pass
+        return {"cfg": self.cfg, "ram_total": files.total_ram_gb(), **extra}
 
     def get_noticias(self) -> list:
         """noticias.json: mesma fonte do manifest (GitHub); sem internet, usa a cópia local."""
@@ -571,18 +585,14 @@ class Api:
                 "optional": files.optional_status(source), "app_update": app}
 
     def _ajusta_ram(self) -> None:
-        """Usa só a RAM que o PC tem (dado local, nunca sai do PC): deixa 2 GB pro sistema, mín. 2 GB pro jogo."""
+        """Usa so a RAM que o PC tem (dado local): deixa 2 GB pro sistema (1,5 GB em PC de 4 GB), min. 2 GB pro jogo.
+        Aceita passos de 0,5 GB (2, 2.5, 3, 4...)."""
+        from launcher import otimiza
         total = files.total_ram_gb()
-        teto = max(2, total - 2)
-        try:
-            ram = int(float(self.cfg.get("ram_gb", 4)))
-        except (TypeError, ValueError):
-            ram = 4
-        self.cfg["ram_gb"] = max(2, min(ram, teto))
-        try:
-            mn = int(float(self.cfg.get("ram_min_gb", 2)))
-        except (TypeError, ValueError):
-            mn = 2
+        teto = max(2, total - 2) if total > 4 else max(2, total - 1.5)
+        ram = otimiza.ram_num(self.cfg.get("ram_gb", 4))
+        self.cfg["ram_gb"] = otimiza.ram_num(max(2, min(ram, teto)))
+        mn = otimiza.ram_num(self.cfg.get("ram_min_gb", 2), 2)
         self.cfg["ram_min_gb"] = max(1, min(mn, self.cfg["ram_gb"]))
 
     def save(self, data: dict) -> dict:
@@ -590,10 +600,50 @@ class Api:
             if k in EDITABLE:
                 self.cfg[k] = v
         self._ajusta_ram()
+        if "ram_gb" in (data or {}):
+            self._modo_leve_ao_escolher_ram()
         self._save()
         if {"width", "height", "fullscreen"} & set((data or {}).keys()):
             self._aplica_janela(bool(self.cfg.get("fullscreen")))
         return self.cfg
+
+    # ------------------------------------------------------------ modo leve
+    def _modo_leve_ao_escolher_ram(self) -> None:
+        """Escolheu faixa de RAM baixa (<= 4 GB): aplica o modo leve nas chaves que o jogador nao personalizou."""
+        try:
+            from launcher import otimiza
+            if otimiza.ram_num(self.cfg.get("ram_gb", 4)) <= otimiza.LIMITE_GB:
+                _, game = self._paths()
+                r = otimiza.aplicar_modo_leve(game, self.cfg)
+                if r.get("aplicado"):
+                    vlog.log(f"Modo leve aplicado: {', '.join(r['chaves'])} (mantidas do jogador: {', '.join(r['mantidas']) or 'nenhuma'})")
+        except Exception:
+            vlog.exc("modo leve (ignorado)")
+
+    def get_modo_leve(self) -> dict:
+        """Estado para a UI: ativo?, chaves mexidas, aviso de RAM."""
+        from launcher import otimiza
+        reg = self.cfg.get("modo_leve_aplicado") or {}
+        return {"ativo": bool(reg), "chaves": sorted((reg.get("chaves") or {}).keys()),
+                "recusado": bool(self.cfg.get("modo_leve_recusado")),
+                "aviso_ram": otimiza.aviso_ram(self.cfg.get("ram_gb", 4), files.total_ram_gb()),
+                "opcoes_ram": [2, 2.5, 3, 4, 6, 8, 12, 16]}
+
+    def aplicar_modo_leve(self) -> dict:
+        """Botao 'Ativar modo leve' (explicito do jogador): aplica mesmo fora da faixa baixa."""
+        from launcher import otimiza
+        _, game = self._paths()
+        self.cfg.pop("modo_leve_aplicado", None)
+        r = otimiza.aplicar_modo_leve(game, self.cfg, forcar=True)
+        self._save()
+        return {**r, **self.get_modo_leve()}
+
+    def desfazer_modo_leve(self) -> dict:
+        from launcher import otimiza
+        _, game = self._paths()
+        r = otimiza.desfazer_modo_leve(game, self.cfg)
+        self._save()
+        return {**r, **self.get_modo_leve()}
 
     # ------------------------------------------------------------ personagem
     def save_personagem(self, data: dict) -> dict:
@@ -820,10 +870,16 @@ class Api:
             aviso = ""
             if livre_disco < (0.5 if instalado else 3.0):
                 aviso = f"Aviso: só {livre_disco:.1f} GB livres no disco. Se o download falhar, libere espaço."
-            elif total < 6:
+            elif total <= 6:
                 aviso = f"Aviso: o PC tem só {total} GB de RAM. O jogo pode ficar lento ou fechar. Feche outros programas."
             elif livre is not None and livre < min(ram, 4):
                 aviso = f"Aviso: pouca memória livre ({livre:.1f} GB). Feche navegador e outros programas para o jogo não travar."
+            if not aviso:
+                try:
+                    from launcher import otimiza
+                    aviso = otimiza.aviso_ram(ram, total)
+                except Exception:
+                    pass
             if aviso:
                 vlog.log(aviso)
                 self._progress(0, aviso)

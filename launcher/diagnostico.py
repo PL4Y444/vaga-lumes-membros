@@ -587,8 +587,12 @@ def _c_jogo(ctx, deadline) -> dict:
     except Exception:
         n = None
     versao = (_manifesto(ctx).get("versao") or _FALTA)
-    xmx = f"-Xmx{int(cfg.get('ram_gb') or 0)}G" if cfg.get("ram_gb") else _FALTA
-    xms = f"-Xms{int(cfg.get('ram_min_gb') or 0)}G" if cfg.get("ram_min_gb") else _FALTA
+    try:
+        from launcher import otimiza
+        xms, xmx = otimiza.memoria(cfg) if cfg.get("ram_gb") else (_FALTA, _FALTA)
+    except Exception:
+        xmx = f"-Xmx{int(cfg.get('ram_gb') or 0)}G" if cfg.get("ram_gb") else _FALTA
+        xms = f"-Xms{int(cfg.get('ram_min_gb') or 0)}G" if cfg.get("ram_min_gb") else _FALTA
     return {"mods": n, "mods_off": off, "pack": _limpo_curto(versao, 30), "xmx": xmx, "xms": xms,
             "jvm": args_jvm_sem_caminhos(cfg.get("jvm_args"))}
 

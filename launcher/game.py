@@ -337,17 +337,26 @@ def build_command(game: Path, version: dict, java: str, cfg: dict) -> list[str]:
         return out
 
     from launcher.core import EDICAO
-    cmd = [java, f"-Xms{int(cfg.get('ram_min_gb', 2))}G", f"-Xmx{int(cfg.get('ram_gb', 4))}G",
-           f"-Dvagalumes.edicao={EDICAO}"]
-    # personagem (nome/espécie/história) agora é criado dentro do servidor, na 1ª entrada
-    # G1NewSizePercent & cia são experimentais: o unlock tem que vir ANTES (config salva antiga não tem)
-    cmd.append("-XX:+UnlockExperimentalVMOptions")
+    cmd = [java, f"-Dvagalumes.edicao={EDICAO}"]
+    # memoria e flags do GC: perfil por faixa de RAM (launcher/otimiza.py). Qualquer falha cai no padrao antigo.
     try:
-        extras = shlex.split(cfg.get("jvm_args", "") or "", posix=platform.system() != "Windows")
-    except ValueError:   # aspas desbalanceadas digitadas nas configurações
-        extras = (cfg.get("jvm_args", "") or "").split()
+        from launcher import otimiza
+        xms, xmx = otimiza.memoria(cfg)
+        auto = otimiza.perfil_automatico(cfg)
+        perfil = otimiza.flags_gc(cfg) if auto else []
+    except Exception:
+        xms, xmx = f"-Xms{int(cfg.get('ram_min_gb', 2))}G", f"-Xmx{int(cfg.get('ram_gb', 4))}G"
+        auto, perfil = False, []
+    cmd[1:1] = [xms, xmx]
+    # G1NewSizePercent & cia sao experimentais: o unlock tem que vir ANTES (config salva antiga nao tem)
+    cmd.append("-XX:+UnlockExperimentalVMOptions")
+    cmd += perfil
+    try:
+        extras = shlex.split((cfg.get("jvm_args", "") or "") if not auto else "", posix=platform.system() != "Windows")
+    except ValueError:   # aspas desbalanceadas digitadas nas configuracoes
+        extras = (cfg.get("jvm_args", "") or "").split() if not auto else []
     cmd += [a for a in extras if a != "-XX:+UnlockExperimentalVMOptions"
-            and not a.startswith(("-Xmx", "-Xms"))]   # RAM vem só dos campos de RAM (Xms > Xmx impede o jogo de abrir)
+            and not a.startswith(("-Xmx", "-Xms"))]   # RAM vem so dos campos de RAM
     cmd += expand(version["arguments"]["jvm"])
     cmd.append(version["mainClass"])
     cmd += expand(version["arguments"]["game"])
@@ -387,6 +396,12 @@ def aplicar_packs(game: Path) -> None:
 def launch(game: Path, java: str, cfg: dict, progress) -> subprocess.Popen:
     install_neoforge(game, java, progress)
     aplicar_packs(game)
+    try:   # instalacao nova (sem options.txt) com RAM baixa ja nasce com defaults leves; nunca bloqueia o jogo
+        if not (game / "options.txt").exists() and not cfg.get("modo_leve_aplicado"):
+            from launcher import otimiza
+            otimiza.aplicar_modo_leve(game, cfg)
+    except Exception:
+        vlog.exc("modo leve (ignorado)")
     progress(38, "Lendo a versão do jogo")
     version = resolve_version(game)
     features = {"is_demo_user": False, "has_custom_resolution": not cfg.get("fullscreen"),

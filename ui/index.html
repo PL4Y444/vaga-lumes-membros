@@ -368,7 +368,7 @@ input[type=range]{width:100%;accent-color:#ffb84d}
         </div>
         <div class="vsep"></div>
         <div class="grp" role="group" aria-label="Memória RAM">
-          <span class="rot sil">Memória</span>
+          <span class="rot sil" id="c-ram-rot">Memória</span>
           <div id="c-ram"></div>
         </div>
         <label class="grp">
@@ -450,7 +450,9 @@ let S = null;
 let abaCfg = 'java';
 let abaAtual = 'inicio';
 let modo = '';   // o que está rodando: update | play | verif (só muda o rótulo do botão)
-const RAM_OPCOES = [2, 4, 6, 8, 12, 16];
+const RAM_OPCOES = [2, 2.5, 3, 4, 6, 8, 12, 16];
+const gbTxt = g => String(g).replace('.', ',') + ' GB';
+const avisoRam = () => (S && S.aviso_ram) || '';
 const RES_OPCOES = [['1280x720', 1280, 720], ['1600x900', 1600, 900], ['1920x1080', 1920, 1080]];
 
 function esc(t) { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; }
@@ -462,6 +464,7 @@ function toast(msg) {
 async function recarregar() {
   const velho = S;
   S = await api().get_state();
+  await atualizaML();
   aplicaTelaCheia(!!S.cfg.fullscreen);
   if (velho) { S.server = velho.server; S.check = velho.check; S.optional = velho.optional; S.appUpdate = velho.appUpdate; }
   render();
@@ -524,14 +527,28 @@ function renderRam() {
   if (!ops.includes(c.ram_gb)) { ops.push(c.ram_gb); ops.sort((a, b) => a - b); }
   $('c-ram').innerHTML = ops.map(g => {
     const on = g === c.ram_gb, off = g > S.ram_total;
-    return `<button type="button" class="seg px${on ? ' on' : ''}" data-ram="${g}" aria-pressed="${on}" ${off ? `disabled title="Este PC tem ${S.ram_total} GB de RAM"` : ''}>${g} GB</button>`;
+    return `<button type="button" class="seg px${on ? ' on' : ''}" data-ram="${g}" aria-pressed="${on}" ${off ? `disabled title="Este PC tem ${S.ram_total} GB de RAM"` : ''}>${gbTxt(g)}</button>`;
   }).join('');
   $('c-ram').querySelectorAll('[data-ram]').forEach(b => b.onclick = async () => {
     const ram = +b.dataset.ram;
+    const eraLeve = !!S.cfg.modo_leve_aplicado;
     S.cfg = await api().save({ ram_gb: ram, ram_min_gb: Math.min(S.cfg.ram_min_gb, ram) });
+    await atualizaML();
     renderRam();
     if (abaAtual === 'config') renderConfig();
+    if (!eraLeve && S.cfg.modo_leve_aplicado) toast('Modo leve ativado: ajustei só o que você não tinha mexido. Para desfazer: Configurações > Java & Desempenho.');
   });
+  const av = avisoRam(), rot = $('c-ram-rot');
+  rot.textContent = av ? 'Memória ⚠' : 'Memória';
+  rot.style.color = av ? '#ffc27a' : '';
+  $('c-ram').parentNode.title = av;
+}
+// estado do modo leve + aviso de RAM (backend: get_modo_leve)
+async function atualizaML() {
+  try {
+    const r = await api().get_modo_leve();
+    S.ml = r; S.aviso_ram = r.aviso_ram || ''; S.modo_leve = !!r.ativo;
+  } catch (e) { /* backend sem modo leve: UI segue normal */ }
 }
 function render() {
   const c = S.cfg;
@@ -670,11 +687,18 @@ function renderConfig() {
           <div id="java-lista" style="margin-top:8px"><button class="btn sec" id="b-java-det">Detectar Java instalado</button></div>
           <div class="nota">O Minecraft 1.21.1 precisa do Java 21. No automático, o launcher usa só o 21 (baixa se não tiver).</div>
         </div>
-        <div class="campo-l"><label>Memória mínima: <b id="t-min">${c.ram_min_gb} GB</b></label>
-          <input type="range" id="f-min" min="1" max="${maxRam}" value="${c.ram_min_gb}"></div>
-        <div class="campo-l"><label>Memória máxima: <b id="t-max">${c.ram_gb} GB</b></label>
-          <input type="range" id="f-max" min="1" max="${maxRam}" value="${c.ram_gb}">
-          <div class="nota">Este PC tem ${S.ram_total} GB de RAM.</div></div>
+        <div class="campo-l"><label>Memória mínima: <b id="t-min">${gbTxt(c.ram_min_gb)}</b></label>
+          <input type="range" id="f-min" min="1" max="${maxRam}" step="0.5" value="${c.ram_min_gb}"></div>
+        <div class="campo-l"><label>Memória máxima: <b id="t-max">${gbTxt(c.ram_gb)}</b></label>
+          <input type="range" id="f-max" min="1" max="${maxRam}" step="0.5" value="${c.ram_gb}">
+          <div class="nota">Este PC tem ${S.ram_total} GB de RAM.</div>
+          ${avisoRam() ? `<div class="nota" id="aviso-ram" style="color:#ffc27a">⚠ ${esc(avisoRam())}</div>` : ''}</div>
+        <div class="campo-l"><label>Modo leve: <b id="ml-estado" style="color:${S.modo_leve ? '#7fe0a0' : '#a99cc9'}">${S.modo_leve ? 'ativo' : 'inativo'}</b></label>
+          <div class="linha-f">
+            <button class="btn" id="b-ml-on" ${S.modo_leve ? 'disabled' : ''}>Ativar modo leve</button>
+            <button class="btn sec" id="b-ml-off" ${S.modo_leve ? '' : 'disabled'}>Desfazer modo leve</button>
+          </div>
+          <div class="nota">Deixa o jogo mais leve em PC fraco: reduz distância de visão, partículas e nuvens, desliga o shader e deixa o Distant Horizons mais leve. Não mexe no que você já personalizou. Dá para desfazer a qualquer momento (volta como estava). Ao escolher 4 GB ou menos de RAM, ele é ativado sozinho.</div></div>
         <div class="campo-l"><label>Argumentos JVM personalizados</label>
           <textarea class="inp" id="f-jvm" placeholder="-XX:+UseG1GC">${esc(c.jvm_args)}</textarea></div>
       </div>
@@ -751,13 +775,25 @@ function renderConfig() {
       await salvar({ java_path: el.dataset.path }); $('f-java').value = el.dataset.path; toast('Java selecionado');
     });
   };
-  $('f-min').oninput = e => { $('t-min').textContent = e.target.value + ' GB'; };
-  $('f-max').oninput = e => { $('t-max').textContent = e.target.value + ' GB'; };
+  $('f-min').oninput = e => { $('t-min').textContent = gbTxt(e.target.value); };
+  $('f-max').oninput = e => { $('t-max').textContent = gbTxt(e.target.value); };
+  $('b-ml-on').onclick = async () => {
+    const r = await api().aplicar_modo_leve(); await atualizaML(); S.cfg = (await api().get_state()).cfg; renderConfig();
+    toast(r && r.aplicado ? 'Modo leve ativado. Para voltar: Desfazer modo leve.' : 'Modo leve: nada a mudar (você já personalizou essas opções).');
+  };
+  $('b-ml-off').onclick = async () => {
+    await api().desfazer_modo_leve(); await atualizaML(); S.cfg = (await api().get_state()).cfg; renderConfig();
+    toast('Modo leve desfeito. Não será reativado sozinho.');
+  };
   $('f-min').onchange = async e => {
-    let v = +e.target.value; if (v > S.cfg.ram_gb) { v = S.cfg.ram_gb; e.target.value = v; $('t-min').textContent = v + ' GB'; }
+    let v = +e.target.value; if (v > S.cfg.ram_gb) { v = S.cfg.ram_gb; e.target.value = v; $('t-min').textContent = gbTxt(v); }
     await salvar({ ram_min_gb: v });
   };
-  $('f-max').onchange = async e => { await salvar({ ram_gb: +e.target.value }); render(); };
+  $('f-max').onchange = async e => {
+    const eraLeve = !!S.cfg.modo_leve_aplicado;
+    await salvar({ ram_gb: +e.target.value }); await atualizaML(); render();
+    if (!eraLeve && S.cfg.modo_leve_aplicado) toast('Modo leve ativado: ajustei só o que você não tinha mexido. Para desfazer: botão abaixo.');
+  };
   $('f-jvm').onchange = e => salvar({ jvm_args: e.target.value.trim() });
   const salvarTam = async () => {
     const w = Math.max(640, +$('f-w').value || 1920), h = Math.max(480, +$('f-h').value || 1080);

@@ -1,5 +1,13 @@
 [
  {
+  "data": "18/12/2026 15:43",
+  "titulo": "Atualização 18/12",
+  "itens": [
+   "Memória: perfis de JVM por faixa de RAM, modo leve e aviso para PCs com pouca RAM",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "18/12/2026 12:16",
   "titulo": "Atualização 18/12",
   "itens": [
@@ -146,15 +154,6 @@
   "titulo": "Atualização 17/12",
   "itens": [
    "Balões de fala, chat sobre a cabeça e sons novos dos NPCs"
-  ]
- },
- {
-  "data": "16/12/2026 21:27",
-  "titulo": "Atualização 16/12",
-  "itens": [
-   "Mapa do Viajante, NPCs mais rápidos, ajustes",
-   "Mods novos: Vaga-Lumes Mapa",
-   "Mods atualizados: 1"
   ]
  }
 ]
