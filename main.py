@@ -38,14 +38,22 @@ def _curar_pelo_manifesto() -> int:
         with urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=15) as r:
             return r.read()
     man = json.loads(ler(url).decode("utf-8"))
-    base, n = url.rsplit("/", 1)[0] + "/", 0
+    base = url.rsplit("/", 1)[0] + "/"
+    pend = []   # (destino, bytes): primeiro baixa e confere TUDO; só depois grava (main.py por último)
     for f in man.get("app", []):
         dest = ROOT / f["path"]
-        if dest.exists() and hashlib.sha1(dest.read_bytes()).hexdigest() == f["sha1"]:
-            continue
-        dado = ler(base + urllib.parse.quote(f["path"]))
+        try:
+            if dest.exists() and hashlib.sha1(dest.read_bytes()).hexdigest() == f["sha1"]:
+                continue
+        except OSError:
+            pass
+        u = base + urllib.parse.quote(f["path"])
+        dado = ler(u)
         if hashlib.sha1(dado).hexdigest() != f["sha1"]:
-            raise RuntimeError("sha1 diferente em " + f["path"])
+            raise RuntimeError("sha1 diferente em " + f["path"] + " (cache do GitHub, até 5 min: tente de novo depois)")
+        pend.append((dest, dado))
+    pend.sort(key=lambda x: x[0].name == "main.py" and x[0].parent == ROOT)
+    for dest, dado in pend:
         dest.parent.mkdir(parents=True, exist_ok=True)
         tmp = dest.with_name(dest.name + ".curar")
         tmp.write_bytes(dado)
@@ -57,8 +65,7 @@ def _curar_pelo_manifesto() -> int:
                 if i == 5:
                     raise
                 time.sleep(0.5 * (i + 1))
-        n += 1
-    return n
+    return len(pend)
 
 
 def _falha_de_inicio(tb: str) -> None:
@@ -702,19 +709,29 @@ class Api:
             threading.Thread(target=self._espera_fechar, args=(proc, esconder), daemon=True).start()
 
     def _preflight(self, game: Path) -> None:
-        """Antes de baixar/iniciar: pasta gravável, caminho, espaço em disco e RAM. Erro claro em pt-BR."""
-        instalado = game_mod.installed(game)
-        winsafe.checar_pasta_jogo(game, 1.0 if instalado else 8.0)
-        total = files.total_ram_gb()
-        livre = winsafe.memoria_livre_gb()
-        ram = int(self.cfg.get("ram_gb", 4))
-        vlog.log(f"Pré-checagem: disco livre {winsafe.livre_gb(game):.1f} GB, RAM {total} GB (livre {livre}), jogo usa {ram} GB")
-        if total < 6:
-            self._progress(0, f"Aviso: o PC tem só {total} GB de RAM. O jogo pode ficar lento ou fechar. Feche outros programas.")
-            time.sleep(3)
-        elif livre is not None and livre < min(ram, 4):
-            self._progress(0, f"Aviso: pouca memória livre ({livre:.1f} GB). Feche navegador e outros programas para o jogo não travar.")
-            time.sleep(3)
+        """Antes de baixar/iniciar: só AVISA (disco, caminho, RAM). Nunca bloqueia nem levanta erro:
+        se o problema for real, o erro verdadeiro do sistema aparece e é traduzido por mensagem_amigavel."""
+        try:
+            instalado = game_mod.installed(game)
+            livre_disco = winsafe.livre_gb(game)
+            total = files.total_ram_gb()
+            livre = winsafe.memoria_livre_gb()
+            ram = int(self.cfg.get("ram_gb", 4))
+            vlog.log(f"Pré-checagem: disco livre {livre_disco:.1f} GB, RAM {total} GB (livre {livre}), jogo usa {ram} GB, "
+                     f"pasta {len(str(game))} caracteres, gravável: {winsafe.pode_escrever(game)}")
+            aviso = ""
+            if livre_disco < (0.5 if instalado else 3.0):
+                aviso = f"Aviso: só {livre_disco:.1f} GB livres no disco. Se o download falhar, libere espaço."
+            elif total < 6:
+                aviso = f"Aviso: o PC tem só {total} GB de RAM. O jogo pode ficar lento ou fechar. Feche outros programas."
+            elif livre is not None and livre < min(ram, 4):
+                aviso = f"Aviso: pouca memória livre ({livre:.1f} GB). Feche navegador e outros programas para o jogo não travar."
+            if aviso:
+                vlog.log(aviso)
+                self._progress(0, aviso)
+                time.sleep(2)
+        except Exception:
+            vlog.exc("pré-checagem (ignorada)")
 
     def _espera_fechar(self, proc, escondido: bool) -> None:
         """Quando o Minecraft fecha, o launcher volta para a tela."""
@@ -906,7 +923,6 @@ def main():
     )
     try:   # janela fechada (X, Alt+F4, botão Sair): garante o fim do processo mesmo se o webview não retornar
         api.window.events.closed += lambda *a: _agenda_saida(1.5)
-        api.window.events.closing += lambda *a: _agenda_saida(8)
     except Exception:
         vlog.exc("eventos da janela")
     try:
