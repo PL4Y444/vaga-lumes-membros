@@ -1,5 +1,13 @@
 [
  {
+  "data": "18/12/2026 10:48",
+  "titulo": "Atualização 18/12",
+  "itens": [
+   "Corrige launcher que não abria e garante que fecha (rede de segurança ao fechar a janela)",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "18/12/2026 10:44",
   "titulo": "Atualização 18/12",
   "itens": [
@@ -152,15 +160,6 @@
   "itens": [
    "Mods novos: Vaga-Lumes Profissoes",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "16/12/2026 11:52",
-  "titulo": "Atualização 16/12",
-  "itens": [
-   "Mods novos: Vaga-Lumes Arrastar",
-   "Pacotes de textura/shaders alterados",
-   "Ajustes de configuração"
   ]
  }
 ]

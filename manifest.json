@@ -1,10 +1,10 @@
 {
- "versao": "2026-12-18 10:44",
+ "versao": "2026-12-18 10:48",
  "app": [
   {
    "path": "main.py",
-   "sha1": "bf687638d8819614ee3bd28b41ba10931400188b",
-   "size": 38899
+   "sha1": "6f510d9af3abd439d4284be07a85d6f1290c0ea5",
+   "size": 39777
   },
   {
    "path": "requirements.txt",
@@ -53,8 +53,8 @@
   },
   {
    "path": "launcher/winsafe.py",
-   "sha1": "b484908f6e481b81645848b1689649559436b79c",
-   "size": 8345
+   "sha1": "703df53a18b9e37831e22658e09b26cc871bb082",
+   "size": 8357
   },
   {
    "path": "ui/index.html",

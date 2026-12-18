@@ -483,7 +483,12 @@ class Api:
         return {"ok": True}
 
     def quit(self) -> None:
-        self.window.destroy()
+        _agenda_saida(4)   # se o destroy travar (WebView2), encerra mesmo assim; o jogo não é afetado
+        try:
+            self.window.destroy()
+        except Exception:
+            vlog.exc("destroy falhou")
+            os._exit(0)
 
     def minimize(self) -> None:
         self.window.minimize()
@@ -775,6 +780,14 @@ def _ajusta_inicio(api) -> None:
         api.window.on_top = True   # abriu em tela cheia: fica acima da barra de tarefas
 
 
+def _agenda_saida(seg: float) -> None:
+    """Rede de segurança: daemon que encerra o processo depois de `seg` s. O jogo (processo separado) segue rodando."""
+    def f():
+        time.sleep(seg)
+        os._exit(0)
+    threading.Thread(target=f, daemon=True).start()
+
+
 def main():
     import sys
     sys.excepthook = lambda *a: vlog.log("Erro não tratado: " + "".join(__import__("traceback").format_exception(*a)))
@@ -800,11 +813,19 @@ def main():
         frameless=True,
         easy_drag=False,
     )
-    if sys.platform == "win32":
-        webview.start(_ajusta_inicio, api, debug=False, gui="edgechromium")
-    else:   # ícone da janela só vale em GTK/Qt
-        png = ROOT / "assets" / "lampiao.png"
-        webview.start(debug=False, icon=str(png) if png.exists() else None)
+    try:   # janela fechada (X, Alt+F4, botão Sair): garante o fim do processo mesmo se o webview não retornar
+        api.window.events.closed += lambda *a: _agenda_saida(1.5)
+        api.window.events.closing += lambda *a: _agenda_saida(8)
+    except Exception:
+        vlog.exc("eventos da janela")
+    try:
+        if sys.platform == "win32":
+            webview.start(_ajusta_inicio, api, debug=False, gui="edgechromium")
+        else:   # ícone da janela só vale em GTK/Qt
+            png = ROOT / "assets" / "lampiao.png"
+            webview.start(debug=False, icon=str(png) if png.exists() else None)
+    except Exception:
+        vlog.exc("webview.start falhou")
     os._exit(0)  # fechou a janela: encerra o processo de vez (o jogo segue rodando)
 
 

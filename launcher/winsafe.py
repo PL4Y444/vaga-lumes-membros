@@ -18,11 +18,11 @@ def _transitorio(e: OSError) -> bool:
     return isinstance(e, PermissionError) or getattr(e, "winerror", None) in _TRANSITORIOS
 
 
-def tentar(fn, *args, tentativas: int = 6, espera: float = 0.5):
+def tentar(fn, *args, tentativas: int = 6, espera: float = 0.5, **kw):
     """Roda fn(*args); se o Windows/antivírus segurar o arquivo, espera e tenta de novo (0,5 s, 1 s, 1,5 s...)."""
     for i in range(tentativas):
         try:
-            return fn(*args)
+            return fn(*args, **kw)
         except FileNotFoundError:
             raise
         except OSError as e:
