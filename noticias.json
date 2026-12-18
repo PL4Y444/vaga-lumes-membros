@@ -1,5 +1,13 @@
 [
  {
+  "data": "18/12/2026 10:52",
+  "titulo": "Atualização 18/12",
+  "itens": [
+   "Launcher se cura sozinho se der erro ao abrir; erro.txt com versao e sistema",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "18/12/2026 10:48",
   "titulo": "Atualização 18/12",
   "itens": [
@@ -151,14 +159,6 @@
    "Mesa de profissões, teclas I/Y com telas novas e correção das folhas (Better-Leaves)",
    "Mods atualizados: 1",
    "Pacotes de textura/shaders alterados",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "16/12/2026 14:58",
-  "titulo": "Atualização 16/12",
-  "itens": [
-   "Mods novos: Vaga-Lumes Profissoes",
    "Launcher/tela inicial atualizados"
   ]
  }

@@ -10,13 +10,104 @@ import time
 import webbrowser
 from pathlib import Path
 
-import webview
-
-from launcher import core, files, remoto, winsafe
-from launcher import log as vlog
-from launcher import game as game_mod
-
 ROOT = Path(__file__).resolve().parent
+_FLAG_CURADO = "VAGALUMES_CURADO"   # a cópia que nasce de uma autocura não tenta curar de novo (sem loop)
+
+
+def _versao_boot() -> str:
+    try:
+        import hashlib
+        return hashlib.sha1((ROOT / "main.py").read_bytes()).hexdigest()[:7]
+    except Exception:
+        return "?"
+
+
+def _curar_pelo_manifesto() -> int:
+    """Só biblioteca padrão (funciona mesmo com o resto do launcher quebrado): baixa do manifesto
+    os arquivos do app que diferem. Retorna quantos trocou (0 = nada novo ou sem rede)."""
+    import hashlib, urllib.parse, urllib.request
+    url = "https://raw.githubusercontent.com/PL4Y444/vaga-lumes-membros/main/manifest.json"
+    try:
+        c = json.loads((ROOT / "config.json").read_text(encoding="utf-8-sig"))
+        if isinstance(c, dict) and c.get("manifest_url"):
+            url = c["manifest_url"]
+    except Exception:
+        pass
+    ua = {"User-Agent": "VagaLumesLauncher/1.0", "Cache-Control": "no-cache"}
+    def ler(u):
+        with urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=15) as r:
+            return r.read()
+    man = json.loads(ler(url).decode("utf-8"))
+    base, n = url.rsplit("/", 1)[0] + "/", 0
+    for f in man.get("app", []):
+        dest = ROOT / f["path"]
+        if dest.exists() and hashlib.sha1(dest.read_bytes()).hexdigest() == f["sha1"]:
+            continue
+        dado = ler(base + urllib.parse.quote(f["path"]))
+        if hashlib.sha1(dado).hexdigest() != f["sha1"]:
+            raise RuntimeError("sha1 diferente em " + f["path"])
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tmp = dest.with_name(dest.name + ".curar")
+        tmp.write_bytes(dado)
+        for i in range(6):   # antivírus segurando o arquivo: espera e tenta de novo
+            try:
+                os.replace(tmp, dest)
+                break
+            except OSError:
+                if i == 5:
+                    raise
+                time.sleep(0.5 * (i + 1))
+        n += 1
+    return n
+
+
+def _falha_de_inicio(tb: str) -> None:
+    """Erro antes/durante a abertura: 1x tenta baixar a correção e reabrir; senão grava erro.txt completo
+    (versão + SO + traceback) e avisa. Nunca volta (encerra o processo)."""
+    import sys, platform, traceback
+    extra = ""
+    if not (ROOT / ".git").exists() and not os.environ.get(_FLAG_CURADO):
+        try:
+            n = _curar_pelo_manifesto()
+            extra = f"autocura: {n} arquivo(s) atualizado(s)"
+            if n:
+                os.environ[_FLAG_CURADO] = "1"
+                args = sys.argv[1:] if getattr(sys, "frozen", False) else sys.argv
+                subprocess.Popen([sys.executable] + args, cwd=str(ROOT))
+                os._exit(0)
+        except Exception:
+            extra = "autocura falhou: " + traceback.format_exc().strip().splitlines()[-1]
+    try:
+        ed = (ROOT / "edicao.txt").read_text(encoding="utf-8").strip()
+    except Exception:
+        ed = "?"
+    txt = (f"Vaga-Lumes launcher {_versao_boot()} ({ed})\n{time.strftime('%Y-%m-%d %H:%M:%S')}\n"
+           f"{platform.platform()} | Python {platform.python_version()} | pasta {ROOT}\n{extra}\n\n{tb}")
+    try:
+        (ROOT / "erro.txt").write_text(txt, encoding="utf-8")
+    except Exception:
+        pass
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(0, "O launcher deu erro. Mande o arquivo erro.txt da pasta:\n" + str(ROOT), "Vaga-Lumes", 0x10)
+        except Exception:
+            pass
+    else:
+        print(txt, file=sys.stderr)
+    os._exit(1)
+
+
+try:
+    import webview
+
+    from launcher import core, files, remoto, winsafe
+    from launcher import log as vlog
+    from launcher import game as game_mod
+except Exception:   # módulo quebrado/faltando: o launcher se cura sozinho e tenta de novo
+    import traceback as _tb
+    _falha_de_inicio(_tb.format_exc())
+
 MODRINTH_PROFILE = Path.home() / ".var/app/com.modrinth.ModrinthApp/data/ModrinthApp/profiles/NeoForge 1.21.1 (1)"
 
 DEFAULTS = {
@@ -830,4 +921,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SystemExit:
+        raise
+    except BaseException:
+        import traceback as _tb
+        try:
+            vlog.exc("main falhou")
+        except Exception:
+            pass
+        _falha_de_inicio(_tb.format_exc())

@@ -1,10 +1,10 @@
 {
- "versao": "2026-12-18 10:48",
+ "versao": "2026-12-18 10:52",
  "app": [
   {
    "path": "main.py",
-   "sha1": "6f510d9af3abd439d4284be07a85d6f1290c0ea5",
-   "size": 39777
+   "sha1": "171e8f57ac37f7b1b194cc12b3dbcad6e2245c37",
+   "size": 43763
   },
   {
    "path": "requirements.txt",
