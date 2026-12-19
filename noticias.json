@@ -1,5 +1,14 @@
 [
  {
+  "data": "19/12/2026 13:13",
+  "titulo": "Atualização 19/12",
+  "itens": [
+   "Mods novos: NPCs, profissões e missões",
+   "Mods novos: Vaga-Lumes Missoes",
+   "Mods atualizados: 2"
+  ]
+ },
+ {
   "data": "19/12/2026 13:10",
   "titulo": "Atualização 19/12",
   "itens": [
@@ -146,14 +155,6 @@
   "itens": [
    "Mesas: face de baixo corrigida em todas as madeiras",
    "Pacotes de textura/shaders alterados"
-  ]
- },
- {
-  "data": "17/12/2026 13:13",
-  "titulo": "Atualização 17/12",
-  "itens": [
-   "Mochila aumenta peso, sem receitas de bancada, Vampirism removido",
-   "Mods removidos: Vampirism"
   ]
  }
 ]

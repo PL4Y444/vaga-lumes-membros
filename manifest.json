@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-19 13:09",
- "serie": 1797696578,
+ "versao": "2026-12-19 13:12",
+ "serie": 1797696754,
  "app": [
   {
    "path": "requirements.txt",
@@ -1061,16 +1061,22 @@
    "size": 260336
   },
   {
+   "path": "mods/vagalumes_missoes-1.0.0.jar",
+   "sha1": "9ec890818737d3c494e745724445e90cb4aed723",
+   "sha256": "0269bb342e76e678454d57719d48023e3efe9cf1d6dfb864b4b053cdb3ea2490",
+   "size": 176854
+  },
+  {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "c4bba4baf5dc55d7c2bcd112bf067b045157def5",
-   "sha256": "468c9892815e9228a5ddcbfe8243cc9d797030ddcd885735f2e7d1e4491c2a37",
-   "size": 287798
+   "sha1": "6d03565446d8b015cb9034ccd997ba6057041f6b",
+   "sha256": "1b62c689fc5ed0570912c5f1d180305774b1faef3f87afec6ae7a8b8f7228e31",
+   "size": 301045
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "1e655b20180ce466da64020578b36846777542fa",
-   "sha256": "df77c5bff4b99b7fdf61c9c37f2a2a78e36a3183eaa74785ea2fcd80d6f31303",
-   "size": 83163
+   "sha1": "062fc029efbb88f3f5f24e8eca7d39cdc60c8e12",
+   "sha256": "c15e61717b1bedc0d072ffa2e1caa4df926bd8e781143dfb7fae1f9bddc3d53f",
+   "size": 97685
   },
   {
    "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",
