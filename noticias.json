@@ -1,5 +1,13 @@
 [
  {
+  "data": "19/12/2026 18:09",
+  "titulo": "Atualização 19/12",
+  "itens": [
+   "Revisão: ping do servidor com limite de resposta; limpeza de estado só em caminhos seguros",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "19/12/2026 18:03",
   "titulo": "Atualização 19/12",
   "itens": [
@@ -154,14 +162,6 @@
   "itens": [
    "Corrige erro de download na atualização",
    "Pacotes de textura/shaders alterados",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "18/12/2026 10:38",
-  "titulo": "Atualização 18/12",
-  "itens": [
-   "Windows: retry antivírus, pasta curta p/ usuário com acento, checagem de disco/RAM, SSL, diagnóstico no relatório",
    "Launcher/tela inicial atualizados"
   ]
  }

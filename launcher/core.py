@@ -81,6 +81,8 @@ def ping_server(host: str, port: int, timeout: float = 2.0) -> dict | None:
             _read_varint(s)              # tamanho do pacote
             _read_varint(s)              # id do pacote
             size = _read_varint(s)
+            if size > 1_000_000:   # resposta absurda (servidor falso/lixo): não segura memória nem tempo
+                return None
             data = b""
             while len(data) < size:
                 chunk = s.recv(size - len(data))

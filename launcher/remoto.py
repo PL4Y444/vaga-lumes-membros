@@ -280,7 +280,7 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
 
     # remove o que você tirou do modpack (só arquivos que vieram dele)
     for p in antes:
-        if p not in agora:
+        if p not in agora and assinatura._caminho_ok(p):   # estado local adulterado não apaga fora da pasta do jogo
             for alvo in (game / p, game / (p + ".disabled")):
                 winsafe.apagar(alvo)
 
