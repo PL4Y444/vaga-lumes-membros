@@ -1,5 +1,13 @@
 [
  {
+  "data": "19/12/2026 13:51",
+  "titulo": "Atualização 19/12",
+  "itens": [
+   "Regras de classe: Minerador só minera, sem exceção de dono",
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "19/12/2026 13:37",
   "titulo": "Atualização 19/12",
   "itens": [
@@ -143,13 +151,6 @@
   "itens": [
    "Downloads mais robustos: 5 tentativas, retomada e causa real no relatório",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "17/12/2026 18:34",
-  "titulo": "Atualização 17/12",
-  "itens": [
-   "Pacotes de textura/shaders alterados"
   ]
  },
  {
