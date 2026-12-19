@@ -1,5 +1,14 @@
 [
  {
+  "data": "19/12/2026 13:29",
+  "titulo": "Atualização 19/12",
+  "itens": [
+   "Perelom + Médico atende outros",
+   "Mods novos: Perelom",
+   "Mods atualizados: 2"
+  ]
+ },
+ {
   "data": "19/12/2026 13:13",
   "titulo": "Atualização 19/12",
   "itens": [
@@ -147,14 +156,6 @@
   "titulo": "Atualização 17/12",
   "itens": [
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "17/12/2026 13:28",
-  "titulo": "Atualização 17/12",
-  "itens": [
-   "Mesas: face de baixo corrigida em todas as madeiras",
-   "Pacotes de textura/shaders alterados"
   ]
  }
 ]

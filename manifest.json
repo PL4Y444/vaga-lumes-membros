@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-19 13:19",
- "serie": 1797697194,
+ "versao": "2026-12-19 13:29",
+ "serie": 1797697749,
  "app": [
   {
    "path": "requirements.txt",
@@ -863,6 +863,12 @@
    "size": 1420430
   },
   {
+   "path": "mods/perelom-neoforge1.21.1-1.0.0.jar",
+   "sha1": "24cd649cd31090fefccffc41ac0bd4feabd337c8",
+   "sha256": "df0bf1d440312b9080d53a649214b0080868078ef8ec5a5adeba605275028db5",
+   "size": 170811
+  },
+  {
    "path": "mods/piggyback-neoforge-1.21.1-1.1.1.jar",
    "sha1": "fac0a2ee129f6ba88538fdc19d2cd10ff12d9328",
    "sha256": "a9712c6d333302297db876beb973e105097e2660a22157c083c94954222c14eb",
@@ -1044,9 +1050,9 @@
   },
   {
    "path": "mods/vagalumes_especies-1.0.0.jar",
-   "sha1": "73002098d75621e40c1c0a3013d0752c248f1874",
-   "sha256": "7839fb62915caf30b34352433bec2d72bc5920bc100053b2821aa4b5cc9ad8d9",
-   "size": 3043592
+   "sha1": "829f9f7faecc664df954f4cb7eba9de26cae76a0",
+   "sha256": "1461922678a3228f6214a07a72b315401c5584d175b5911ad100982589a886d6",
+   "size": 3040868
   },
   {
    "path": "mods/vagalumes_mapa-1.0.0.jar",
@@ -1074,9 +1080,9 @@
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "062fc029efbb88f3f5f24e8eca7d39cdc60c8e12",
-   "sha256": "c15e61717b1bedc0d072ffa2e1caa4df926bd8e781143dfb7fae1f9bddc3d53f",
-   "size": 97685
+   "sha1": "26aad44a16680cdc65b3b8bdafa9fcd8269b34bc",
+   "sha256": "1001fe84c74d4417712494eb7773979ebb7ca136f17369889313303af2baeac3",
+   "size": 102329
   },
   {
    "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",
