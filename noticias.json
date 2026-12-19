@@ -1,5 +1,14 @@
 [
  {
+  "data": "19/12/2026 13:10",
+  "titulo": "Atualização 19/12",
+  "itens": [
+   "Telas novas do jogo e launcher renovado",
+   "Mods novos: Vaga-Lumes Menu",
+   "Mods removidos: Vagalumes Menu"
+  ]
+ },
+ {
   "data": "19/12/2026 12:33",
   "titulo": "Atualização 19/12",
   "itens": [
@@ -145,14 +154,6 @@
   "itens": [
    "Mochila aumenta peso, sem receitas de bancada, Vampirism removido",
    "Mods removidos: Vampirism"
-  ]
- },
- {
-  "data": "17/12/2026 13:00",
-  "titulo": "Atualização 17/12",
-  "itens": [
-   "Mochila aumenta capacidade de peso",
-   "Mods atualizados: 1"
   ]
  }
 ]
