@@ -134,6 +134,19 @@ def sync(source: Path, game: Path, optional: dict, progress, deep: bool = False)
         elif deep and _sha1(dest) != _sha1(p):
             winsafe.copiar(p, dest)
             repaired += 1
+    # versões antigas dos mods próprios (vagalumes_x-1.0.0.jar ao lado do 1.1.0): o jogo carregaria os dois
+    try:
+        import re as _re
+        def _id(n):
+            m = _re.match(r"^(vagalumes[_-][a-z0-9_]+?)-\d[\w.+-]*\.jar$", n)
+            return m.group(1) if m else None
+        atuais = {p.name for p in src}
+        ids = {_id(n) for n in atuais} - {None}
+        for f in mods_dir.iterdir():
+            if f.is_file() and f.name not in atuais and _id(f.name) in ids:
+                winsafe.apagar(f) if hasattr(winsafe, "apagar") else f.unlink()
+    except Exception:
+        pass
     # configs: só copia o que falta, nunca sobrescreve o que o jogador mudou
     progress(85, "Verificando configurações")
     for folder in ("config", "defaultconfigs"):

@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-19 13:54",
- "serie": 1797699284,
+ "versao": "2026-12-19 14:16",
+ "serie": 1797700609,
  "app": [
   {
    "path": "requirements.txt",
@@ -52,9 +52,9 @@
   },
   {
    "path": "launcher/files.py",
-   "sha1": "19d8365549caf4f9ff4a6a314709bb36ace40109",
-   "sha256": "206b8ed2b5d56c0090265afb4d82af34a1bb76634980cc5c9e67734e51e25723",
-   "size": 7651
+   "sha1": "2bf2f96c9981416372a72dbc2cb02baaef22df60",
+   "sha256": "37576241e21df988a719bd5773f0250706d0d5d729df0fe7d8ccaa118269ecd4",
+   "size": 8253
   },
   {
    "path": "launcher/game.py",
@@ -1044,9 +1044,9 @@
   },
   {
    "path": "mods/vagalumes_especies-1.0.0.jar",
-   "sha1": "829f9f7faecc664df954f4cb7eba9de26cae76a0",
-   "sha256": "1461922678a3228f6214a07a72b315401c5584d175b5911ad100982589a886d6",
-   "size": 3040868
+   "sha1": "1a85dd0d4cbb6bf9010177fdea9690069aacf277",
+   "sha256": "fb9a8332faf27848224254eb6c4f2f3a2bc238efff72ac51a346d07769aad9c0",
+   "size": 3042253
   },
   {
    "path": "mods/vagalumes_mapa-1.0.0.jar",
@@ -1055,10 +1055,10 @@
    "size": 29274
   },
   {
-   "path": "mods/vagalumes_menu-1.1.0.jar",
-   "sha1": "a8cfcc993d0fa2df2335dd4ff95c5dcc6c8b682c",
-   "sha256": "cef8c92b9b6cfd5ba5b838e74e26c75f0deffc13218a2d4daa1424e126e194bd",
-   "size": 260336
+   "path": "mods/vagalumes_menu-1.1.1.jar",
+   "sha1": "c93b0e8a2237ea98d9b79f7dcf7dab5368080112",
+   "sha256": "3519bf1a608e9809ccaa66d6466c3c003cbf609b858868345e222837e672014b",
+   "size": 260034
   },
   {
    "path": "mods/vagalumes_missoes-1.0.0.jar",
@@ -1074,9 +1074,9 @@
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "d454a84c60cb83d245bf0f38e2aa467e30b77f65",
-   "sha256": "53168e6d99e00d01e7900e736c540e4fd4cf571c009ae495b98dd466cfd9fa2d",
-   "size": 101868
+   "sha1": "d48c4101729d837809875737b56996f5f6d86d9b",
+   "sha256": "068421621bca8e72a82102501366ff7866671284052afe1cc7f2d1367cd1fa7f",
+   "size": 118412
   },
   {
    "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",

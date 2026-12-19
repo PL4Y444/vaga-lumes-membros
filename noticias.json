@@ -1,5 +1,16 @@
 [
  {
+  "data": "19/12/2026 14:17",
+  "titulo": "Atualização 19/12",
+  "itens": [
+   "Lenhador autoriza, dieta/criativo, tela corrigida",
+   "Mods novos: Vaga-Lumes Menu",
+   "Mods removidos: Vagalumes Menu",
+   "Mods atualizados: 2",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "19/12/2026 13:51",
   "titulo": "Atualização 19/12",
   "itens": [
@@ -151,13 +162,6 @@
   "itens": [
    "Downloads mais robustos: 5 tentativas, retomada e causa real no relatório",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "17/12/2026 18:34",
-  "titulo": "Atualização 17/12",
-  "itens": [
-   "Pacotes de textura/shaders alterados"
   ]
  }
 ]
