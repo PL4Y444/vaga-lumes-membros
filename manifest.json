@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-19 13:32",
- "serie": 1797697959,
+ "versao": "2026-12-19 13:36",
+ "serie": 1797698177,
  "app": [
   {
    "path": "requirements.txt",
@@ -861,12 +861,6 @@
    "sha1": "571a812d8414eafb830fac85d04c70fbef5ec877",
    "sha256": "f90b2900ae0b6d55cbdd9dab4a4f09813d2395436ae1ec21d18972b3dd0efc1a",
    "size": 1420430
-  },
-  {
-   "path": "mods/perelom-neoforge1.21.1-1.0.0.jar",
-   "sha1": "24cd649cd31090fefccffc41ac0bd4feabd337c8",
-   "sha256": "df0bf1d440312b9080d53a649214b0080868078ef8ec5a5adeba605275028db5",
-   "size": 170811
   },
   {
    "path": "mods/piggyback-neoforge-1.21.1-1.1.1.jar",

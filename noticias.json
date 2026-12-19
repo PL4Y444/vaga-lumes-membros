@@ -1,5 +1,13 @@
 [
  {
+  "data": "19/12/2026 13:37",
+  "titulo": "Atualização 19/12",
+  "itens": [
+   "Corrige: remove Perelom",
+   "Mods removidos: Perelom"
+  ]
+ },
+ {
   "data": "19/12/2026 13:29",
   "titulo": "Atualização 19/12",
   "itens": [
@@ -149,13 +157,6 @@
   "titulo": "Atualização 17/12",
   "itens": [
    "Pacotes de textura/shaders alterados"
-  ]
- },
- {
-  "data": "17/12/2026 18:02",
-  "titulo": "Atualização 17/12",
-  "itens": [
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
