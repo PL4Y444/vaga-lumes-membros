@@ -123,7 +123,7 @@ def teste_configs_mods():
         shutil.rmtree(d, ignore_errors=True)
 
 def teste_avisos():
-    ok(O.aviso_ram(2, 8) and O.aviso_ram(2.5, 8) and O.aviso_ram(3, 8) and not O.aviso_ram(4, 8), "aviso so para RAM baixa")
+    ok(O.aviso_ram(2, 8) and O.aviso_ram(2.5, 8) and O.aviso_ram(3, 8) and not O.aviso_ram(4, 16), "aviso so para RAM baixa")
     ok("so 4 GB" in O.aviso_ram(6, 4), "aviso RAM maior que a do PC")
     ok([O.ram_num(x) for x in (2.4, "2.5", 3.2, None)] == [2.5, 2.5, 3, 4], "ram_num arredonda em 0,5")
 

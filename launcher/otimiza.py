@@ -258,11 +258,16 @@ def aviso_ram(ram_gb, total_gb) -> str:
         if total_gb <= 6:
             return (f"O PC tem so {total_gb} GB de RAM: o jogo pode ficar pesado. Feche outros programas, "
                     "use o modo leve e prefira 2,5 ou 3 GB para o jogo.")
+        if r < 2.5:
+            return (f"Com {fmt_gb(r)} GB o Vaga-Lumes fica apertado: pode travar ou fechar. "
+                    "O minimo recomendado e 2,5 GB (3 GB e mais folgado). Use o modo leve e feche outros programas.")
         if r <= 2.5:
-            return (f"Com {fmt_gb(r)} GB o Vaga-Lumes fica no limite: pode travar ou fechar. "
-                    "Use o modo leve, feche outros programas e, se der, escolha 3 ou 4 GB.")
+            return (f"Com {fmt_gb(r)} GB o jogo roda (minimo recomendado), mas sem muita folga. "
+                    "Use o modo leve, feche outros programas e, se der, escolha 3 GB.")
         if r <= 3:
-            return f"Com {fmt_gb(r)} GB o jogo roda, mas pode engasgar em areas grandes. O modo leve ajuda."
+            return f"Com {fmt_gb(r)} GB o jogo roda bem, mas pode engasgar em areas grandes. O modo leve ajuda."
+        if total_gb <= 8 and r > 3:
+            return f"Dica: em PC de {total_gb} GB, 3 GB para o jogo costuma ser o ideal (sobra RAM pro sistema)."
     except Exception:
         pass
     return ""

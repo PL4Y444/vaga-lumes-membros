@@ -1,5 +1,14 @@
 [
  {
+  "data": "19/12/2026 18:03",
+  "titulo": "Atualização 19/12",
+  "itens": [
+   "Otimizacao de memoria: imagens menores, aviso de RAM (minimo 2,5 GB; 3 GB para PC de 8 GB)",
+   "Mods atualizados: 2",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "19/12/2026 14:17",
   "titulo": "Atualização 19/12",
   "itens": [
@@ -153,14 +162,6 @@
   "titulo": "Atualização 18/12",
   "itens": [
    "Windows: retry antivírus, pasta curta p/ usuário com acento, checagem de disco/RAM, SSL, diagnóstico no relatório",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "18/12/2026 10:35",
-  "titulo": "Atualização 18/12",
-  "itens": [
-   "Downloads mais robustos: 5 tentativas, retomada e causa real no relatório",
    "Launcher/tela inicial atualizados"
   ]
  }

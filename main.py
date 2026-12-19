@@ -301,7 +301,7 @@ class Api:
         try:   # instalacao nova (config.json sem ram_gb): 4 GB se o PC tem >= 8 GB, senao 3 GB. Quem ja tem RAM salva nao muda.
             salvo = json.loads(core.CONFIG_PATH.read_text(encoding="utf-8-sig")) if core.CONFIG_PATH.exists() else {}
             if not isinstance(salvo, dict) or "ram_gb" not in salvo:
-                self.cfg["ram_gb"] = 4 if files.total_ram_gb() >= 8 else 3
+                self.cfg["ram_gb"] = 4 if files.total_ram_gb() > 8.5 else 3
                 self.cfg["ram_min_gb"] = min(self.cfg.get("ram_min_gb", 2), self.cfg["ram_gb"])
         except Exception:
             pass
