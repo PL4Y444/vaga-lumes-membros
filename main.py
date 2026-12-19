@@ -1130,6 +1130,44 @@ def icone_atalhos() -> None:
         pass
 
 
+def registrar_app() -> None:
+    """Windows: aparece em 'Aplicativos instalados' (com Desinstalar). Roda a cada abertura, então vale também p/ instalações antigas."""
+    if ROOT.name != "Vaga-Lumes":
+        return   # só a instalação real (não rodando da pasta de desenvolvimento)
+    try:
+        import winreg
+        raiz = str(ROOT)
+        raiz_ps = raiz.replace("'", "''")   # apóstrofo quebraria a string do PowerShell
+        ps1 = ROOT / "desinstalar.ps1"
+        ps1.write_text(
+            "Add-Type -AssemblyName System.Windows.Forms\n"
+            "$r=[System.Windows.Forms.MessageBox]::Show('Desinstalar o launcher Vaga-Lumes? (O jogo e seus mundos em outra pasta não são apagados.)','Vaga-Lumes','YesNo','Question')\n"
+            "if($r -ne 'Yes'){exit}\n"
+            "Stop-Process -Name 'Vaga-Lumes' -Force -ErrorAction SilentlyContinue\n"
+            "Start-Sleep 2\n"
+            "foreach($d in @([Environment]::GetFolderPath('Desktop'),(Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs'))){Remove-Item (Join-Path $d 'Vaga-Lumes.lnk') -Force -ErrorAction SilentlyContinue}\n"
+            "Remove-Item 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Vaga-Lumes' -Force -ErrorAction SilentlyContinue\n"
+            f'Start-Process cmd -WindowStyle Hidden -ArgumentList \'/c timeout /t 3 /nobreak >nul & rmdir /s /q "{raiz_ps}"\'\n',
+            encoding="utf-8-sig")
+        chave = winreg.CreateKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Vaga-Lumes")
+        ico = ROOT / "assets" / "lampiao.ico"
+        for nome, tipo, val in (
+            ("DisplayName", winreg.REG_SZ, "Vaga-Lumes"),
+            ("Publisher", winreg.REG_SZ, "Vaga-Lumes"),
+            ("DisplayVersion", winreg.REG_SZ, versao_launcher()),
+            ("InstallLocation", winreg.REG_SZ, raiz),
+            ("DisplayIcon", winreg.REG_SZ, str(ico) if ico.exists() else str(ROOT / "Vaga-Lumes.exe")),
+            ("UninstallString", winreg.REG_SZ,
+             f'powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "{ps1}"'),
+            ("NoModify", winreg.REG_DWORD, 1),
+            ("NoRepair", winreg.REG_DWORD, 1),
+        ):
+            winreg.SetValueEx(chave, nome, 0, tipo, val)
+        winreg.CloseKey(chave)
+    except Exception:
+        vlog.exc("registrar_app falhou")
+
+
 def _ajusta_inicio(api) -> None:
     """Windows: a janela criada abre um pouco menor que o tamanho salvo (moldura do frameless).
     Depois que a janela aparece, reaplica o tamanho salvo (quando não está em tela cheia)."""
@@ -1154,6 +1192,7 @@ def main():
     auto_update()
     if sys.platform == "win32":
         threading.Thread(target=icone_atalhos, daemon=True).start()
+        threading.Thread(target=registrar_app, daemon=True).start()
         try:
             garantir_webview2()
         except Exception:

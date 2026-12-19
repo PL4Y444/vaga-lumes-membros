@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-18 18:13",
- "serie": 1797628416,
+ "versao": "2026-12-19 12:33",
+ "serie": 1797694401,
  "app": [
   {
    "path": "requirements.txt",
@@ -178,9 +178,9 @@
   },
   {
    "path": "main.py",
-   "sha1": "f5a279989efad94f7ee1cdb64e33c49271715b86",
-   "sha256": "902d66c8c4639351332a84d51399aad17a37f12e3d82e43955599adee385a53a",
-   "size": 59293
+   "sha1": "267e6c1e1293e26c0639045c2df809d9e1b6ff22",
+   "sha256": "14908dc61858ea4d7aa8d6428319ceb4b4f662416293256631a1eaf680f6777f",
+   "size": 61738
   }
  ],
  "modpack": [
