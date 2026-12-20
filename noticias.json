@@ -1,5 +1,14 @@
 [
  {
+  "data": "20/12/2026 20:55",
+  "titulo": "Atualização 20/12",
+  "itens": [
+   "Removido pacote FA+Player (corrige armadura, elytra e animacao do jogador)",
+   "Pacotes de textura/shaders alterados",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "20/12/2026 20:46",
   "titulo": "Atualização 20/12",
   "itens": [
@@ -156,14 +165,6 @@
    "Telas novas do jogo e launcher renovado",
    "Mods novos: Vaga-Lumes Menu",
    "Mods removidos: Vagalumes Menu"
-  ]
- },
- {
-  "data": "19/12/2026 12:33",
-  "titulo": "Atualização 19/12",
-  "itens": [
-   "Aparece em Aplicativos instalados (com Desinstalar)",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]

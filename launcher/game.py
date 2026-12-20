@@ -366,7 +366,7 @@ def build_command(game: Path, version: dict, java: str, cfg: dict) -> list[str]:
 
 
 # pacotes de recursos do modpack (o botão de pacotes foi tirado do jogo)
-PACKS = 'resourcePacks:["serilum_mod_translations","vanilla","fabric","mod_resources","moonlight:merged_pack","vinery:bushy_leaves","continuity:glass_pane_culling_fix","file/Excalibur_V26.3_01.zip","file/Better-Leaves-9.6.zip","file/FA+All_Extensions-v1.10.2.zip","file/FA+Player-v1.1.zip","file/FreshAnimations_v1.11.2_1.20+.zip","file/VagaLumes-Ajustes.zip","file/VagaLumes-Mesa.zip","continuity:default","black_icons","classic_icons","white_icons"]'
+PACKS = 'resourcePacks:["serilum_mod_translations","vanilla","fabric","mod_resources","moonlight:merged_pack","vinery:bushy_leaves","continuity:glass_pane_culling_fix","file/Excalibur_V26.3_01.zip","file/Better-Leaves-9.6.zip","file/FA+All_Extensions-v1.10.2.zip","file/FreshAnimations_v1.11.2_1.20+.zip","file/VagaLumes-Ajustes.zip","file/VagaLumes-Mesa.zip","continuity:default","black_icons","classic_icons","white_icons"]'
 
 
 def aplicar_packs(game: Path) -> None:

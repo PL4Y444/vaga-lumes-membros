@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-20 20:45",
- "serie": 1797810335,
+ "versao": "2026-12-20 20:54",
+ "serie": 1797810883,
  "app": [
   {
    "path": "requirements.txt",
@@ -58,9 +58,9 @@
   },
   {
    "path": "launcher/game.py",
-   "sha1": "843a27c693d193bb51ddbef43b00f337090d8309",
-   "sha256": "e56cc178e6854c20ded8e9818f334fff6aa8e21d5c3c13e339c2c9e8d527933d",
-   "size": 20361
+   "sha1": "a5cd1c181f0870a8afa165a7211dc1c6d965c8e1",
+   "sha256": "81c640d4a71626c39d12178ffb56f96b7b970ae757cc57aa207bd7ba84787926",
+   "size": 20335
   },
   {
    "path": "launcher/remoto.py",
@@ -2619,12 +2619,6 @@
    "sha1": "1783bd438cd4b4eb11ae450efb86f007303ece24",
    "sha256": "01052c5861dbc5920872c469d07481152ef48256bc9cea1652a99a0c8316e196",
    "size": 551933
-  },
-  {
-   "path": "resourcepacks/FA+Player-v1.1.zip",
-   "sha1": "122e397af111e3dc5fb6b60004aad9464980f13a",
-   "sha256": "9ee3ae5b2fe5cd980e4041429dc66d88243f5f2420e2814e5361c746ad937f33",
-   "size": 110203
   },
   {
    "path": "resourcepacks/FreshAnimations_v1.11.2_1.20+.zip",
