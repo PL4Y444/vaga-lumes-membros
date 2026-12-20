@@ -127,11 +127,12 @@ async function entrar(){
  if(!$('a').checked){estado('info','Marque a caixa de consentimento para continuar.');$('a').focus();return}
  ocupado=true;$('e').disabled=true;$('et').textContent='Verificando…';estado('carregando','');
  let r;
- try{r=await api.entrar($('u').value,$('p').value,$('a').checked,$('t').value)}catch(e){r={ok:false,msg:'Não foi possível iniciar.'}}
- $('e').disabled=false;$('et').textContent='Entrar';ocupado=false;
+ try{r=await api.entrar($('u').value,$('p').value,$('a').checked,$('t').value)}catch(e){r={ok:false,retry:true,msg:'Sem conexão com o servidor agora. Clique em Tentar de novo.'}}
+ $('e').disabled=false;$('et').textContent=r.retry?'Tentar de novo':'Entrar';ocupado=false;
  if(r.ok){estado('ok','Acesso liberado. Abrindo o launcher…');$('e').disabled=true;$('et').textContent='Entrando…';return}
  if(r.fatal){$('fim-t').textContent=(r.msg||'Não foi possível iniciar.').replace(/\s*Encerrando\.?$/,'');estado('fatal','');return}
  if(r.totp){$('cp-t').classList.add('vis');$('t').focus();estado('info',r.msg||'Digite o código de 6 dígitos do app autenticador.');return}
+ if(r.retry){estado('erro',r.msg);return}
  estado('erro',r.msg||'Usuário ou senha inválidos');$('p').value='';$('p').focus();
 }
 $('e').onclick=entrar;

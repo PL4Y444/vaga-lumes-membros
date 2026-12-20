@@ -65,7 +65,7 @@ def post(rota: str, corpo: dict, cn: str = None, timeout: float = 20) -> dict:
     cn = cn or corpo.get("cn") or novo_cn()
     corpo = dict(corpo, cn=cn)
     # 1) endereco descoberto (assinado), guardado em memoria; 2) o embutido como fallback
-    if not _cache["base"] or time.time() - _cache["t"] > 600:
+    if not _cache["base"] or time.time() - _cache["t"] > 120:
         _cache["base"], _cache["t"] = descobrir(), time.time()
     bases = [b for b in (_cache["base"], C.BACKEND_URL) if b]
     for i, b in enumerate(bases):

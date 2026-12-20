@@ -99,7 +99,9 @@ class Portal:
             if self.erros >= MAX_ERROS_LOCAIS:
                 return self._fatal()
             return {"ok": False, "msg": MSG_CRED}
-        except Exception:   # rede, assinatura, timeout, pacote invalido...
+        except Exception as e:   # assinatura, pacote invalido...; falha de REDE nao fecha: avisa e deixa tentar de novo
+            if isinstance(e, rede.Falha) and str(e).startswith("rede"):
+                return {"ok": False, "retry": True, "msg": "Sem conexão com o servidor agora. Clique em Tentar de novo."}
             return self._fatal()
         finally:
             self._ocupado.release()
@@ -143,7 +145,8 @@ class Portal:
                     falhas = 0
                 except Exception:
                     falhas += 1
-                    if falhas >= 3:
+                    rede._cache["base"], rede._cache["t"] = None, 0   # relê a URL atualizada do GitHub na próxima
+                    if falhas >= 20:   # ~20 pulsos seguidos sem rede (queda longa): so entao fecha
                         break
             self.apaga_passe()
             self.sair()

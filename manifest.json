@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-20 17:56",
- "serie": 1797800212,
+ "versao": "2026-12-20 18:51",
+ "serie": 1797803467,
  "app": [
   {
    "path": "requirements.txt",
@@ -1248,9 +1248,9 @@
   },
   {
    "path": "mods/vagalumes_monstros-1.0.0.jar",
-   "sha1": "96d6858659547400dc33a525c58c0f36d04dce1e",
-   "sha256": "6c43de29dcc842f733947f162077280d6a6d8d2af518c3d7a3f0eaf27cc38abe",
-   "size": 18385787
+   "sha1": "14af13b05b88a7dc980c68dcd05ded3e43bb1b20",
+   "sha256": "64a27bf7bf9abe22ed7f00231b7a5a335081f540642409664e9f527468bc7a0e",
+   "size": 18385792
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
@@ -2667,12 +2667,6 @@
    "sha1": "d975d25c9686de5f10e8b86c8518613cdf3f040a",
    "sha256": "120897768eaa8cb1f14a3e98f88dff009ae3204ee3b96904a4fe8586edfc1ead",
    "size": 3800987
-  },
-  {
-   "path": "shaderpacks/photon_v1.4.zip",
-   "sha1": "96c7730f5891a42e39bbf1f0f5a98fa99628a7fe",
-   "sha256": "da0929b38f5fd99befaaa8cd141cbf60e1fad05b92d916d0eeeee7c79f86c0fd",
-   "size": 3857333
   }
  ]
 }
