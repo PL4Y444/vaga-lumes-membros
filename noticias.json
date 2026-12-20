@@ -1,5 +1,12 @@
 [
  {
+  "data": "20/12/2026 20:46",
+  "titulo": "Atualização 20/12",
+  "itens": [
+   "Ajuste animação: não deita ao bater com arma pesada"
+  ]
+ },
+ {
   "data": "20/12/2026 20:42",
   "titulo": "Atualização 20/12",
   "itens": [
@@ -156,13 +163,6 @@
   "titulo": "Atualização 19/12",
   "itens": [
    "Aparece em Aplicativos instalados (com Desinstalar)",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "18/12/2026 18:14",
-  "titulo": "Atualização 18/12",
-  "itens": [
    "Launcher/tela inicial atualizados"
   ]
  }
