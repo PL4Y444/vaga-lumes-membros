@@ -1,5 +1,13 @@
 [
  {
+  "data": "20/12/2026 01:14",
+  "titulo": "Atualização 20/12",
+  "itens": [
+   "Launcher reabre de forma confiável após atualizar; cenário novo",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "20/12/2026 01:10",
   "titulo": "Atualização 20/12",
   "itens": [
@@ -157,14 +165,6 @@
   "titulo": "Atualização 18/12",
   "itens": [
    "Correção: launcher mais robusto (atualização tudo-ou-nada, checagens só avisam)",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "18/12/2026 10:52",
-  "titulo": "Atualização 18/12",
-  "itens": [
-   "Launcher se cura sozinho se der erro ao abrir; erro.txt com versao e sistema",
    "Launcher/tela inicial atualizados"
   ]
  }

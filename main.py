@@ -1065,14 +1065,34 @@ _FLAG_REABERTO = "VAGALUMES_REABERTO"
 
 
 def reabrir() -> None:
-    """Abre uma nova cópia do launcher e encerra esta (exe congelado: sys.executable já é o .exe)."""
+    """Abre uma nova cópia do launcher e encerra esta. Só encerra se a nova cópia realmente subiu e continua viva."""
     import sys
-    if os.environ.get(_FLAG_REABERTO):
+    # guarda anti-loop: só vale se a cópia anterior reabriu há menos de 2 min (antes a marca ficava para sempre)
+    try:
+        if time.time() - float(os.environ.get(_FLAG_REABERTO, "0")) < 120:
+            vlog.log("Reabrir ignorado: já reabriu há poucos segundos")
+            return
+    except ValueError:
+        pass
+    args = sys.argv[1:] if getattr(sys, "frozen", False) else [str(Path(sys.argv[0]).resolve())] + sys.argv[1:]
+    env = dict(os.environ)
+    env[_FLAG_REABERTO] = str(time.time())
+    extra = {}
+    if sys.platform == "win32":
+        extra["creationflags"] = 0x00000008 | 0x00000200 | 0x08000000   # DETACHED | NEW_GROUP | NO_WINDOW
+    else:
+        extra["start_new_session"] = True
+    vlog.log("Launcher reabrindo (atualização): " + " ".join([sys.executable] + args))
+    try:
+        p = subprocess.Popen([sys.executable] + args, cwd=str(ROOT), env=env, stdin=subprocess.DEVNULL,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True, **extra)
+        time.sleep(2.5)
+        if p.poll() is not None:
+            vlog.log(f"Nova cópia morreu (código {p.returncode}); continuo nesta")
+            return
+    except Exception:
+        vlog.exc("Não consegui reabrir o launcher")
         return
-    os.environ[_FLAG_REABERTO] = "1"
-    vlog.log("Launcher reabrindo (atualização): este processo encerra e outro abre")
-    args = sys.argv[1:] if getattr(sys, "frozen", False) else sys.argv
-    subprocess.Popen([sys.executable] + args, cwd=str(ROOT))
     os._exit(0)
 
 
