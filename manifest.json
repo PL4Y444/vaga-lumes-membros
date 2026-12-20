@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-20 18:54",
- "serie": 1797803692,
+ "versao": "2026-12-20 19:27",
+ "serie": 1797805648,
  "app": [
   {
    "path": "requirements.txt",
@@ -1223,10 +1223,10 @@
    "size": 2215249
   },
   {
-   "path": "mods/vagalumes_habcli-1.0.0.jar",
-   "sha1": "567c87a4ca9e72e4c2934fb7f3af40b2182b4be1",
-   "sha256": "17d04ab76e5febd3828024aa49c7b1143b085cc7ab36a08c48f14ea097cd04a8",
-   "size": 9935
+   "path": "mods/vagalumes_habcli-1.1.0.jar",
+   "sha1": "29d544bc4c3d6a5d81e44a369ea53ceed5248ff3",
+   "sha256": "5eccd12c2d4fba097c040a6e856d9dc2afa74c6ed7ece9ac923821663b2adaa3",
+   "size": 157891
   },
   {
    "path": "mods/vagalumes_mapa-1.0.0.jar",
