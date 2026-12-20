@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-20 19:36",
- "serie": 1797806213,
+ "versao": "2026-12-20 20:37",
+ "serie": 1797809852,
  "app": [
   {
    "path": "requirements.txt",
@@ -352,9 +352,9 @@
   },
   {
    "path": "main.py",
-   "sha1": "bbf307a0958efbd4fc12503e83d5d1898c351c72",
-   "sha256": "5ed64cee18aed2c422b37fd7c84c83d0a78afcb617e066ba5a0d60d2673ac70a",
-   "size": 63888
+   "sha1": "917c44c2b6ef10cd1546b8ce3c63f9e8de18537e",
+   "sha256": "1159a18dafbe7a000fe5d18a134c3df4d9680f7348c64717f988cdb051dc0b1d",
+   "size": 63960
   }
  ],
  "modpack": [
@@ -1242,9 +1242,9 @@
   },
   {
    "path": "mods/vagalumes_missoes-1.0.0.jar",
-   "sha1": "30ef13d079499d2a42f06da075dc8c33fddce473",
-   "sha256": "f5897a7e7eb72e695a0ef5a3912fb3fb6b27879bbb158bea5558227d5e732590",
-   "size": 176984
+   "sha1": "4b0ebadf4a3a1577d3d74284907af7de3740c90f",
+   "sha256": "f73ae5d579929e8afa08aaa46662cb4d7afea21044b3104b676eae6697439114",
+   "size": 176987
   },
   {
    "path": "mods/vagalumes_monstros-1.0.0.jar",
@@ -1260,9 +1260,9 @@
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "76faff11487b53639d939c8de3ceb1c9280865a3",
-   "sha256": "ec9753ffac1fa0d6d8547dd18660a400e7858bd3a4e72cc09114bcd4ff628c06",
-   "size": 124787
+   "sha1": "a30dde0024be6f6d8a0bf2c212370af0c15b066c",
+   "sha256": "9be2c1a2cd0ab61cafc5554959ecb2b2e1e389b06f7c94ecb11128ad9cc6c0f1",
+   "size": 114931
   },
   {
    "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",

@@ -1002,7 +1002,7 @@ class Api:
         """Botão principal em modo ATUALIZAR: launcher primeiro (reabre se mudou), senão sincroniza o modpack sem abrir o jogo."""
         def job():
             url = self.cfg.get("manifest_url")
-            if url and not (ROOT / ".git").exists():   # cópia git (PC do dono) não se atualiza sozinha
+            if url and __name__ != "vl_main" and not (ROOT / ".git").exists():   # cópia git e launcher ADM (pacote) não se atualizam sozinhos: no ADM reabrir fechava a janela
                 self._progress(5, "Procurando atualização do launcher")
                 remoto.set_token(self.cfg.get("github_token", ""))
                 if remoto.atualizar_app(url, ROOT):
