@@ -1,5 +1,16 @@
 [
  {
+  "data": "20/12/2026 01:10",
+  "titulo": "Atualização 20/12",
+  "itens": [
+   "Nova tela de escolha de espécie, fluido de esgoto, mapa/classes atualizados; Questline removido",
+   "Mods novos: Vaga-Lumes Core, Vaga-Lumes Menu",
+   "Mods removidos: Questline, Vagalumes Menu",
+   "Mods atualizados: 4",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "19/12/2026 22:04",
   "titulo": "Atualização 19/12",
   "itens": [
@@ -154,14 +165,6 @@
   "titulo": "Atualização 18/12",
   "itens": [
    "Launcher se cura sozinho se der erro ao abrir; erro.txt com versao e sistema",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "18/12/2026 10:48",
-  "titulo": "Atualização 18/12",
-  "itens": [
-   "Corrige launcher que não abria e garante que fecha (rede de segurança ao fechar a janela)",
    "Launcher/tela inicial atualizados"
   ]
  }

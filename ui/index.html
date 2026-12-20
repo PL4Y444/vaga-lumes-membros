@@ -198,7 +198,7 @@ input[type=range]{width:100%;accent-color:#ffb84d}
 
 /* ---------- barra de ação ---------- */
 #acao{flex:1;overflow:hidden;background:#100c22;border-top:1px solid #241c48;display:flex;align-items:center;padding:0 24px;gap:20px;min-height:0}
-#inst{display:flex;align-items:center;gap:14px;width:224px;flex:none}
+#inst{display:flex;align-items:center;gap:14px;width:224px;flex:0 1 224px;min-width:150px}
 #inst .ico{width:52px;height:52px;flex:none;background:#1b1438;display:grid;place-items:center;box-shadow:inset 0 2px 0 #2a2054}
 #inst .tx{display:flex;flex-direction:column;gap:3px;min-width:0}
 #c-inst{font-size:15px;font-weight:600;color:#f4efff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -207,7 +207,8 @@ input[type=range]{width:100%;accent-color:#ffb84d}
 #c-status.ok{color:#7fe0a0}
 #c-status.pend{color:#ffc27a}
 .vsep{width:2px;height:52px;background:#241c48;flex:none}
-.grp{display:flex;flex-direction:column;gap:6px;min-width:0}
+.grp{display:flex;flex-direction:column;gap:6px;min-width:0;flex:0 1 auto}
+.grp:has(.selwrap){flex:none}
 .grp .rot{font-size:10px;letter-spacing:.08em;color:#a99cc9}
 #c-ram{display:flex;gap:4px;min-width:0}
 .seg{height:40px;min-width:44px;flex:0 1 auto;padding:0 8px;white-space:nowrap;border:0;font-size:13px;font-weight:600;background:#151030;color:#a99cc9}
@@ -215,28 +216,34 @@ input[type=range]{width:100%;accent-color:#ffb84d}
 .seg.on{background:#2c2258;color:#fff;box-shadow:inset 0 2px 0 #43358a,inset 0 -2px 0 #1a1438}
 .seg:disabled{opacity:.35}
 .selwrap{position:relative;display:block;background:#151030;box-shadow:inset 0 0 0 2px #241c48}
-.selwrap select{-webkit-appearance:none;appearance:none;background:transparent;border:0;height:40px;width:136px;padding:0 32px 0 12px;font-size:13px;font-weight:600;color:#f1ecff}
+.selwrap select{-webkit-appearance:none;appearance:none;background:transparent;border:0;height:40px;width:136px;max-width:100%;padding:0 32px 0 12px;font-size:13px;font-weight:600;color:#f1ecff}
 .selwrap option{background:#151030;color:#f1ecff}
 .selwrap svg{position:absolute;right:12px;top:14px;pointer-events:none;color:#a99cc9}
 .esticar2{flex:1}
-#cta-wrap{flex:none;margin-left:auto}
-#jogar{width:252px;height:68px;border:0;display:flex;align-items:center;justify-content:center;gap:14px;background:#ffb84d;color:#2b1205;box-shadow:inset 0 4px 0 #ffe29a,inset 0 -6px 0 #c9701f}
+#cta-wrap{flex:none;margin-left:auto;min-width:252px}
+#jogar{width:auto;min-width:252px;max-width:340px;padding:0 20px;box-sizing:border-box;white-space:nowrap;height:68px;border:0;display:flex;align-items:center;justify-content:center;gap:14px;background:#ffb84d;color:#2b1205;box-shadow:inset 0 4px 0 #ffe29a,inset 0 -6px 0 #c9701f}
 #jogar:hover:not(:disabled){background:#ffc566}
 #jogar:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 4px 0 #ffe29a,inset 0 -3px 0 #c9701f}
 #jogar:disabled{background:#8a6a3a;color:#3a2a15;box-shadow:inset 0 4px 0 #a98a5a,inset 0 -6px 0 #6a4a20}
-#jogar .t{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
-#jogar-t{font-family:'Jersey 10',Impact,sans-serif;font-size:36px;line-height:.9;letter-spacing:2px}
+#jogar .t{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;flex:none}
+#jogar svg{flex:none}
+#jogar-t{white-space:nowrap;font-family:'Jersey 10',Impact,sans-serif;font-size:36px;line-height:.9;letter-spacing:2px}
 #jogar-s{font-size:11px;font-weight:600;color:#5a2e0c;white-space:nowrap}
 #jogar:disabled #jogar-s{color:#2b1a0a}
 #jogar.glow{animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{filter:drop-shadow(0 0 10px rgba(255,184,77,.35))}50%{filter:drop-shadow(0 0 20px rgba(255,184,77,.65))}}
-#cta-prog{display:none;position:relative;width:252px;height:68px;background:#2a1a10;box-shadow:inset 0 0 0 2px #4a2e14}
+#cta-prog{display:none;position:relative;width:100%;min-width:252px;height:68px;background:#2a1a10;box-shadow:inset 0 0 0 2px #4a2e14}
 #cta-prog .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#ffb84d;box-shadow:inset 0 4px 0 #ffe29a,inset 0 -6px 0 #c9701f;transition:width .25s}
 #cta-prog .txt{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-family:'Jersey 10',Impact,sans-serif;font-size:32px;line-height:1;letter-spacing:2px;color:#fff3cf;text-shadow:0 2px 0 #2b1205}
 
 /* ---------- janelas (modais), aviso rápido, splash ---------- */
 .modal{display:none;position:absolute;left:0;top:36px;right:0;bottom:0;z-index:50;background:rgba(6,4,15,.9);align-items:center;justify-content:center}
 .modal.vis{display:flex}
+#pers-ov{display:none;position:absolute;left:0;top:0;right:0;bottom:0;z-index:90;background:#06040f}
+#pers-ov.vis{display:block}
+#pers-ov iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#06040f}
+.pers-res{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:14px}
+.pers-res img{width:31px;height:31px;image-rendering:pixelated}
 .caixa{width:640px;max-width:92%;max-height:94%;overflow:auto;background:#151030;box-shadow:inset 0 0 0 2px #2e2560;padding:24px 28px;line-height:1.5}
 .caixa h2{margin:0 0 12px;font-family:'Silkscreen','Courier New',monospace;font-weight:400;font-size:15px;letter-spacing:.06em;color:#ffd27a}
 .caixa p{margin:0 0 10px;font-size:14px}
@@ -394,6 +401,9 @@ input[type=range]{width:100%;accent-color:#ffb84d}
       </section>
     </main>
   </div>
+
+  <!-- criação de personagem / escolha de espécie (tela ui/personagem) -->
+  <div id="pers-ov" role="dialog" aria-modal="true" aria-label="Criar personagem"></div>
 
   <!-- janelas -->
   <div id="confirma-reiniciar" class="modal" role="dialog" aria-modal="true" aria-labelledby="cr-t">
@@ -695,6 +705,29 @@ async function renderBiblioteca() {
 }
 
 /* ======================= configurações ======================= */
+/* ---- tela de criação de personagem (iframe ui/personagem, fala por postMessage) ---- */
+const PERS_BASE = /[\\/]ui[\\/][^\\/]*$/.test(location.pathname) ? 'personagem/' : 'ui/personagem/';
+const ESP_NOME = { humano: 'Humano', elfo: 'Elfo', golemo: 'Golemo', bestial: 'Bestial', driade: 'Dríade' };
+function abrirPersonagem() {
+  const p = S.cfg.personagem || {};
+  const q = p.nome ? `?especie=${encodeURIComponent(p.especie)}&nome=${encodeURIComponent(p.nome)}` : '';
+  $('pers-ov').innerHTML = `<iframe title="Criar personagem" src="${PERS_BASE}index.html${q}"></iframe>`;
+  $('pers-ov').classList.add('vis');
+  const f = $('pers-ov').querySelector('iframe');
+  f.addEventListener('load', () => { try { if (p.lore) f.contentWindow.INST.setState({ lore: p.lore }); f.contentWindow.focus(); } catch (e) {} });
+}
+function fecharPersonagem() { $('pers-ov').classList.remove('vis'); $('pers-ov').innerHTML = ''; }
+window.addEventListener('message', async e => {
+  const m = e.data;
+  if (!m || typeof m !== 'object' || !$('pers-ov').classList.contains('vis')) return;
+  if (m.vl === 'voltar') { fecharPersonagem(); return; }
+  if (m.vl === 'ok') {
+    const r = await api().save_personagem({ nome: m.nome, especie: m.especie, lore: m.lore });
+    if (r && r.ok) { S.cfg = r.cfg; fecharPersonagem(); toast('Personagem salvo: ' + m.nome + ' · ' + (ESP_NOME[m.especie] || m.especie)); if (abaAtual === 'config') renderConfig(); }
+    else toast((r && r.msg) || 'Não foi possível salvar.');
+  }
+});
+
 function trocarCfg(sec) { abaCfg = sec; renderConfig(); ajustaEstado(); }
 
 function renderConfig() {
@@ -777,7 +810,9 @@ function renderConfig() {
           <div class="linha-f"><input class="inp" id="f-nick" maxlength="16" placeholder="Seu nick" style="max-width:260px">
             <button class="btn" id="b-nick">Adicionar</button></div></div>
         <div class="campo-l"><label>Personagem</label>
-          <div class="nota">Esta conta serve só para entrar (whitelist). Seu personagem — nome, espécie e história — é criado dentro do servidor, na primeira vez que você clicar em Jogar.</div></div>
+          ${(() => { const p = c.personagem; return p && p.nome ? `<div class="pers-res"><img src="${PERS_BASE}especies/icone-${esc(p.especie)}.png" alt=""><div><b>${esc(p.nome)}</b> · ${esc(ESP_NOME[p.especie] || p.especie)}</div></div>` : ''; })()}
+          <button class="btn" id="b-pers">${c.personagem && c.personagem.nome ? 'Mudar espécie e história' : 'Escolher espécie e criar personagem'}</button>
+          <div class="nota">Esta conta serve só para entrar (whitelist). A escolha fica guardada aqui no launcher; o personagem de verdade — nome, espécie e história — é criado dentro do servidor, na primeira vez que você clicar em Jogar.</div></div>
         <div class="campo-l"><label>Conta Microsoft</label>
           <button class="btn" disabled>Entrar com Microsoft</button>
           <div class="nota">Ainda não disponível: o login Microsoft precisa que o launcher seja registrado na Microsoft.</div></div>
@@ -843,6 +878,7 @@ function renderConfig() {
   document.querySelectorAll('[data-rem]').forEach(b => b.onclick = async () => {
     const r = await api().remove_account(b.dataset.rem); if (!r.ok) return toast(r.msg); S.cfg = r.cfg; render();
   });
+  $('b-pers').onclick = abrirPersonagem;
   $('b-nick').onclick = async () => {
     const r = await api().add_account($('f-nick').value); if (!r.ok) return toast(r.msg); S.cfg = r.cfg; render(); toast('Conta adicionada');
   };

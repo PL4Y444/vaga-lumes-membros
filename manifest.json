@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-19 22:04",
- "serie": 1797728642,
+ "versao": "2026-12-20 01:09",
+ "serie": 1797739785,
  "app": [
   {
    "path": "requirements.txt",
@@ -52,9 +52,9 @@
   },
   {
    "path": "launcher/files.py",
-   "sha1": "2bf2f96c9981416372a72dbc2cb02baaef22df60",
-   "sha256": "37576241e21df988a719bd5773f0250706d0d5d729df0fe7d8ccaa118269ecd4",
-   "size": 8253
+   "sha1": "cb0e4f181832463318a367b08dcfdd3b9237f304",
+   "sha256": "e93d6f89502939e3643d41eb254463e9bf4594a47d491f095014a35443a37138",
+   "size": 8878
   },
   {
    "path": "launcher/game.py",
@@ -172,9 +172,183 @@
   },
   {
    "path": "ui/index.html",
-   "sha1": "49ed4c797212988a2c7a7d366a78929eafe57f43",
-   "sha256": "894bc80bca43bf5ff9c8ae2eee5302d9b1a730454acf6a1e8fd00128891bd8e0",
-   "size": 173294
+   "sha1": "78a2adad64a0236dc09fd43f048fb3cc0a2cd4ad",
+   "sha256": "d50b6142775b98df159c0cdcb81c4e0038b755f55c9ed61bdc0fae5b3d2e077a",
+   "size": 176090
+  },
+  {
+   "path": "ui/personagem/index.html",
+   "sha1": "19993d6e6396b32b3ea389a26c719c63a9f8a537",
+   "sha256": "177a75de3d895b459ef60f548ca377f531f1f9781e7d73d167924a1c6be67195",
+   "size": 70375
+  },
+  {
+   "path": "ui/personagem/cenarios/cenario-personagem.png",
+   "sha1": "27d2fb69c5898a3d8e6d24df29ce9b713862e756",
+   "sha256": "42880742222fe0d498ceb01594ac752ae28c89633ce3388e4a50cf062bd22912",
+   "size": 29344
+  },
+  {
+   "path": "ui/personagem/especies/icone-bestial.png",
+   "sha1": "05d114c57bbdef00a02d41209086c9f272fba2a8",
+   "sha256": "616fbae722c96432fe602c4d967873c4409a6af4e79fcfe98893fa2e27c547cd",
+   "size": 7537
+  },
+  {
+   "path": "ui/personagem/especies/icone-driade.png",
+   "sha1": "a6295bbea3fbf666b33a4f0a7524240d5268b19a",
+   "sha256": "425a682c23feb28760385be26e4c0edbac17203469d4a5b2f64a7d9aa6108ce9",
+   "size": 7447
+  },
+  {
+   "path": "ui/personagem/especies/icone-elfo.png",
+   "sha1": "922393251c0119dc5fdb03aa67ad4ab843e88977",
+   "sha256": "f0faa03e9c226bd6bc448e61f9852c9c6e76ab710acdb4acd185cd21781b62a5",
+   "size": 7216
+  },
+  {
+   "path": "ui/personagem/especies/icone-golemo.png",
+   "sha1": "647ecebcc1c529a2349d85d16e6e5a9fc6a71478",
+   "sha256": "d401606b316313397434922b23b093e7d6bab077f39d3e9092b250e5a1f412fe",
+   "size": 6917
+  },
+  {
+   "path": "ui/personagem/especies/icone-humano.png",
+   "sha1": "fbd65534af72b89e66509a3ec2cf7daebbdc607e",
+   "sha256": "93b3f6090e163b311250e5d4e37fce7b8fcb3db0cf595ac295e5997b81dccc06",
+   "size": 6100
+  },
+  {
+   "path": "ui/personagem/especies/lanterna.png",
+   "sha1": "8767163c7dc32f59fcc320378b0bb175938d5e25",
+   "sha256": "226b7284565ed962534f52fc37eb893983f3a8aa99d308769951ffe08e93a7eb",
+   "size": 266
+  },
+  {
+   "path": "ui/personagem/especies/skin-bestial-costas.png",
+   "sha1": "cd77b73d8a3d6d8bd10bdeff0aff8e6b69739f83",
+   "sha256": "89fdc75f55e80f83bd3e7e079f7035440c919187c69e1c8162fcb11ae5a6354b",
+   "size": 583
+  },
+  {
+   "path": "ui/personagem/especies/skin-bestial-frente.png",
+   "sha1": "76e6dbb620dced609f6405759652e740deeaeda5",
+   "sha256": "51bb3e1db34ad0696bc595e375def5903404e97eeb3c32441dae3e9caa9db3d3",
+   "size": 710
+  },
+  {
+   "path": "ui/personagem/especies/skin-bestial-lado.png",
+   "sha1": "5dae4b43c0fa1cb524a01757208bf6d25bfc80e8",
+   "sha256": "d3498e5d730269c6a2bae2bcfd2f3b8d7a0814146784d1178f2728f2b714d968",
+   "size": 442
+  },
+  {
+   "path": "ui/personagem/especies/skin-driade-costas.png",
+   "sha1": "4826405cb920a9487cdcabfcea6336d980d90f77",
+   "sha256": "c3e2373e0200c231ab391b52ce9d618ffe25f95fadfa502a254fc5bdbaadb93c",
+   "size": 679
+  },
+  {
+   "path": "ui/personagem/especies/skin-driade-frente.png",
+   "sha1": "56535dc0195d3f103ad40f8824b4465713f3504c",
+   "sha256": "28a2e170b3fd0b7c99b1b717ea7003023142ec13f0f5534ac0ea7c9703ab2782",
+   "size": 738
+  },
+  {
+   "path": "ui/personagem/especies/skin-driade-lado.png",
+   "sha1": "4ec5f28664137f5872ef875bddb0749006e620e2",
+   "sha256": "5f5b5a9642ac91517a68f2b7e20f0563f19a8f4647de6d23a9cd6e3e5a438cde",
+   "size": 471
+  },
+  {
+   "path": "ui/personagem/especies/skin-elfo-costas.png",
+   "sha1": "e147c437ec0ba4938b3f1d22ad9b20de850acc77",
+   "sha256": "81626300d1850b9ae312d06ae8a889460fc5f58f2dae348146c563834bceb01e",
+   "size": 528
+  },
+  {
+   "path": "ui/personagem/especies/skin-elfo-frente.png",
+   "sha1": "f63db3e1d0b57653202a4d781dad26ad29b5bfc1",
+   "sha256": "f9bbbd3d2e15f6afc5b1407fdbd836bb6a0ed4e57a8586e8c0f3cf5d737ce914",
+   "size": 662
+  },
+  {
+   "path": "ui/personagem/especies/skin-elfo-lado.png",
+   "sha1": "6cbdbd4bed60e15a26cab4f9c0681074c8757235",
+   "sha256": "81ca56e958e8e1b6f5213a42ebf967aebf73998fed84eaec0920744138a309b5",
+   "size": 412
+  },
+  {
+   "path": "ui/personagem/especies/skin-golemo-costas.png",
+   "sha1": "c19657fe63aab97e023f4ebb5f89c7b832c03d46",
+   "sha256": "957dd257218a5485d3bc57f63e4b92507a6d7192aee378a89a9e2b48b780cec9",
+   "size": 557
+  },
+  {
+   "path": "ui/personagem/especies/skin-golemo-frente.png",
+   "sha1": "b0766fd9ba44ec8e5343d0a48b6034f137515637",
+   "sha256": "0c0cd24b1e988650d58c98cb74dd5c8ac075cf9b841703cf57ed4a3240575796",
+   "size": 639
+  },
+  {
+   "path": "ui/personagem/especies/skin-golemo-lado.png",
+   "sha1": "97f0e58d7711e366277e76bf12bca5945d864731",
+   "sha256": "1cb2ac5ceb5cb01a717ed290278a8f42aec0f821256a86af0301a72019b039d5",
+   "size": 393
+  },
+  {
+   "path": "ui/personagem/especies/skin-humano-costas.png",
+   "sha1": "388d070bd014b2e1f5e6f9c3018b60e13e39944f",
+   "sha256": "27a663ebf4f9ae16f3bc0ac3531785ad1802a92a28395daf87a95ab2bc6bea9e",
+   "size": 490
+  },
+  {
+   "path": "ui/personagem/especies/skin-humano-frente.png",
+   "sha1": "b2ece6e9bbf5f0612b778fd265bc4cb3b3ee645a",
+   "sha256": "a4524fd02dbd98d100e97e167dd379e0eba9e56565aeee171797e78f692500ff",
+   "size": 620
+  },
+  {
+   "path": "ui/personagem/especies/skin-humano-lado.png",
+   "sha1": "bfe330b5dfc8c165ba23bf6d3ee5b691a3444953",
+   "sha256": "372508fd09603c81cd66657050bc1ccfb09005bb4e834d3a06ecc2d94364f3de",
+   "size": 410
+  },
+  {
+   "path": "ui/personagem/fonts/0bdba389.woff2",
+   "sha1": "78f3a01f3e213d32ad18c2a134e5b36be632b63e",
+   "sha256": "0c561e6128a15fceb1f9717fd76655c972d7b3cd52e590b3610b528545e5ef65",
+   "size": 10492
+  },
+  {
+   "path": "ui/personagem/fonts/15c3dca7.woff2",
+   "sha1": "117e1a8a6416732dac65745e16419936b6e51bfd",
+   "sha256": "09472f217ad1ebb61a7669cf532f9f2f80685e07652ee862fde9a79665aef479",
+   "size": 19400
+  },
+  {
+   "path": "ui/personagem/fonts/5eef6cee.woff2",
+   "sha1": "c40ed2272b0b88f50daaf87b6e6e944ef4ad9534",
+   "sha256": "e6c72ea4702249202bcdd79d3343057e4e25ef1f04e3fcffd8602ab53b40b4cc",
+   "size": 8404
+  },
+  {
+   "path": "ui/personagem/fonts/97798d0f.woff2",
+   "sha1": "74a9e7949f5709677cb9e1b3aa2daf52a3ff19fd",
+   "sha256": "1006c6fc608892267eebc2a4d5ab4d3c1f56bc1f86cbe1615b521993bca8c375",
+   "size": 3436
+  },
+  {
+   "path": "ui/personagem/fonts/abd0534c.woff2",
+   "sha1": "7f51aa7dd19cfc247412984089aa33ea3c8dee96",
+   "sha256": "a606eb9b440abe7386c0e8aa2c081fb40d4a241758e2b0e49fdd963741ac4590",
+   "size": 13276
+  },
+  {
+   "path": "ui/personagem/fonts/b65daadd.woff2",
+   "sha1": "ea3f56e306962481bcb38735c71ea5039b9ce2bd",
+   "sha256": "691cd1d9b4c0cdf31a1dcf04259c86f92c85e69f6622abab7964d81e36890691",
+   "size": 35348
   },
   {
    "path": "main.py",
@@ -881,12 +1055,6 @@
    "size": 174972
   },
   {
-   "path": "mods/questline-1.0.9.jar",
-   "sha1": "0ef2757b744ea366e4f8b527c023e49f58fae26f",
-   "sha256": "9b0785ac04742a0eb620f3d9eb7465fa2664aefac91c5d9f2c4bd00414aefbc4",
-   "size": 222378
-  },
-  {
    "path": "mods/ranged_weapon_api-neoforge-3.0.0+1.21.1.jar",
    "sha1": "74a47fd693e7eb45d9fc0fe8e9058c5d02e610b2",
    "sha256": "3011f512bdcc231778a225941187a70e4282b0b526d7d93f2b0896cde9b796c5",
@@ -1043,22 +1211,28 @@
    "size": 3061
   },
   {
+   "path": "mods/vagalumes_core-1.0.0.jar",
+   "sha1": "487b83500b7c3b2363607f7c18bf2f23d4821582",
+   "sha256": "2a558d40301a9da83f356663fbca06cdb2be7282f93b311961ea8d77fd542879",
+   "size": 204504
+  },
+  {
    "path": "mods/vagalumes_especies-1.0.0.jar",
-   "sha1": "1e5fd6aef94d182d6e221ea585b5afe62cd7322f",
-   "sha256": "4dc3647e84b25174d887fd9f05199f9096ca5eba1d9462e662322aa5fc4754d0",
-   "size": 2215255
+   "sha1": "20b062bcdb63fb4811056395cae47051d204f367",
+   "sha256": "758e9388f5261ec32a87951843c8ebdf89d1a1286bf45f5a8d28cc5fdd86d9c4",
+   "size": 2215249
   },
   {
    "path": "mods/vagalumes_mapa-1.0.0.jar",
-   "sha1": "49d30ba077d5a59f7392494f56fcd96a85d0ca3f",
-   "sha256": "02a2223a746be2c8eafbcdafa813adc827a62e7fcc6e0a98f81418f37a0c160b",
-   "size": 29274
+   "sha1": "5cd748bc2c5892d8575c00aa99c268caed9bdba7",
+   "sha256": "4d819ce34cfda739975af4655676d7f8477b637dc3adb894322cc50686831bdd",
+   "size": 29947
   },
   {
-   "path": "mods/vagalumes_menu-1.1.1.jar",
-   "sha1": "8e7c11dd0c22c497faa99cbbb0a5458263052071",
-   "sha256": "1bb378171facbf068fabb7da9036c4a4415eb4f8d6dd62478a0eb313782575b0",
-   "size": 252995
+   "path": "mods/vagalumes_menu-1.1.2.jar",
+   "sha1": "4ac3e45720c611c9c6adccd20330ea6bd2b40e77",
+   "sha256": "4ab051b414c342a9a83ae52ada29712701ff8d929099722e857e28db5cffd6c6",
+   "size": 255211
   },
   {
    "path": "mods/vagalumes_missoes-1.0.0.jar",
@@ -1068,15 +1242,15 @@
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "60015c3084d2032ceaa78c00c5e1640f67f98506",
-   "sha256": "110a124930845f6f693f8745809a4f35bf3752bc94e477aacd07287dfdd249d1",
-   "size": 359094
+   "sha1": "1205e6053f7ed73d1a53331bd4cb1f3b4afeb0de",
+   "sha256": "fa58ab0ce32c490d6e4ac5dd8a1487aba66a64700b48c9f64d281dd49cb509af",
+   "size": 361133
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "d48c4101729d837809875737b56996f5f6d86d9b",
-   "sha256": "068421621bca8e72a82102501366ff7866671284052afe1cc7f2d1367cd1fa7f",
-   "size": 118412
+   "sha1": "76faff11487b53639d939c8de3ceb1c9280865a3",
+   "sha256": "ec9753ffac1fa0d6d8547dd18660a400e7858bd3a4e72cc09114bcd4ff628c06",
+   "size": 124787
   },
   {
    "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",

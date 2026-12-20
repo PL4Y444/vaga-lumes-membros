@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaga-Lumes · Criar personagem</title>
+<style>
+@font-face {
+  font-family: 'Jersey 10';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/0bdba389.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jersey 10';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/abd0534c.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/15c3dca7.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/b65daadd.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/15c3dca7.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/b65daadd.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/15c3dca7.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/b65daadd.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/97798d0f.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/5eef6cee.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+body{margin:0;background:#06040f}
+a{color:#b7abd9}a:hover{color:#f1ecff}
+button,input,textarea{font:inherit;color:inherit}
+button,a.btn{cursor:pointer}
+a.btn{text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #ffd27a;outline-offset:3px}
+.ff{position:absolute;width:4px;height:4px;background:#ffd27a;box-shadow:0 0 6px 2px rgba(255,184,77,.55);opacity:.9;animation:drift 12s steps(48) infinite,blink 3.4s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0)}25%{transform:translate(16px,-20px)}50%{transform:translate(-8px,-36px)}75%{transform:translate(-20px,-12px)}}
+@keyframes blink{0%,100%{opacity:.2}50%{opacity:1}}
+.lamp{image-rendering:pixelated;filter:drop-shadow(0 0 14px rgba(255,184,77,.55));animation:flick 3.2s steps(6) infinite}
+@keyframes flick{50%{filter:drop-shadow(0 0 22px rgba(255,184,77,.8))}}
+.glow{filter:drop-shadow(0 0 12px rgba(255,184,77,.4));animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{filter:drop-shadow(0 0 22px rgba(255,184,77,.7))}}
+.idle{animation:idle 3.6s steps(6) infinite}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.pop{animation:pop .24s steps(3)}
+@keyframes pop{from{transform:scale(.94);opacity:.5}}
+@media (prefers-reduced-motion: reduce){.ff,.glow,.lamp,.idle,.pop{animation:none}}
+.orn{position:absolute;box-sizing:border-box;background:linear-gradient(180deg,rgba(24,14,44,.93),rgba(14,8,28,.94));box-shadow:inset 0 0 0 2px #7d5fc0,inset 0 0 0 4px #120a24,inset 0 0 0 6px #33235e,0 8px 0 rgba(6,4,15,.45)}
+.co{position:absolute;width:18px;height:18px;line-height:0;pointer-events:none}
+.co.tl{left:-8px;top:-8px}.co.tr{right:-8px;top:-8px}.co.bl{left:-8px;bottom:-8px}.co.br{right:-8px;bottom:-8px}
+.ttl{display:flex;align-items:center;gap:10px;color:#f6e6d6}
+.ttl .t{font-family:'Jersey 10',Impact,sans-serif;font-weight:400;font-size:34px;line-height:1;letter-spacing:1px;margin:0;color:#f6e6d6;filter:drop-shadow(0 2px 0 #2c1a48)}
+.ttl .ln{flex:1;height:2px;background:linear-gradient(90deg,#5a4392,rgba(90,67,146,0))}
+.fld{background:rgba(10,6,22,.85);box-shadow:inset 0 0 0 2px #4a3784,inset 0 2px 0 4px #0a0617}
+.fld:focus-within{box-shadow:inset 0 0 0 2px #9a7ae0,inset 0 2px 0 4px #0a0617}
+.fld input,.fld textarea{background:transparent;border:0;outline:0;color:#f4efff}
+.fld textarea{resize:none;line-height:1.55}
+.fld input::placeholder,.fld textarea::placeholder{color:#8f84b8}
+.sq{background:#1c1236;color:#d9c2ff;box-shadow:inset 0 0 0 2px #6a50b0}.sq:hover{background:#2c1e56;color:#fff}
+.tile{background:#140c28;box-shadow:inset 0 0 0 2px #3a2a6a,inset 0 -4px 0 #0a0617}
+.tile img{opacity:.7;filter:saturate(.65)}
+.tile:hover{background:#21164a;box-shadow:inset 0 0 0 2px #6a50b0,inset 0 -4px 0 #0a0617}.tile:hover img{opacity:1;filter:none}
+.tile.on{background:#2a1c5a;box-shadow:inset 0 0 0 2px #d9c2ff,inset 0 0 0 4px #5b3fb0,0 0 16px rgba(154,122,224,.55);transform:translateY(-3px)}
+.tile.on img{opacity:1;filter:none}
+.kick{font-family:'Silkscreen',monospace;font-size:10px;letter-spacing:.12em;color:#a99cc9}
+.rw{height:27px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #2a1d4c;font-size:13px}
+.rw .lb{flex:1;color:#c9bfe8}
+.vv{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.up{color:#8fe6a8}.dn{color:#ff9a9a}.eq{color:#f4efff}.gold{color:#f2d48a}.mute{color:#8f84b8}
+.ok{background:rgba(40,110,64,.32);box-shadow:inset 0 0 0 1px #3f8a5a,inset 0 0 0 2px rgba(10,6,22,.6)}
+.warn{background:rgba(130,40,56,.3);box-shadow:inset 0 0 0 1px #9a4252,inset 0 0 0 2px rgba(10,6,22,.6)}
+.calm{background:rgba(30,20,60,.5);box-shadow:inset 0 0 0 1px #3a2a6a}
+.vb{background:#5b3fb0;color:#fff;box-shadow:inset 0 2px 0 #8f74e0,inset 0 -3px 0 #2e1f66,inset 0 0 0 2px #7a5fd0}.vb:hover{background:#6a4cc8}.vb:active{transform:translateY(2px)}
+.ob{position:relative;background:linear-gradient(180deg,#24164a,#170e30);color:#f6e6d6;box-shadow:inset 0 0 0 2px #7d5fc0,inset 0 0 0 4px #120a24,inset 0 0 0 6px #33235e}
+.ob:hover{background:linear-gradient(180deg,#30205e,#1e1340);color:#fff}.ob:active{transform:translateY(2px)}
+.cta{position:relative;background:#ffb84d;color:#2b1205;box-shadow:inset 0 4px 0 #ffe29a,inset 0 -6px 0 #c9701f,inset 0 0 0 2px #7a3e10}.cta:hover{background:#ffc566;color:#2b1205}.cta:active{transform:translateY(2px)}
+.cta[disabled]{background:#211a3c;color:#8a7fb0;box-shadow:inset 0 0 0 2px #342a5c;cursor:not-allowed;transform:none}
+.rot{background:transparent;border:0;color:#d9c2ff;display:flex;align-items:center;justify-content:center}.rot:hover{color:#fff;background:rgba(91,63,176,.35)}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;table-layout:fixed}
+.t thead th{font-family:'Silkscreen',monospace;font-size:10px;font-weight:400;letter-spacing:.08em;color:#b7abd9;text-align:left;padding:0 14px 10px;border-bottom:2px solid #4a3784}
+.t td,.t tbody th{padding:0;border-bottom:1px solid #2a1d4c}
+.t tbody th{text-align:left;font-weight:400}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.cl{height:76px;display:flex;align-items:center;padding:0 14px;font-size:16px}
+.cl.on{background:rgba(91,63,176,.42);box-shadow:inset 0 2px 0 #8a6cc8,inset 0 -2px 0 #8a6cc8}
+.pick{pointer-events:auto;background:transparent;border:0;padding:0;display:flex;align-items:center;gap:14px;text-align:left;color:#e9e3fb}
+.pick img{box-shadow:0 0 0 2px #0a0617,0 0 0 4px #4a3784}
+.pick .pn{font-size:17px;font-weight:600;color:#f4efff}
+.pick:hover .pn{color:#ffd27a}.pick:hover img{box-shadow:0 0 0 2px #0a0617,0 0 0 4px #d9c2ff}
+.flip{transform:scaleX(-1)}
+.bar{position:relative;width:64px;height:8px;background:#120a24;box-shadow:inset 0 0 0 1px #3a2a6a;flex:none}
+.bar .mid{position:absolute;left:31px;top:-2px;width:2px;height:12px;background:#6a50b0}
+.bar .fill{position:absolute;top:1px;height:6px}
+.bar .fill.up{background:#5fd08a}.bar .fill.dn{background:#ff7a86}
+.imp{display:inline-flex;align-items:center;gap:6px;font-family:'Silkscreen',monospace;font-size:9px;letter-spacing:.08em;color:#c9bfe8;padding:3px 8px;background:#1c1236;box-shadow:inset 0 0 0 1px #4a3784}
+.imp i{width:6px;height:10px;background:#3a2a6a;display:block}.imp i.on{background:#d9c2ff}
+.spot{position:absolute;pointer-events:none;background:radial-gradient(ellipse 150px 230px at 50% 55%,rgba(255,210,150,.16),rgba(154,122,224,.12) 45%,rgba(154,122,224,0) 75%)}
+.drag{cursor:grab;touch-action:none}.drag:active{cursor:grabbing}
+.tg[aria-pressed=true]{background:rgba(91,63,176,.55);color:#fff}
+.t tbody tr:hover .cl{background:rgba(91,63,176,.18)}
+.t tbody tr:hover .cl.on{background:rgba(91,63,176,.42)}
+.clamp1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<style>
+html,body{height:100%}
+body{margin:0;background:#06040f;overflow:hidden}
+#stage{position:fixed;inset:0;display:grid;place-items:center}
+#dc-root{width:1440px;height:810px;transform-origin:center;flex:none;position:absolute;left:50%;top:50%;margin:-405px 0 0 -720px}
+</style>
+</head>
+<body>
+<div id="stage"><div id="dc-root"></div></div>
+<template id="dc-template">
+<div style="width: 1440px; height: 810px; position: relative; overflow: hidden; background: #0b0817; color: #e9e3fb; font-family: 'Rubik', system-ui, sans-serif">
+  <img src="cenarios/cenario-personagem.png" alt="Pátio de pedra sob a lua, com árvores floridas e um castelo iluminado ao fundo" style="position: absolute; left: 0; top: -2px; width: 1440px; height: 816px; image-rendering: pixelated; display: block">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 760px 520px at 50% 46%, rgba(9,6,22,0) 40%, rgba(9,6,22,0.55) 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; inset: 0">
+    <sc-for list="{{flies}}" as="f" hint-placeholder-count="12">
+      <span class="ff" style="{{f.style}}"></span>
+    </sc-for>
+  </div>
+
+  <!-- marca -->
+  <header style="position: absolute; left: 32px; top: 14px; display: flex; align-items: flex-start; gap: 18px">
+    <img class="lamp" src="especies/lanterna.png" alt="" aria-hidden="true" width="56" height="80" style="width: 56px; height: 80px; margin-top: 6px">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <h1 style="margin: 0; font-family: 'Jersey 10', Impact, sans-serif; font-weight: 400; font-size: 92px; line-height: 0.82; letter-spacing: 2px; background: linear-gradient(#fff3e0 0 42%, #ffd9b0 42% 70%, #f3a86a 70%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 0 #6e3a5a) drop-shadow(0 3px 0 #1a0b1a)">Vaga-lumes</h1>
+      <span style="display: flex; align-items: center; gap: 12px">
+        <span style="width: 22px; height: 2px; background: #c9a6ff"></span>
+        <span style="font-family: 'Jersey 10', Impact, sans-serif; font-size: 30px; line-height: 1; letter-spacing: 1px; color: #f6e6d6">Seu início, sua história.</span>
+        <span style="width: 22px; height: 2px; background: #c9a6ff"></span>
+      </span>
+      <span aria-hidden="true" style="display: flex; align-items: center; gap: 8px; margin-top: 4px">
+        <span style="width: 70px; height: 2px; background: linear-gradient(90deg, rgba(154,122,224,0), #9a7ae0)"></span>
+        <span style="width: 6px; height: 6px; background: #9a7ae0; transform: rotate(45deg)"></span>
+        <span style="width: 9px; height: 9px; background: #f4efff; box-shadow: 0 0 0 2px #5b3fb0; transform: rotate(45deg)"></span>
+        <span style="width: 6px; height: 6px; background: #9a7ae0; transform: rotate(45deg)"></span>
+        <span style="width: 70px; height: 2px; background: linear-gradient(90deg, #9a7ae0, rgba(154,122,224,0))"></span>
+      </span>
+    </div>
+  </header>
+
+  <!-- lanterna pendurada -->
+  <div aria-hidden="true" style="position: absolute; left: 518px; top: 128px; width: 2px; height: 52px; background: #2a1d4c"></div>
+  <img class="lamp" src="especies/lanterna.png" alt="" aria-hidden="true" width="42" height="60" style="position: absolute; left: 498px; top: 176px; width: 42px; height: 60px">
+
+  <!-- nome -->
+  <section class="orn" style="left: 40px; top: 156px; width: 448px; height: 114px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+    <span class="co tl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co tr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co bl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co br" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span>
+    <div class="ttl"><svg width="22" height="22" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" style="color: #e9c29a"><path fill="currentColor" d="{{ic.quill}}"></path></svg><label for="vl-nome" class="t">Nome</label><span class="ln"></span><span class="kick">{{nomeCont}}/16</span></div>
+    <div class="fld" style="height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 16px">
+      <input id="vl-nome" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Como vão te chamar?" value="{{nome}}" onChange="{{setNome}}" onInput="{{setNome}}" style="flex: 1; height: 40px; font-size: 18px; font-weight: 500">
+      <button class="sq" aria-label="Sortear um nome" title="Sortear um nome" onClick="{{sortear}}" style="width: 34px; height: 34px; border: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="{{ic.dice}}"></path></svg></button>
+    </div>
+  </section>
+
+  <!-- espécie -->
+  <section class="orn" style="left: 40px; top: 284px; width: 448px; height: 208px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px">
+    <span class="co tl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co tr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co bl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co br" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span>
+    <div class="ttl"><svg width="22" height="22" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" style="color: #e9c29a"><path fill="currentColor" d="{{ic.user}}"></path></svg><h2 id="vl-esp" class="t">Espécie</h2><span class="ln"></span><button class="sq" onClick="{{espAleatoria}}" title="Escolher uma espécie ao acaso" style="height: 26px; border: 0; display: flex; align-items: center; gap: 6px; padding: 0 8px; font-size: 12px; font-weight: 500"><svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="{{ic.dice}}"></path></svg>Aleatória</button></div>
+    <div role="group" aria-labelledby="vl-esp" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; padding-top: 2px">
+      <sc-for list="{{tiles}}" as="t" hint-placeholder-count="5">
+        <button class="{{t.cls}}" aria-pressed="{{t.on}}" aria-label="{{t.nome}}" title="{{t.dica}}" onClick="{{t.pick}}" style="height: 74px; border: 0; padding: 4px; display: flex; align-items: center; justify-content: center">
+          <img src="{{t.img}}" alt="" width="66" height="66" style="width: 100%; height: 100%; object-fit: cover; display: block">
+        </button>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+      <span style="display: flex; align-items: center; gap: 12px"><span style="font-family: 'Jersey 10', Impact, sans-serif; font-size: 32px; line-height: 1; letter-spacing: 1px; color: #f4efff">{{sp.nome}}</span><span class="imp" title="Quanto a espécie muda o seu jeito de jogar">Impacto <i class="{{imp.a}}"></i><i class="{{imp.b}}"></i><i class="{{imp.c}}"></i> {{sp.impacto}}</span></span>
+      <span style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #c9bfe8"><span style="width: 28px; height: 1px; background: #6a50b0"></span>{{sp.curta}}<span style="width: 28px; height: 1px; background: #6a50b0"></span></span>
+    </div>
+  </section>
+
+  <!-- história -->
+  <section class="orn" style="left: 40px; top: 508px; width: 448px; height: 200px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+    <span class="co tl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co tr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co bl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co br" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span>
+    <div class="ttl"><svg width="22" height="22" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" style="color: #e9c29a"><path fill="currentColor" d="{{ic.book}}"></path></svg><label for="vl-lore" class="t">História (Lore)</label><span class="ln"></span></div>
+    <div class="fld" style="flex: 1; display: flex; padding: 10px 14px; min-height: 0">
+      <textarea id="vl-lore" maxlength="1000" placeholder="Conte um pouco sobre seu personagem. Sua origem, seus objetivos, o que o move." value="{{lore}}" onChange="{{setLore}}" onInput="{{setLore}}" style="flex: 1; font-size: 15px"></textarea>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #b7abd9">
+      <span>Máximo de 1000 caracteres · <b class="{{loreCls}}" style="font-weight: 600">{{loreCont}}</b>/1000</span>
+      <span aria-hidden="true" style="width: 8px; height: 8px; background: #9a7ae0; transform: rotate(45deg); box-shadow: 0 0 0 2px #1a1030, 0 0 0 3px #6a50b0"></span>
+    </div>
+  </section>
+
+  <!-- skin -->
+  <div aria-hidden="true" style="position: absolute; left: 640px; top: 520px; width: 160px; height: 18px; background: radial-gradient(ellipse 80px 9px at 50% 50%, rgba(6,4,15,0.7), rgba(6,4,15,0))"></div>
+  <div class="spot" aria-hidden="true" style="left: 520px; top: 120px; width: 400px; height: 440px"></div>
+  <span class="kick" aria-hidden="true" style="position: absolute; left: 620px; top: 158px; width: 200px; text-align: center; color: #c9bfe8">Arraste para girar</span>
+  <div class="idle drag" onPointerDown="{{dragIni}}" onPointerMove="{{dragMov}}" onPointerUp="{{dragFim}}" onPointerCancel="{{dragFim}}" title="Arraste para girar" style="position: absolute; left: 630px; top: 186px; width: 180px; height: 340px">
+    <div class="{{flipCls}}">
+      <img class="pop" src="{{skinImg}}" alt="{{skinAlt}}" width="180" height="340" style="width: 180px; height: 340px; image-rendering: pixelated; display: block; filter: drop-shadow(0 0 22px rgba(154,122,224,0.35))">
+    </div>
+  </div>
+
+  <!-- girar -->
+  <div class="orn" style="left: 572px; top: 552px; width: 296px; height: 46px; display: flex; align-items: center; gap: 2px; padding: 0 6px">
+    <button class="rot" aria-label="Girar para a esquerda" onClick="{{girarEsq}}" style="width: 40px; height: 36px"><svg width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="{{ic.chevL}}"></path></svg></button>
+    <button class="rot" aria-label="Girar o personagem" onClick="{{girarDir}}" style="flex: 1; height: 36px; flex-direction: column; gap: 0">
+      <span style="font-family: 'Jersey 10', Impact, sans-serif; font-size: 30px; line-height: 0.9; letter-spacing: 1px; color: #f6e6d6">Girar</span>
+    </button>
+    <button class="rot" aria-label="Girar para a direita" onClick="{{girarDir}}" style="width: 40px; height: 36px"><svg width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="{{ic.chevR}}"></path></svg></button>
+    <span aria-hidden="true" style="width: 2px; height: 24px; background: #3a2a6a; margin: 0 2px"></span>
+    <button class="rot tg" aria-pressed="{{autoOn}}" aria-label="Girar sozinho" title="Girar sozinho" onClick="{{toggleAuto}}" style="width: 40px; height: 36px"><svg width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="{{ic.spin}}"></path></svg></button>
+  </div>
+  <span aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">Vista: {{viewNome}}</span>
+
+  <!-- resumo -->
+  <section class="orn" aria-labelledby="vl-res" style="left: 536px; top: 628px; width: 400px; height: 92px; padding: 16px 18px 10px 20px; display: flex; gap: 14px">
+    <span class="co tl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co tr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co bl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co br" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span>
+    <div style="position: absolute; left: 18px; top: -18px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 6px; background: #1a1030; box-shadow: inset 0 0 0 2px #7d5fc0">
+      <svg width="16" height="16" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" style="color: #e9c29a"><path fill="currentColor" d="{{ic.scroll}}"></path></svg><h2 id="vl-res" style="margin: 0; font-family: 'Jersey 10', Impact, sans-serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: #f6e6d6">Resumo</h2>
+    </div>
+    <dl style="margin: 0; flex: 1; min-width: 0; display: grid; grid-template-columns: 74px minmax(0, 1fr); row-gap: 1px; align-content: center">
+      <dt style="font-family: 'Jersey 10', Impact, sans-serif; font-size: 21px; line-height: 1; color: #c9bfe8">Nome:</dt><dd class="clamp1" style="margin: 0; font-size: 14px; line-height: 21px; font-weight: 500; color: #f4efff">{{nomeShow}}</dd>
+      <dt style="font-family: 'Jersey 10', Impact, sans-serif; font-size: 21px; line-height: 1; color: #c9bfe8">Espécie:</dt><dd style="margin: 0; font-size: 14px; line-height: 21px; font-weight: 500; color: #f4efff">{{sp.nome}}</dd>
+      <dt style="font-family: 'Jersey 10', Impact, sans-serif; font-size: 21px; line-height: 1; color: #c9bfe8">História:</dt><dd class="clamp1 {{loreResCls}}" style="margin: 0; font-size: 14px; line-height: 21px">{{loreRes}}</dd>
+    </dl>
+    <span aria-hidden="true" style="width: 2px; align-self: stretch; background: linear-gradient(180deg, rgba(106,80,176,0), #6a50b0, rgba(106,80,176,0))"></span>
+    <div aria-hidden="true" style="position: relative; width: 64px; margin-top: -26px; flex: none">
+      <span style="position: absolute; left: -4px; top: 0; width: 72px; height: 4px; background: #7a4a2a; box-shadow: 0 2px 0 #3a2018"></span>
+      <svg width="64" height="88" viewBox="0 0 64 88" shape-rendering="crispEdges" style="position: absolute; left: 0; top: 4px"><path d="M4 0h56v68L32 86 4 68z" fill="#2a1a52" stroke="#9a7ae0" stroke-width="2"></path><path d="M10 6h44v58L32 78 10 64z" fill="none" stroke="#4a3784" stroke-width="2"></path></svg>
+      <img src="{{sp.img}}" alt="" width="40" height="40" style="position: absolute; left: 12px; top: 18px; width: 40px; height: 40px; object-fit: cover; box-shadow: 0 0 0 2px #0a0617">
+    </div>
+  </section>
+
+  <!-- atributos -->
+  <section class="orn" aria-labelledby="vl-attr" style="left: 1056px; top: 100px; width: 352px; height: 490px; padding: 18px 20px; display: flex; flex-direction: column">
+    <span class="co tl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co tr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co bl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co br" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span>
+    <div style="display: flex; align-items: baseline; justify-content: space-between">
+      <h2 id="vl-attr" style="margin: 0; font-family: 'Jersey 10', Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 0.9; letter-spacing: 1px; color: #f4efff">{{sp.nome}}</h2>
+      <span class="kick">Atributos</span>
+    </div>
+    <p style="margin: 8px 0 12px; font-size: 13px; line-height: 1.5; color: #c9bfe8; min-height: 39px">{{sp.longa}}</p>
+    <div class="rw" title="Quantos corações você tem. 20 é o normal.">
+      <span class="lb">Vida</span>
+      <span aria-hidden="true" style="display: flex; gap: 1px">
+        <sc-for list="{{hearts}}" as="h" hint-placeholder-count="10">
+          <svg width="14" height="12" viewBox="0 0 7 6" shape-rendering="crispEdges"><path fill="#ff5a6e" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h7v1H0zM0 2h7v1H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z"></path><path fill="#ffc2c8" d="M1 1h1v1H1z"></path></svg>
+        </sc-for>
+      </span>
+      <span class="vv {{vida.cls}}" style="width: 40px; justify-content: flex-end">
+        <sc-if value="{{vida.up}}" hint-placeholder-val="{{ false }}"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="acima do normal" role="img"><path fill="currentColor" d="M3 1h2v1H3zM2 2h4v1H2zM1 3h6v1H1zM0 4h8v1H0z"></path></svg></sc-if>
+        <sc-if value="{{vida.dn}}" hint-placeholder-val="{{ false }}"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="abaixo do normal" role="img"><path fill="currentColor" d="M0 1h8v1H0zM1 2h6v1H1zM2 3h4v1H2zM3 4h2v1H3z"></path></svg></sc-if>
+        {{vida.val}}
+      </span>
+    </div>
+    <sc-for list="{{stats}}" as="st" hint-placeholder-count="5">
+      <div class="rw" title="{{st.dica}}">
+        <span class="lb">{{st.label}}</span>
+        <span class="bar" aria-hidden="true"><span class="mid"></span><span class="{{st.fillCls}}" style="{{st.fillStyle}}"></span></span>
+        <span class="vv {{st.cls}}" style="width: 64px; justify-content: flex-end">
+          <sc-if value="{{st.up}}" hint-placeholder-val="{{ false }}"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="acima do normal" role="img"><path fill="currentColor" d="M3 1h2v1H3zM2 2h4v1H2zM1 3h6v1H1zM0 4h8v1H0z"></path></svg></sc-if>
+          <sc-if value="{{st.dn}}" hint-placeholder-val="{{ false }}"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="abaixo do normal" role="img"><path fill="currentColor" d="M0 1h8v1H0zM1 2h6v1H1zM2 3h4v1H2zM3 4h2v1H3z"></path></svg></sc-if>
+          {{st.val}}
+        </span>
+      </div>
+    </sc-for>
+    <div class="ok" style="margin-top: 16px; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px">
+      <span class="kick" style="font-size: 9px; color: #9fdcb1">{{sp.passivaTitulo}}</span>
+      <span style="font-size: 13px; color: #eaf8ee">{{sp.passiva}}</span>
+    </div>
+    <div class="{{desvCls}}" style="margin-top: 8px; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px">
+      <span class="kick" style="font-size: 9px; color: #f0a6ae">Desvantagem</span>
+      <span style="font-size: 13px; color: #fbe6e8">{{sp.desvantagem}}</span>
+    </div>
+    <span style="flex: 1"></span>
+    <button class="vb" onClick="{{openCmp}}" style="align-self: center; width: 200px; height: 40px; border: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 14px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="{{ic.chart}}"></path></svg>Comparar espécies</button>
+  </section>
+
+
+  <!-- rodapé -->
+  <a class="ob btn" href="#" data-vl="voltar" style="position: absolute; left: 26px; top: 730px; width: 232px; height: 58px; display: flex; align-items: center; justify-content: center; gap: 22px">
+    <span class="co tl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co tr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co bl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co br" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span>
+    <svg width="20" height="20" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" style="color: #d9c2ff"><path fill="currentColor" d="{{ic.chevL}}"></path></svg>
+    <span style="font-family: 'Jersey 10', Impact, sans-serif; font-size: 36px; line-height: 1; letter-spacing: 1px">Sair</span>
+  </a>
+  <div aria-hidden="true" style="position: absolute; left: 280px; right: 300px; top: 750px; height: 20px; display: flex; align-items: center; gap: 10px">
+    <span style="width: 8px; height: 8px; background: #9a7ae0; transform: rotate(45deg)"></span>
+    <span style="flex: 1; height: 2px; background: linear-gradient(90deg, #6a50b0, #9a7ae0)"></span>
+    <span style="width: 6px; height: 6px; background: #c9a6ff; transform: rotate(45deg)"></span>
+    <svg width="44" height="44" viewBox="0 0 11 11" shape-rendering="crispEdges" style="margin: -12px 0"><path fill="#9a7ae0" d="M5 0h1v11H5zM0 5h11v1H0z"></path><path fill="#c9a6ff" d="M4 3h3v5H4zM3 4h5v3H3z"></path><path fill="#5b3fb0" d="M2 2h1v1H2zM8 2h1v1H8zM2 8h1v1H2zM8 8h1v1H8z"></path><path fill="#f4efff" d="M5 5h1v1H5z"></path></svg>
+    <span style="width: 6px; height: 6px; background: #c9a6ff; transform: rotate(45deg)"></span>
+    <span style="flex: 1; height: 2px; background: linear-gradient(90deg, #9a7ae0, #6a50b0)"></span>
+    <span style="width: 8px; height: 8px; background: #9a7ae0; transform: rotate(45deg)"></span>
+  </div>
+  <div style="position: absolute; right: 26px; top: 730px; display: flex; align-items: center; gap: 16px">
+    <sc-if value="{{semNome}}" hint-placeholder-val="{{ false }}">
+      <span style="font-size: 13px; color: #f6e6d6; background: rgba(14,8,28,0.85); padding: 6px 10px">Escreva um nome com 3 letras ou mais.</span>
+      <button class="cta" disabled="{{ true }}" style="width: 256px; height: 58px; border: 0; display: flex; align-items: center; justify-content: center; gap: 14px">
+        <svg width="22" height="22" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="{{ic.spark}}"></path></svg>
+        <span style="font-family: 'Jersey 10', Impact, sans-serif; font-size: 38px; line-height: 1; letter-spacing: 1px">Confirmar</span>
+      </button>
+    </sc-if>
+    <sc-if value="{{temNome}}" hint-placeholder-val="{{ true }}">
+      <div class="glow">
+        <a class="cta btn" href="#" data-vl="ok" style="width: 256px; height: 58px; display: flex; align-items: center; justify-content: center; gap: 14px">
+          <svg width="22" height="22" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="{{ic.spark}}"></path></svg>
+          <span style="font-family: 'Jersey 10', Impact, sans-serif; font-size: 38px; line-height: 1; letter-spacing: 1px">Confirmar</span>
+        </a>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- janela: comparar espécies -->
+  <sc-if value="{{cmp}}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" aria-labelledby="vl-cmp" style="position: absolute; inset: 0">
+      <button aria-label="Fechar e voltar" onClick="{{closeCmp}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: rgba(6,4,15,0.76); cursor: pointer"></button>
+      <div class="orn pop" style="left: 206px; top: 92px; width: 1028px; height: 630px; padding: 24px 34px 18px; pointer-events: none; display: flex; flex-direction: column; gap: 14px">
+        <span class="co tl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co tr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co bl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co br" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 22px">
+          <img class="lamp" src="especies/lanterna.png" alt="" aria-hidden="true" width="35" height="50" style="width: 35px; height: 50px">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span style="display: flex; align-items: center; gap: 12px">
+              <span style="width: 6px; height: 6px; background: #9a7ae0; transform: rotate(45deg)"></span>
+              <span class="kick" style="color: #e2d9ff">Cinco caminhos</span>
+              <span style="width: 6px; height: 6px; background: #9a7ae0; transform: rotate(45deg)"></span>
+            </span>
+            <h2 id="vl-cmp" style="margin: 0; font-family: 'Jersey 10', Impact, sans-serif; font-weight: 400; font-size: 56px; line-height: 0.82; letter-spacing: 2px; background: linear-gradient(#fff3e0 0 45%, #ffd9b0 45% 72%, #f3a86a 72%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 #6e3a5a) drop-shadow(0 2px 0 #1a0b1a)">Comparar espécies</h2>
+          </div>
+          <img class="lamp" src="especies/lanterna.png" alt="" aria-hidden="true" width="35" height="50" style="width: 35px; height: 50px">
+        </div>
+        <button class="sq" aria-label="Fechar" onClick="{{closeCmp}}" style="position: absolute; right: 22px; top: 22px; width: 40px; height: 40px; border: 0; display: flex; align-items: center; justify-content: center; pointer-events: auto"><svg width="14" height="14" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="{{ic.x}}"></path></svg></button>
+
+        <table class="t">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 31%">Espécie</th>
+              <th scope="col" style="width: 8%">Vida</th>
+              <th scope="col" style="width: 12%">Velocidade</th>
+              <th scope="col" style="width: 9%">Frio</th>
+              <th scope="col" style="width: 9%">Calor</th>
+              <th scope="col" style="width: 18%">Destaque</th>
+              <th scope="col" style="width: 13%">Impacto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><div class="{{hl.humano}}"><button class="pick" onClick="{{choose.humano}}"><img src="especies/icone-humano.png" alt="" width="52" height="52" style="width: 52px; height: 52px; object-fit: cover; display: block"><span style="display: flex; flex-direction: column; gap: 3px"><span class="pn">Humano</span><span style="font-size: 12px; font-weight: 400; color: #b7abd9">Adaptável e equilibrado.</span></span></button></div></th>
+              <td><div class="{{hl.humano}}"><span class="vv eq">20</span></div></td>
+              <td><div class="{{hl.humano}}"><span class="vv eq">100%</span></div></td>
+              <td><div class="{{hl.humano}}"><span class="vv eq">Normal</span></div></td>
+              <td><div class="{{hl.humano}}"><span class="vv eq">Normal</span></div></td>
+              <td><div class="{{hl.humano}}"><span class="vv gold">Equilíbrio</span></div></td>
+              <td><div class="{{hl.humano}}"><span class="imp"><i class=""></i><i class=""></i><i class=""></i> Nenhum</span></div></td>
+            </tr>
+            <tr>
+              <th scope="row"><div class="{{hl.elfo}}"><button class="pick" onClick="{{choose.elfo}}"><img src="especies/icone-elfo.png" alt="" width="52" height="52" style="width: 52px; height: 52px; object-fit: cover; display: block"><span style="display: flex; flex-direction: column; gap: 3px"><span class="pn">Elfo</span><span style="font-size: 12px; font-weight: 400; color: #b7abd9">Ágil e de sentidos aguçados.</span></span></button></div></th>
+              <td><div class="{{hl.elfo}}"><span class="vv dn"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="abaixo do normal" role="img"><path fill="currentColor" d="M0 1h8v1H0zM1 2h6v1H1zM2 3h4v1H2zM3 4h2v1H3z"></path></svg>18</span></div></td>
+              <td><div class="{{hl.elfo}}"><span class="vv up"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="acima do normal" role="img"><path fill="currentColor" d="M3 1h2v1H3zM2 2h4v1H2zM1 3h6v1H1zM0 4h8v1H0z"></path></svg>+8%</span></div></td>
+              <td><div class="{{hl.elfo}}"><span class="vv eq">Normal</span></div></td>
+              <td><div class="{{hl.elfo}}"><span class="vv eq">Normal</span></div></td>
+              <td><div class="{{hl.elfo}}"><span class="vv gold">Arco +10%</span></div></td>
+              <td><div class="{{hl.elfo}}"><span class="imp"><i class="on"></i><i class=""></i><i class=""></i> Baixo</span></div></td>
+            </tr>
+            <tr>
+              <th scope="row"><div class="{{hl.golemo}}"><button class="pick" onClick="{{choose.golemo}}"><img src="especies/icone-golemo.png" alt="" width="52" height="52" style="width: 52px; height: 52px; object-fit: cover; display: block"><span style="display: flex; flex-direction: column; gap: 3px"><span class="pn">Golemo</span><span style="font-size: 12px; font-weight: 400; color: #b7abd9">Pedra viva, muito resistente.</span></span></button></div></th>
+              <td><div class="{{hl.golemo}}"><span class="vv up"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="acima do normal" role="img"><path fill="currentColor" d="M3 1h2v1H3zM2 2h4v1H2zM1 3h6v1H1zM0 4h8v1H0z"></path></svg>26</span></div></td>
+              <td><div class="{{hl.golemo}}"><span class="vv dn"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="abaixo do normal" role="img"><path fill="currentColor" d="M0 1h8v1H0zM1 2h6v1H1zM2 3h4v1H2zM3 4h2v1H3z"></path></svg>−12%</span></div></td>
+              <td><div class="{{hl.golemo}}"><span class="vv up"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="acima do normal" role="img"><path fill="currentColor" d="M3 1h2v1H3zM2 2h4v1H2zM1 3h6v1H1zM0 4h8v1H0z"></path></svg>+30%</span></div></td>
+              <td><div class="{{hl.golemo}}"><span class="vv up"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="acima do normal" role="img"><path fill="currentColor" d="M3 1h2v1H3zM2 2h4v1H2zM1 3h6v1H1zM0 4h8v1H0z"></path></svg>+30%</span></div></td>
+              <td><div class="{{hl.golemo}}"><span class="vv gold">Armadura +2</span></div></td>
+              <td><div class="{{hl.golemo}}"><span class="imp"><i class="on"></i><i class="on"></i><i class="on"></i> Alto</span></div></td>
+            </tr>
+            <tr>
+              <th scope="row"><div class="{{hl.bestial}}"><button class="pick" onClick="{{choose.bestial}}"><img src="especies/icone-bestial.png" alt="" width="52" height="52" style="width: 52px; height: 52px; object-fit: cover; display: block"><span style="display: flex; flex-direction: column; gap: 3px"><span class="pn">Bestial</span><span style="font-size: 12px; font-weight: 400; color: #b7abd9">Instinto animal, rápido e feroz.</span></span></button></div></th>
+              <td><div class="{{hl.bestial}}"><span class="vv eq">20</span></div></td>
+              <td><div class="{{hl.bestial}}"><span class="vv up"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="acima do normal" role="img"><path fill="currentColor" d="M3 1h2v1H3zM2 2h4v1H2zM1 3h6v1H1zM0 4h8v1H0z"></path></svg>+10%</span></div></td>
+              <td><div class="{{hl.bestial}}"><span class="vv up"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="acima do normal" role="img"><path fill="currentColor" d="M3 1h2v1H3zM2 2h4v1H2zM1 3h6v1H1zM0 4h8v1H0z"></path></svg>+20%</span></div></td>
+              <td><div class="{{hl.bestial}}"><span class="vv dn"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="abaixo do normal" role="img"><path fill="currentColor" d="M0 1h8v1H0zM1 2h6v1H1zM2 3h4v1H2zM3 4h2v1H3z"></path></svg>−15%</span></div></td>
+              <td><div class="{{hl.bestial}}"><span class="vv gold">Salto +10%</span></div></td>
+              <td><div class="{{hl.bestial}}"><span class="imp"><i class="on"></i><i class="on"></i><i class=""></i> Médio</span></div></td>
+            </tr>
+            <tr>
+              <th scope="row"><div class="{{hl.driade}}"><button class="pick" onClick="{{choose.driade}}"><img src="especies/icone-driade.png" alt="" width="52" height="52" style="width: 52px; height: 52px; object-fit: cover; display: block"><span style="display: flex; flex-direction: column; gap: 3px"><span class="pn">Dríade</span><span style="font-size: 12px; font-weight: 400; color: #b7abd9">Alma ligada à natureza.</span></span></button></div></th>
+              <td><div class="{{hl.driade}}"><span class="vv dn"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="abaixo do normal" role="img"><path fill="currentColor" d="M0 1h8v1H0zM1 2h6v1H1zM2 3h4v1H2zM3 4h2v1H3z"></path></svg>18</span></div></td>
+              <td><div class="{{hl.driade}}"><span class="vv eq">Normal</span></div></td>
+              <td><div class="{{hl.driade}}"><span class="vv dn"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="abaixo do normal" role="img"><path fill="currentColor" d="M0 1h8v1H0zM1 2h6v1H1zM2 3h4v1H2zM3 4h2v1H3z"></path></svg>−15%</span></div></td>
+              <td><div class="{{hl.driade}}"><span class="vv up"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-label="acima do normal" role="img"><path fill="currentColor" d="M3 1h2v1H3zM2 2h4v1H2zM1 3h6v1H1zM0 4h8v1H0z"></path></svg>+10%</span></div></td>
+              <td><div class="{{hl.driade}}"><span class="vv gold">Regeneração +25%</span></div></td>
+              <td><div class="{{hl.driade}}"><span class="imp"><i class="on"></i><i class="on"></i><i class=""></i> Médio</span></div></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <span style="flex: 1"></span>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 13px; color: #c9bfe8">
+          <span class="vv up" style="font-weight: 500"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 1h2v1H3zM2 2h4v1H2zM1 3h6v1H1zM0 4h8v1H0z"></path></svg>acima do Humano</span>
+          <span class="vv dn" style="font-weight: 500"><svg width="8" height="6" viewBox="0 0 8 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 1h8v1H0zM1 2h6v1H1zM2 3h4v1H2zM3 4h2v1H3z"></path></svg>abaixo do Humano</span>
+          <span aria-hidden="true" style="color: #6a50b0">◆</span>
+          <span>Clique em qualquer lugar para voltar</span>
+          <span aria-hidden="true" style="color: #6a50b0">◆</span>
+          <span>Clique numa espécie para escolher</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</template>
+<script>
+/* Mini runtime: renders the design's template with its logic class, no dependencies. */
+(function () {
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState(patch) { this.state = Object.assign({}, this.state, patch); if (this.__render) this.__render(); }
+  }
+  window.DCLogic = DCLogic;
+
+  function look(scope, path) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    let v = scope;
+    for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; }
+    return v;
+  }
+  const HOLE = /\{\{([^}]+)\}\}/g;
+  const ONLY = /^\{\{([^}]+)\}\}$/;
+  function interp(str, scope) {
+    return str.replace(HOLE, (_, p) => { const v = look(scope, p); return v == null ? '' : String(v); });
+  }
+
+  function build(node, scope, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(interp(node.nodeValue, scope))); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      const list = look(scope, node.getAttribute('list').match(ONLY)[1]) || [];
+      const as = node.getAttribute('as');
+      list.forEach((item, i) => {
+        const s = Object.create(scope); s[as] = item; s.index = i;
+        node.childNodes.forEach((c) => build(c, s, out));
+      });
+      return;
+    }
+    if (tag === 'sc-if') {
+      if (look(scope, node.getAttribute('value').match(ONLY)[1])) node.childNodes.forEach((c) => build(c, scope, out));
+      return;
+    }
+    const el = node.namespaceURI === 'http://www.w3.org/2000/svg'
+      ? document.createElementNS(node.namespaceURI, node.tagName)
+      : document.createElement(tag);
+    el.__on = {};
+    for (const a of node.attributes) {
+      const name = a.name;
+      if (name.startsWith('hint-')) continue;
+      const m = a.value.match(ONLY);
+      if (/^on[a-z]/i.test(name) && m) { el.__on[name.slice(2).toLowerCase()] = look(scope, m[1]); continue; }
+      if (name.toLowerCase() === 'defaultvalue') { el.__default = interp(a.value, scope); continue; }
+      if (m) { const v = look(scope, m[1]); if (v == null || v === false) continue; el.setAttribute(name, v === true ? '' : String(v)); continue; }
+      el.setAttribute(name, interp(a.value, scope));
+    }
+    const kids = [];
+    node.childNodes.forEach((c) => build(c, scope, kids));
+    kids.forEach((k) => el.appendChild(k));
+    out.push(el);
+  }
+
+  function wire(el) {
+    if (el.nodeType !== 1) return;
+    for (const ev of Object.keys(el.__on || {})) {
+      if (!el.__wired) el.__wired = {};
+      if (!el.__wired[ev]) { el.__wired[ev] = true; el.addEventListener(ev, (e) => { const f = el.__on[ev]; if (typeof f === 'function') f(e); }); }
+    }
+    if (el.__default != null && !el.__defaulted) { el.__defaulted = true; el.value = el.__default; }
+    el.childNodes.forEach(wire);
+  }
+
+  function morph(cur, next) {
+    if (cur.nodeType !== next.nodeType || cur.nodeName !== next.nodeName) { cur.replaceWith(next); wire(next); return; }
+    if (cur.nodeType === 3) { if (cur.nodeValue !== next.nodeValue) cur.nodeValue = next.nodeValue; return; }
+    for (const a of [...cur.attributes]) if (!next.hasAttribute(a.name)) cur.removeAttribute(a.name);
+    for (const a of next.attributes) if (cur.getAttribute(a.name) !== a.value) cur.setAttribute(a.name, a.value);
+    if (cur.tagName === 'INPUT' && next.hasAttribute('value') && cur.value !== next.getAttribute('value')) cur.value = next.getAttribute('value');
+    cur.__on = next.__on;
+    if (next.__default != null && cur.__default == null) cur.__default = next.__default;
+    morphKids(cur, [...next.childNodes]);
+    wire(cur);
+  }
+  function morphKids(parent, nextKids) {
+    const curKids = [...parent.childNodes];
+    nextKids.forEach((n, i) => { if (curKids[i]) morph(curKids[i], n); else { parent.appendChild(n); wire(n); } });
+    for (let i = nextKids.length; i < curKids.length; i++) curKids[i].remove();
+  }
+
+  window.mountDesign = function (Component, props) {
+    const tpl = document.getElementById('dc-template').content;
+    const host = document.getElementById('dc-root');
+    const inst = new Component(props);
+    inst.__render = () => {
+      const scope = Object.assign({}, inst.renderVals ? inst.renderVals() : {});
+      const out = [];
+      tpl.childNodes.forEach((c) => build(c, scope, out));
+      morphKids(host, out);
+    };
+    inst.__render();
+    if (inst.componentDidMount) inst.componentDidMount();
+    return inst;
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  componentDidMount() {
+    const rm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.tick = setInterval(() => {
+      const s = this.state || {};
+      if (s.auto && !rm && !s.cmp) this.setState({ view: (s.view || 0) + 1 });
+    }, 1300);
+  }
+  componentWillUnmount() { clearInterval(this.tick); }
+  renderVals() {
+    const s = this.state || {};
+    const I = {
+      quill: 'M10 0h2v1h-2zM8 1h4v1h-4zM7 2h4v1h-4zM6 3h3v1h-3zM10 3h1v1h-1zM5 4h3v1h-3zM9 4h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM4 6h2v1h-2zM7 6h1v1h-1zM3 7h3v1h-3zM2 8h2v1h-2zM1 9h2v1h-2zM0 10h2v1h-2zM0 11h1v1h-1z',
+      user: 'M4 0h4v1h-4zM3 1h6v1h-6zM3 2h6v1h-6zM3 3h6v1h-6zM4 4h4v1h-4zM2 6h8v1h-8zM1 7h10v1h-10zM1 8h10v1h-10zM1 9h10v1h-10z',
+      book: 'M0 2h5v1H0zM7 2h5v1H7zM0 3h1v7H0zM5 3h2v8H5zM11 3h1v7h-1zM2 4h2v1H2zM8 4h2v1H8zM2 6h2v1H2zM8 6h2v1H8zM1 9h4v1H1zM7 9h4v1H7zM0 10h5v1H0zM7 10h5v1H7z',
+      scroll: 'M1 0h9v1h-9zM0 1h1v1h-1zM10 1h1v1h-1zM1 2h1v1h-1zM9 2h1v1h-1zM1 3h1v1h-1zM3 3h5v1h-5zM9 3h1v1h-1zM1 4h1v1h-1zM9 4h1v1h-1zM1 5h1v1h-1zM3 5h5v1h-5zM9 5h1v1h-1zM1 6h1v1h-1zM9 6h1v1h-1zM1 7h1v1h-1zM3 7h4v1h-4zM9 7h1v1h-1zM1 8h1v1h-1zM9 8h1v1h-1zM1 9h10v1h-10zM0 10h1v1h-1zM10 10h1v1h-1zM1 11h10v1h-10z',
+      spin: 'M3 0h6v1H3zM1 1h2v1H1zM9 1h2v1H9zM0 2h1v3H0zM11 2h1v1h-1zM10 3h2v1h-2zM9 4h3v1H9zM11 7h1v3h-1zM0 7h3v1H0zM0 8h2v1H0zM0 9h1v1H0zM1 10h2v1H1zM9 10h2v1H9zM3 11h6v1H3z',
+      dice: 'M1 1h10v1H1zM1 2h1v8H1zM10 2h1v8h-1zM1 10h10v1H1zM3 3h2v2H3zM7 7h2v2H7zM5 5h2v2H5z',
+      chevL: 'M7 1h2v1H7zM6 2h2v1H6zM5 3h2v1H5zM4 4h2v1H4zM3 5h2v2H3zM4 7h2v1H4zM5 8h2v1H5zM6 9h2v1H6zM7 10h2v1H7z',
+      chevR: 'M3 1h2v1H3zM4 2h2v1H4zM5 3h2v1H5zM6 4h2v1H6zM7 5h2v2H7zM6 7h2v1H6zM5 8h2v1H5zM4 9h2v1H4zM3 10h2v1H3z',
+      spark: 'M5 0h2v3H5zM4 3h4v1H4zM0 5h3v2H0zM9 5h3v2H9zM3 4h6v4H3zM4 8h4v1H4zM5 9h2v3H5z',
+      chart: 'M9 1h2v1h-2zM9 2h2v1h-2zM5 3h2v1h-2zM9 3h2v1h-2zM5 4h2v1h-2zM9 4h2v1h-2zM1 5h2v1h-2zM5 5h2v1h-2zM9 5h2v1h-2zM1 6h2v1h-2zM5 6h2v1h-2zM9 6h2v1h-2zM1 7h2v1h-2zM5 7h2v1h-2zM9 7h2v1h-2zM1 8h2v1h-2zM5 8h2v1h-2zM9 8h2v1h-2zM0 9h12v1h-12z',
+      x: 'M1 1h2v1H1zM9 1h2v1H9zM2 2h2v1H2zM8 2h2v1H8zM3 3h2v1H3zM7 3h2v1H7zM4 4h4v1H4zM5 5h2v2H5zM4 7h4v1H4zM3 8h2v1H3zM7 8h2v1H7zM2 9h2v1H2zM8 9h2v1H8zM1 10h2v1H1zM9 10h2v1H9z'
+    };
+    const st = (v, d) => ({ val: v, cls: d > 0 ? 'up' : (d < 0 ? 'dn' : 'eq'), up: d > 0, dn: d < 0 });
+    const SP = [
+      { id: 'humano', impacto: 'Nenhum', nome: 'Humano', img: 'especies/icone-humano.png', curta: 'Adaptável e equilibrado.',
+        skins: ['especies/skin-humano-frente.png', 'especies/skin-humano-lado.png', 'especies/skin-humano-costas.png'],
+        longa: 'Adaptáveis e equilibrados. Não têm bônus, mas vão bem em qualquer lugar.',
+        vida: 20, vd: 0,
+        stats: [['Velocidade', '100%', 0], ['Resist. ao frio', 'Normal', 0], ['Resist. ao calor', 'Normal', 0]],
+        passivaTitulo: 'Passiva · Equilíbrio', passiva: 'Sem bônus e sem fraquezas em nenhum bioma.',
+        desvantagem: 'Nenhuma.', fraco: false },
+      { id: 'elfo', impacto: 'Baixo', nome: 'Elfo', img: 'especies/icone-elfo.png', curta: 'Ágil e de sentidos aguçados.',
+        skins: ['especies/skin-elfo-frente.png', 'especies/skin-elfo-lado.png', 'especies/skin-elfo-costas.png'],
+        longa: 'Ágeis e de sentidos aguçados, com afinidade com a floresta e com o arco.',
+        vida: 18, vd: -1,
+        stats: [['Velocidade', '+8%', 1], ['Dano com arco', '+10%', 1], ['Dano corpo a corpo', '−5%', -1], ['Resist. ao frio', 'Normal', 0], ['Resist. ao calor', 'Normal', 0]],
+        passivaTitulo: 'Passiva · Olhos da floresta', passiva: 'Mais ágil e atento dentro das florestas.',
+        desvantagem: 'Menos vida e golpes corpo a corpo mais fracos.', fraco: true },
+      { id: 'golemo', impacto: 'Alto', nome: 'Golemo', img: 'especies/icone-golemo.png', curta: 'Pedra viva, muito resistente.',
+        skins: ['especies/skin-golemo-frente.png', 'especies/skin-golemo-lado.png', 'especies/skin-golemo-costas.png'],
+        longa: 'Pedra viva e muito resistente. Aguenta frio, calor e golpes, mas é lento.',
+        vida: 26, vd: 1,
+        stats: [['Velocidade', '−12%', -1], ['Armadura', '+2', 1], ['Resist. ao frio', '+30%', 1], ['Resist. ao calor', '+30%', 1]],
+        passivaTitulo: 'Passiva · Pele de pedra', passiva: 'Armadura natural que aguenta mais golpes.',
+        desvantagem: 'Mais lento e pesado que as outras espécies.', fraco: true },
+      { id: 'bestial', impacto: 'Médio', nome: 'Bestial', img: 'especies/icone-bestial.png', curta: 'Instinto animal, rápido e feroz.',
+        skins: ['especies/skin-bestial-frente.png', 'especies/skin-bestial-lado.png', 'especies/skin-bestial-costas.png'],
+        longa: 'Traços de lobos, raposas, felinos e cervos. Rápidos e instintivos.',
+        vida: 20, vd: 0,
+        stats: [['Velocidade', '+10%', 1], ['Salto', '+10%', 1], ['Velocidade de ataque', '+5%', 1], ['Resist. ao frio', '+20%', 1], ['Resist. ao calor', '−15%', -1]],
+        passivaTitulo: 'Passiva · Instinto selvagem', passiva: 'Sentidos e reflexos de caçador.',
+        desvantagem: 'Acumula calor mais rápido (desertos).', fraco: true },
+      { id: 'driade', impacto: 'Médio', nome: 'Dríade', img: 'especies/icone-driade.png', curta: 'Alma ligada à natureza.',
+        skins: ['especies/skin-driade-frente.png', 'especies/skin-driade-lado.png', 'especies/skin-driade-costas.png'],
+        longa: 'Alma ligada à natureza. Regenera rápido, mas sofre no frio.',
+        vida: 18, vd: -1,
+        stats: [['Velocidade', 'Normal', 0], ['Regeneração', '+25%', 1], ['Resist. ao frio', '−15%', -1], ['Resist. ao calor', '+10%', 1]],
+        passivaTitulo: 'Passiva · Raízes vivas', passiva: 'Regenera vida mais rápido perto da natureza.',
+        desvantagem: 'Sente mais o frio (neve e montanhas).', fraco: true }
+    ];
+    const NIV = { 'Nenhum': 0, 'Baixo': 1, 'Médio': 2, 'Alto': 3 };
+    const DICA = {
+      'Velocidade': 'Quão rápido você anda e corre.',
+      'Salto': 'Altura do pulo.',
+      'Velocidade de ataque': 'Quão rápido você ataca de novo.',
+      'Resist. ao frio': 'Quanto o frio da neve e das montanhas te afeta.',
+      'Resist. ao calor': 'Quanto o calor dos desertos te afeta.',
+      'Dano com arco': 'Dano das flechas.',
+      'Dano corpo a corpo': 'Dano de espadas, machados e socos.',
+      'Armadura': 'Proteção extra, mesmo sem equipamento.',
+      'Regeneração': 'Quão rápido a vida volta.'
+    };
+    const mag = (v) => {
+      const m = String(v).match(/([0-9]+)/);
+      if (!m || v === '100%' || v === 'Normal') return 0;
+      const n = parseInt(m[1], 10);
+      return Math.min(1, String(v).indexOf('%') >= 0 ? n / 30 : n / 4);
+    };
+    const NOMES = ['Aeryn', 'Lyra', 'Kael', 'Thorne', 'Nyx', 'Elowen', 'Bram', 'Sylas', 'Mira', 'Orin', 'Vesper', 'Ilya'];
+    const VIEWS = ['Frente', 'Lado direito', 'Costas', 'Lado esquerdo'];
+    const selId = s.sel || 'bestial';
+    const sp = SP.find((x) => x.id === selId) || SP[3];
+    const nome = s.nome === undefined ? 'Aeryn' : s.nome;
+    const lore = s.lore || '';
+    const nomeOk = nome.trim().length >= 3;
+    const cmp = s.cmp === undefined ? !!this.props.comparar : s.cmp;
+    const view = ((s.view || 0) % 4 + 4) % 4;
+    const flies = [[120,560,0,12],[560,470,1.4,13],[880,440,2.2,10],[960,660,0.3,11],[1000,330,2.7,12],[520,640,1.1,10],[860,250,3.6,13],[40,700,0.9,9],[1320,620,2.0,12],[600,120,1.2,13],[1010,520,0.6,11],[300,140,1.8,12]]
+      .map(([x, y, d, t]) => ({ style: 'left:' + x + 'px;top:' + y + 'px;animation-delay:-' + d + 's,-' + (d * 0.7).toFixed(1) + 's;animation-duration:' + t + 's,' + (2.4 + (x % 5) * 0.4).toFixed(1) + 's' }));
+    const hl = {}, choose = {};
+    SP.forEach((x) => {
+      hl[x.id] = x.id === selId ? 'cl on' : 'cl';
+      choose[x.id] = () => this.setState({ sel: x.id, cmp: false });
+    });
+    const tiles = SP.map((x) => ({
+      nome: x.nome, img: x.img, dica: x.nome + ' · impacto ' + x.impacto.toLowerCase() + ' · ' + x.curta,
+      on: x.id === selId ? 'true' : 'false',
+      cls: x.id === selId ? 'tile on' : 'tile',
+      pick: () => this.setState({ sel: x.id })
+    }));
+    const hearts = [];
+    for (let i = 0; i < Math.round(sp.vida / 2); i++) hearts.push(i);
+    return {
+      ic: I, flies, tiles, sp, hl, choose, hearts, cmp,
+      vida: st(String(sp.vida), sp.vd),
+      stats: sp.stats.map(([label, v, d]) => {
+        const w = Math.round(mag(v) * 31);
+        return { label, ...st(v, d), dica: DICA[label] || label,
+          fillCls: d > 0 ? 'fill up' : (d < 0 ? 'fill dn' : 'fill'),
+          fillStyle: 'width:' + w + 'px;left:' + (d < 0 ? 31 - w : 33) + 'px' };
+      }),
+      imp: { a: NIV[sp.impacto] >= 1 ? 'on' : '', b: NIV[sp.impacto] >= 2 ? 'on' : '', c: NIV[sp.impacto] >= 3 ? 'on' : '' },
+      autoOn: s.auto ? 'true' : 'false',
+      toggleAuto: () => this.setState({ auto: !s.auto }),
+      espAleatoria: () => {
+        const outras = SP.filter((x) => x.id !== selId);
+        this.setState({ sel: outras[Math.floor(Math.random() * outras.length)].id });
+      },
+      dragIni: (e) => {
+        this.dragX = e.clientX;
+        if (e.currentTarget && e.currentTarget.setPointerCapture) { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} }
+      },
+      dragMov: (e) => {
+        if (this.dragX == null) return;
+        const dx = e.clientX - this.dragX;
+        if (Math.abs(dx) > 36) {
+          this.dragX = e.clientX;
+          this.setState({ view: (this.state.view || 0) + (dx > 0 ? 3 : 1), auto: false });
+        }
+      },
+      dragFim: () => { this.dragX = null; },
+      desvCls: sp.fraco ? 'warn' : 'calm',
+      skinImg: sp.skins[view === 3 ? 1 : view],
+      flipCls: view === 3 ? 'flip' : '',
+      skinAlt: sp.nome + ', ' + VIEWS[view].toLowerCase(),
+      viewNome: VIEWS[view],
+      girarEsq: () => this.setState({ view: view + 3 }),
+      girarDir: () => this.setState({ view: view + 1 }),
+      nome, nomeCont: nome.length,
+      nomeShow: nome.trim() || 'Sem nome',
+      semNome: !nomeOk, temNome: nomeOk,
+      lore, loreCont: lore.length,
+      loreCls: lore.length >= 950 ? 'dn' : '',
+      loreRes: lore.trim() || '—',
+      loreResCls: lore.trim() ? '' : 'mute',
+      setNome: (e) => this.setState({ nome: e.target.value.slice(0, 16) }),
+      setLore: (e) => this.setState({ lore: e.target.value.slice(0, 1000) }),
+      sortear: () => {
+        const outros = NOMES.filter((n) => n !== nome);
+        this.setState({ nome: outros[Math.floor(Math.random() * outros.length)] });
+      },
+      openCmp: () => this.setState({ cmp: true }),
+      closeCmp: () => this.setState({ cmp: false })
+    };
+  }
+}
+
+var PROPS={comparar:/[?&]comparar/.test(location.search)};
+
+var INST=mountDesign(Component, PROPS);
+/* integração com o launcher: devolve a escolha ao painel pai (postMessage), sem rede */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-vl]'); if(!a) return;
+  e.preventDefault();
+  var st=INST.state||{};
+  var msg={vl:a.dataset.vl};
+  if(msg.vl==='ok'){
+    var nome=(st.nome===undefined?'Aeryn':st.nome).trim();
+    if(nome.length<3) return;
+    msg.nome=nome; msg.especie=st.sel||'bestial'; msg.lore=st.lore||'';
+  }
+  parent.postMessage(msg,'*');
+});
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(INST.state&&INST.state.cmp){INST.setState({cmp:false});} else parent.postMessage({vl:'voltar'},'*'); }});
+var _q=/[?&]especie=([a-z]+)/.exec(location.search); if(_q) INST.setState({sel:_q[1]});
+var _n=/[?&]nome=([^&]*)/.exec(location.search); if(_n) INST.setState({nome:decodeURIComponent(_n[1]).slice(0,16)});
+function fit(){var s=Math.min(innerWidth/1440,innerHeight/810,1);document.getElementById('dc-root').style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

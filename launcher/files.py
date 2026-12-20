@@ -106,6 +106,10 @@ def quick_check(source: Path, game: Path, optional: dict) -> dict:
     return {"ok": missing == 0, "missing": missing, "reason": ""}
 
 
+# prefixos de jars retirados do modpack (apagados do cliente no sync)
+MODS_REMOVIDOS = ("questline-",)
+
+
 def sync(source: Path, game: Path, optional: dict, progress, deep: bool = False) -> dict:
     """Copia mods que faltam ou mudaram e configs que faltam. deep=True confere hash de tudo (reparar)."""
     src = source_mods(source)
@@ -144,6 +148,16 @@ def sync(source: Path, game: Path, optional: dict, progress, deep: bool = False)
         ids = {_id(n) for n in atuais} - {None}
         for f in mods_dir.iterdir():
             if f.is_file() and f.name not in atuais and _id(f.name) in ids:
+                winsafe.apagar(f) if hasattr(winsafe, "apagar") else f.unlink()
+    except Exception:
+        pass
+    # mods retirados do pacote: apaga o jar antigo que ficou no cliente (sync nunca removia fora do manifesto)
+    try:
+        atuais_n = {p.name for p in src}
+        for f in mods_dir.iterdir():
+            nm = f.name.lower()
+            if f.is_file() and f.name not in atuais_n and any(
+                    nm.startswith(pref) and nm.endswith((".jar", ".jar.disabled")) for pref in MODS_REMOVIDOS):
                 winsafe.apagar(f) if hasattr(winsafe, "apagar") else f.unlink()
     except Exception:
         pass
