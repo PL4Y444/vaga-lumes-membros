@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-20 19:27",
- "serie": 1797805648,
+ "versao": "2026-12-20 19:35",
+ "serie": 1797806134,
  "app": [
   {
    "path": "requirements.txt",
@@ -172,9 +172,9 @@
   },
   {
    "path": "ui/index.html",
-   "sha1": "2b5659a14e3584f1d6bae2714a62bbb50cced12e",
-   "sha256": "7cb9e0e681161d3201390889a19972b63beb0e4312171fcad06b9313b8b2de40",
-   "size": 176862
+   "sha1": "27637c57d210540fbce906a39cfefb379474d135",
+   "sha256": "de11185768df61f5da6586755265a61846ea9b69e1655428cfcb62577add3e0f",
+   "size": 177572
   },
   {
    "path": "ui/personagem/index.html",
@@ -352,9 +352,9 @@
   },
   {
    "path": "main.py",
-   "sha1": "0a1bcc94e588e49ce6e08622126422ef8a890149",
-   "sha256": "62d3a1f17d86a16e48a9e285b3f99871921996455de32542feb2b28ae5933311",
-   "size": 63596
+   "sha1": "bbf307a0958efbd4fc12503e83d5d1898c351c72",
+   "sha256": "5ed64cee18aed2c422b37fd7c84c83d0a78afcb617e066ba5a0d60d2673ac70a",
+   "size": 63888
   }
  ],
  "modpack": [

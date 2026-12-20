@@ -12,7 +12,8 @@
 <style>
 :root{--s:1}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#06040f}
+html,body{margin:0;height:100%;width:100%;overflow:hidden;background:#06040f}
+body{position:fixed;left:0;top:0;right:0;bottom:0}
 body{font-family:'Rubik','Segoe UI','DejaVu Sans',system-ui,sans-serif;color:#e9e3fb;font-size:14px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -986,10 +987,20 @@ document.querySelectorAll('[data-link]').forEach(b => b.onclick = async () => {
 $('w-min').onclick = () => api().minimize();
 $('w-fechar').onclick = () => api().quit();
 function escala() {
-  // a arte (1344x756) sempre escala para caber na janela, qualquer tamanho salvo ou tela cheia
-  document.documentElement.style.setProperty('--s', Math.min(innerWidth / 1344, innerHeight / 756));
+  // MARCADOR:ESCALA-ROBUSTA - a arte (1344x756) escala para caber na janela REAL (nunca maior que a area visivel)
+  const de = document.documentElement, vv = window.visualViewport;
+  const w = Math.min(de.clientWidth || innerWidth, innerWidth || 1e9, vv ? vv.width : 1e9);
+  const h = Math.min(de.clientHeight || innerHeight, innerHeight || 1e9, vv ? vv.height : 1e9);
+  if (!(w > 0 && h > 0)) return;
+  const s = Math.min(w / 1344, h / 756);
+  if (s !== escala.ult) { escala.ult = s; de.style.setProperty('--s', s); }
 }
 window.addEventListener('resize', escala);
+window.addEventListener('load', escala);
+if (window.visualViewport) visualViewport.addEventListener('resize', escala);
+if (window.ResizeObserver) new ResizeObserver(escala).observe(document.documentElement);
+setInterval(escala, 400);   // janela redimensionada pelo gerenciador de janelas sem evento (Hyprland/GTK)
+escala();
 // tela cheia: sem arrastar (tira a classe pywebview-drag-region da barra; volta ao sair)
 function aplicaTelaCheia(cheia) {
   document.body.classList.toggle('tela-cheia', !!cheia);

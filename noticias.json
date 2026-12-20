@@ -1,5 +1,12 @@
 [
  {
+  "data": "20/12/2026 19:36",
+  "titulo": "Atualização 20/12",
+  "itens": [
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "20/12/2026 19:28",
   "titulo": "Atualização 20/12",
   "itens": [
@@ -156,14 +163,6 @@
   "itens": [
    "Memória: perfis de JVM por faixa de RAM, modo leve e aviso para PCs com pouca RAM",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "18/12/2026 12:16",
-  "titulo": "Atualização 18/12",
-  "itens": [
-   "Novo menu do jogo no visual Vaga-Lumes",
-   "Mods atualizados: 1"
   ]
  }
 ]

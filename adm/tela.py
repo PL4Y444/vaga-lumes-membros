@@ -101,6 +101,7 @@ summary{cursor:pointer;padding:3px 0;width:max-content}summary:hover{color:#f1ec
    <div class="cp"><label class="l sil" for="p">SENHA</label><div style="position:relative"><input id="p" type="password" placeholder="Sua senha" autocomplete="current-password"><button id="ver" type="button" aria-pressed="false" aria-label="Mostrar senha"><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 3h6v1H3zM1 4h2v1H1zM9 4h2v1H9zM0 5h1v2H0zM11 5h1v2h-1zM1 7h2v1H1zM9 7h2v1H9zM3 8h6v1H3zM5 4h2v1H5zM4 5h1v2H4zM7 5h1v2H7zM5 7h2v1H5z"/></svg><span id="vt">Mostrar</span></button></div></div>
    <div class="cp" id="cp-t"><label class="l sil" for="t">CÓDIGO DE 6 DÍGITOS (2FA)</label><input id="t" type="text" placeholder="000000" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
    <label id="consent"><input id="a" type="checkbox"><span><b>Autorizo as verificações desta sessão:</b> identificação do dispositivo (hash), integridade da build, ambiente do sistema e registro de eventos de segurança.</span></label>
+   <label id="lemb" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input id="l" type="checkbox"><span>Lembrar senha neste PC <button id="esq" type="button" style="display:none;margin-left:10px;background:#1a1530;color:#d8cff5;border:1px solid #4a3f7a;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer">Esquecer senha</button></span></label>
    <details><summary>Ver exatamente o que será enviado</summary><dl id="d"></dl></details>
    <div id="m" role="alert" aria-live="assertive"></div>
    <div id="bt"><button id="e" type="button"><span id="et">Entrar</span><span class="sp" aria-hidden="true"><i></i><i></i><i></i></span></button><button id="s" type="button">Sair</button></div>
@@ -116,10 +117,17 @@ addEventListener('resize',esc);esc();
 let api=null,ocupado=false;
 function estado(c,msg){T.classList.remove('carregando','erro','info','fatal','ok');if(c)T.classList.add(c);$('m').textContent=msg||''}
 async function pronto(){api=window.pywebview.api;
+ setTimeout(iniciaLembrado,150);
  try{const d=await api.previa();const f=document.createDocumentFragment();
   Object.entries(d).forEach(([k,v])=>{const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;f.append(a,b)});
   const a=document.createElement('dt'),b=document.createElement('dd');a.textContent='Credenciais';b.textContent='usuário e senha, só por HTTPS';f.append(a,b);$('d').replaceChildren(f)}catch(e){}}
 addEventListener('pywebviewready',pronto);
+let auto_=false;
+async function iniciaLembrado(){try{const r=await api.lembrado();if(r&&r.usuario){$('u').value=r.usuario;$('l').checked=true;$('a').checked=true;$('esq').style.display='inline';auto_=true;ocupado=true;$('e').disabled=true;$('et').textContent='Verificando…';estado('carregando','');
+ let x;try{x=await api.auto('')}catch(e){x={ok:false}}
+ await tratar(x)}}catch(e){}}
+$('esq').onclick=async()=>{try{await api.esquecer()}catch(e){}$('l').checked=false;$('esq').style.display='none';auto_=false;$('p').value='';estado('info','Senha esquecida neste PC.')};
+
 $('s').onclick=()=>api&&api.recusar();
 $('ver').onclick=()=>{const v=$('p').type==='password';$('p').type=v?'text':'password';$('ver').setAttribute('aria-pressed',v);$('ver').setAttribute('aria-label',v?'Ocultar senha':'Mostrar senha');$('vt').textContent=v?'Ocultar':'Mostrar';$('p').focus()};
 async function entrar(){
@@ -127,13 +135,15 @@ async function entrar(){
  if(!$('a').checked){estado('info','Marque a caixa de consentimento para continuar.');$('a').focus();return}
  ocupado=true;$('e').disabled=true;$('et').textContent='Verificando…';estado('carregando','');
  let r;
- try{r=await api.entrar($('u').value,$('p').value,$('a').checked,$('t').value)}catch(e){r={ok:false,retry:true,msg:'Sem conexão com o servidor agora. Clique em Tentar de novo.'}}
+ try{r=auto_&&!$('p').value?await api.auto($('t').value):await api.entrar($('u').value,$('p').value,$('a').checked,$('t').value,$('l').checked)}catch(e){r={ok:false,retry:true,msg:'Sem conexão com o servidor agora. Clique em Tentar de novo.'}}
+ await tratar(r)}
+async function tratar(r){
  $('e').disabled=false;$('et').textContent=r.retry?'Tentar de novo':'Entrar';ocupado=false;
  if(r.ok){estado('ok','Acesso liberado. Abrindo o launcher…');$('e').disabled=true;$('et').textContent='Entrando…';return}
  if(r.fatal){$('fim-t').textContent=(r.msg||'Não foi possível iniciar.').replace(/\s*Encerrando\.?$/,'');estado('fatal','');return}
  if(r.totp){$('cp-t').classList.add('vis');$('t').focus();estado('info',r.msg||'Digite o código de 6 dígitos do app autenticador.');return}
  if(r.retry){estado('erro',r.msg);return}
- estado('erro',r.msg||'Usuário ou senha inválidos');$('p').value='';$('p').focus();
+ if(auto_){auto_=false;$('esq').style.display='inline'}estado('erro',r.msg||'Usuário ou senha inválidos');$('p').value='';$('p').focus();
 }
 $('e').onclick=entrar;
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='SUMMARY'){e.preventDefault();entrar()}});

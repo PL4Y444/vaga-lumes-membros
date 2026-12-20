@@ -1236,12 +1236,19 @@ def main():
     api = Api()
     import platform
     vlog.log(f"Launcher {versao_launcher()} | {platform.platform()} | Python {platform.python_version()} | RAM {files.total_ram_gb()} GB | game_dir={api.cfg.get('game_dir')}")
+    _w, _h = max(640, int(api.cfg.get("width") or 1344)), max(480, int(api.cfg.get("height") or 756))
+    try:   # nunca maior que a tela (senao a direita/baixo ficam cortados)
+        _t = webview.screens[0]
+        _w, _h = min(_w, max(640, _t.width - 40)), min(_h, max(480, _t.height - 80))
+    except Exception:
+        pass
     api.window = webview.create_window(
         "Vaga-Lumes",
         url=pagina(),
         js_api=api,
-        width=max(640, int(api.cfg.get("width") or 1344)),   # tamanho salvo; a arte escala para caber
-        height=max(480, int(api.cfg.get("height") or 756)),
+        width=_w,   # tamanho salvo limitado a tela; a arte escala para caber
+        height=_h,
+        min_size=(800, 450),
         fullscreen=bool(api.cfg.get("fullscreen")),
         resizable=True,   # precisa ser True pra tela cheia e resolução funcionarem
         frameless=True,
