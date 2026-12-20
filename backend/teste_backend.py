@@ -85,7 +85,7 @@ class T_(unittest.TestCase):
         kp = Ed25519PrivateKey.generate(); self.s.sk_passe = kp; pk = "ab" * 32
         self.s.definir_nick("ana", "AnaMC")
         r = self.entra(pk=pk); p = self.passe_ok(r["passe"], kp)
-        self.assertEqual((p["u"], p["n"], p["pk"], p["exp"] - p["iat"]), ("ana", "AnaMC", pk, 6 * 3600))
+        self.assertEqual((p["u"], p["n"], p["pk"], p["exp"] - p["iat"]), ("ana", "AnaMC", pk, S.PASSE_VIDA_S))
         T[0] += 60; r2 = self.chama("pulso", {"tok": r["tok"], "build": 5}); p2 = self.passe_ok(r2["passe"], kp); self.assertEqual(p2["iat"], p["iat"] + 60)
         self.s.definir_nick("ana", None); T[0] += 60
         self.assertEqual(self.passe_ok(self.chama("pulso", {"tok": r["tok"], "build": 5})["passe"], kp)["n"], "")   # sem nick = qualquer

@@ -1070,6 +1070,7 @@ def reabrir() -> None:
     if os.environ.get(_FLAG_REABERTO):
         return
     os.environ[_FLAG_REABERTO] = "1"
+    vlog.log("Launcher reabrindo (atualização): este processo encerra e outro abre")
     args = sys.argv[1:] if getattr(sys, "frozen", False) else sys.argv
     subprocess.Popen([sys.executable] + args, cwd=str(ROOT))
     os._exit(0)
@@ -1179,14 +1180,29 @@ def _ajusta_inicio(api) -> None:
 
 def _agenda_saida(seg: float) -> None:
     """Rede de segurança: daemon que encerra o processo depois de `seg` s. O jogo (processo separado) segue rodando."""
+    vlog.log(f"Saída agendada em {seg}s (janela fechada/Sair)")
     def f():
         time.sleep(seg)
+        vlog.log("Launcher encerrando (saída agendada)")
         os._exit(0)
     threading.Thread(target=f, daemon=True).start()
 
 
 def main():
     import sys
+    try:   # pega saída/crash misterioso: sinal recebido, crash nativo (SIGSEGV) e fim normal
+        import atexit, faulthandler, signal
+        _fh = open(vlog.caminho().with_name("launcher-crash.log"), "a")
+        faulthandler.enable(_fh)
+        atexit.register(lambda: vlog.log("Launcher saiu (atexit)"))
+        def _sinal(n, _f):
+            vlog.log(f"Launcher recebeu sinal {n}; encerrando")
+            os._exit(0)
+        for _n in ("SIGTERM", "SIGHUP", "SIGINT"):
+            if hasattr(signal, _n):
+                signal.signal(getattr(signal, _n), _sinal)
+    except Exception:
+        pass
     sys.excepthook = lambda *a: vlog.log("Erro não tratado: " + "".join(__import__("traceback").format_exception(*a)))
     winsafe.preparar_rede()
     auto_update()
@@ -1223,6 +1239,7 @@ def main():
             webview.start(debug=False, icon=str(png) if png.exists() else None)
     except Exception:
         vlog.exc("webview.start falhou")
+    vlog.log("webview.start retornou: janela fechada")
     os._exit(0)  # fechou a janela: encerra o processo de vez (o jogo segue rodando)
 
 

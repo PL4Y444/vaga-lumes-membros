@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-19 21:15",
- "serie": 1797725712,
+ "versao": "2026-12-19 22:04",
+ "serie": 1797728642,
  "app": [
   {
    "path": "requirements.txt",
@@ -178,9 +178,9 @@
   },
   {
    "path": "main.py",
-   "sha1": "49f05acef76dc39c27019825effea01a4933a32d",
-   "sha256": "9d38e7096b68ac8e24101be13aa675b199daff49cae0678be200d7bd8135cc3c",
-   "size": 61739
+   "sha1": "60158c40cf200a4e2c0a242ac29259d3bcbd1aab",
+   "sha256": "fbe9330267a1b63b30b471027fa420d8beb7fa9de96e2eeb2e90746b79e2186b",
+   "size": 62612
   }
  ],
  "modpack": [
@@ -1044,9 +1044,9 @@
   },
   {
    "path": "mods/vagalumes_especies-1.0.0.jar",
-   "sha1": "4a10a71b2760210166ddf0f82b1ac3bd5a13d4fb",
-   "sha256": "18591dae2124684a5a94b84ee55e5a63a122f45901dd789c281a39b79e4eeb11",
-   "size": 2215115
+   "sha1": "1e5fd6aef94d182d6e221ea585b5afe62cd7322f",
+   "sha256": "4dc3647e84b25174d887fd9f05199f9096ca5eba1d9462e662322aa5fc4754d0",
+   "size": 2215255
   },
   {
    "path": "mods/vagalumes_mapa-1.0.0.jar",
@@ -1062,15 +1062,15 @@
   },
   {
    "path": "mods/vagalumes_missoes-1.0.0.jar",
-   "sha1": "9ec890818737d3c494e745724445e90cb4aed723",
-   "sha256": "0269bb342e76e678454d57719d48023e3efe9cf1d6dfb864b4b053cdb3ea2490",
-   "size": 176854
+   "sha1": "30ef13d079499d2a42f06da075dc8c33fddce473",
+   "sha256": "f5897a7e7eb72e695a0ef5a3912fb3fb6b27879bbb158bea5558227d5e732590",
+   "size": 176984
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "6d03565446d8b015cb9034ccd997ba6057041f6b",
-   "sha256": "1b62c689fc5ed0570912c5f1d180305774b1faef3f87afec6ae7a8b8f7228e31",
-   "size": 301045
+   "sha1": "60015c3084d2032ceaa78c00c5e1640f67f98506",
+   "sha256": "110a124930845f6f693f8745809a4f35bf3752bc94e477aacd07287dfdd249d1",
+   "size": 359094
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",

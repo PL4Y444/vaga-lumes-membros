@@ -1,5 +1,14 @@
 [
  {
+  "data": "19/12/2026 22:04",
+  "titulo": "Atualização 19/12",
+  "itens": [
+   "Mods NPCs/espécies/missões atualizados; log de saída no launcher",
+   "Mods atualizados: 3",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "19/12/2026 18:09",
   "titulo": "Atualização 19/12",
   "itens": [
@@ -153,15 +162,6 @@
   "titulo": "Atualização 18/12",
   "itens": [
    "Corrige launcher que não abria e garante que fecha (rede de segurança ao fechar a janela)",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "18/12/2026 10:44",
-  "titulo": "Atualização 18/12",
-  "itens": [
-   "Corrige erro de download na atualização",
-   "Pacotes de textura/shaders alterados",
    "Launcher/tela inicial atualizados"
   ]
  }
