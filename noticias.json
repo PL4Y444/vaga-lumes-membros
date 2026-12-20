@@ -1,5 +1,12 @@
 [
  {
+  "data": "20/12/2026 19:37",
+  "titulo": "Atualização 20/12",
+  "itens": [
+   "Corrige tela cortada (escala e tamanho da janela)"
+  ]
+ },
+ {
   "data": "20/12/2026 19:36",
   "titulo": "Atualização 20/12",
   "itens": [
@@ -154,14 +161,6 @@
   "titulo": "Atualização 18/12",
   "itens": [
    "Seguranca: manifesto assinado, sem webhook, relatorio salvo em arquivo",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "18/12/2026 15:43",
-  "titulo": "Atualização 18/12",
-  "itens": [
-   "Memória: perfis de JVM por faixa de RAM, modo leve e aviso para PCs com pouca RAM",
    "Launcher/tela inicial atualizados"
   ]
  }
