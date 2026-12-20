@@ -1,5 +1,12 @@
 [
  {
+  "data": "20/12/2026 17:52",
+  "titulo": "Atualização 20/12",
+  "itens": [
+   "Mods novos: Vaga-Lumes Habilidades (cliente), Vaga-Lumes Monstros"
+  ]
+ },
+ {
   "data": "20/12/2026 01:14",
   "titulo": "Atualização 20/12",
   "itens": [
@@ -157,14 +164,6 @@
   "titulo": "Atualização 18/12",
   "itens": [
    "Visual novo do launcher (design do dono): menu lateral, notícias, barra de ação com RAM e resolução",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "18/12/2026 11:22",
-  "titulo": "Atualização 18/12",
-  "itens": [
-   "Correção: launcher mais robusto (atualização tudo-ou-nada, checagens só avisam)",
    "Launcher/tela inicial atualizados"
   ]
  }

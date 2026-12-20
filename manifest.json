@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-20 01:13",
- "serie": 1797740018,
+ "versao": "2026-12-20 17:51",
+ "serie": 1797799894,
  "app": [
   {
    "path": "requirements.txt",
@@ -1223,6 +1223,12 @@
    "size": 2215249
   },
   {
+   "path": "mods/vagalumes_habcli-1.0.0.jar",
+   "sha1": "567c87a4ca9e72e4c2934fb7f3af40b2182b4be1",
+   "sha256": "17d04ab76e5febd3828024aa49c7b1143b085cc7ab36a08c48f14ea097cd04a8",
+   "size": 9935
+  },
+  {
    "path": "mods/vagalumes_mapa-1.0.0.jar",
    "sha1": "5cd748bc2c5892d8575c00aa99c268caed9bdba7",
    "sha256": "4d819ce34cfda739975af4655676d7f8477b637dc3adb894322cc50686831bdd",
@@ -1239,6 +1245,12 @@
    "sha1": "30ef13d079499d2a42f06da075dc8c33fddce473",
    "sha256": "f5897a7e7eb72e695a0ef5a3912fb3fb6b27879bbb158bea5558227d5e732590",
    "size": 176984
+  },
+  {
+   "path": "mods/vagalumes_monstros-1.0.0.jar",
+   "sha1": "96d6858659547400dc33a525c58c0f36d04dce1e",
+   "sha256": "6c43de29dcc842f733947f162077280d6a6d8d2af518c3d7a3f0eaf27cc38abe",
+   "size": 18385787
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
