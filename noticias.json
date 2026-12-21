@@ -1,5 +1,12 @@
 [
  {
+  "data": "21/12/2026 10:55",
+  "titulo": "Atualização 21/12",
+  "itens": [
+   "Mods atualizados: 2"
+  ]
+ },
+ {
   "data": "21/12/2026 08:08",
   "titulo": "Atualização 21/12",
   "itens": [
@@ -142,15 +149,6 @@
    "Mods novos: Vaga-Lumes Core, Vaga-Lumes Menu",
    "Mods removidos: Questline, Vagalumes Menu",
    "Mods atualizados: 4",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "19/12/2026 22:04",
-  "titulo": "Atualização 19/12",
-  "itens": [
-   "Mods NPCs/espécies/missões atualizados; log de saída no launcher",
-   "Mods atualizados: 3",
    "Launcher/tela inicial atualizados"
   ]
  }
