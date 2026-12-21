@@ -647,7 +647,8 @@ class Api:
         app = 0
         if url and not (ROOT / ".git").exists():   # cópia git (PC do dono) não se atualiza
             remoto.set_token(self.cfg.get("github_token", ""))
-            app = remoto.app_pendente(url, ROOT)
+            # cópia git e ADM (pacote) não se atualizam sozinhos: oferecer ATUALIZAR deixava o botão preso sem JOGAR
+            app = 0 if __name__ == "vl_main" or (ROOT / ".git").exists() else remoto.app_pendente(url, ROOT)
         if self._remoto():
             # o manifesto é baixado uma vez só (cache curto em remoto.fetch)
             return {"check": remoto.quick_check(url, game, self.cfg["optional"], files.OPTIONAL_MODS),

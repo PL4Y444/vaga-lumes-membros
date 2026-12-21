@@ -1,5 +1,13 @@
 [
  {
+  "data": "21/12/2026 15:03",
+  "titulo": "Atualização 21/12",
+  "itens": [
+   "Mods atualizados: 1",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "21/12/2026 10:55",
   "titulo": "Atualização 21/12",
   "itens": [
@@ -138,17 +146,6 @@
   "titulo": "Atualização 20/12",
   "itens": [
    "Launcher reabre de forma confiável após atualizar; cenário novo",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "20/12/2026 01:10",
-  "titulo": "Atualização 20/12",
-  "itens": [
-   "Nova tela de escolha de espécie, fluido de esgoto, mapa/classes atualizados; Questline removido",
-   "Mods novos: Vaga-Lumes Core, Vaga-Lumes Menu",
-   "Mods removidos: Questline, Vagalumes Menu",
-   "Mods atualizados: 4",
    "Launcher/tela inicial atualizados"
   ]
  }

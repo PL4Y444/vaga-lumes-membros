@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-21 10:54",
- "serie": 1797861287,
+ "versao": "2026-12-21 15:02",
+ "serie": 1797876161,
  "app": [
   {
    "path": "requirements.txt",
@@ -352,9 +352,9 @@
   },
   {
    "path": "main.py",
-   "sha1": "a477d625c26c8b023958e6814c5e338a3d8825cb",
-   "sha256": "b5e40d9bb0f3dc0770027591d77af4504da34d92b69a270e439304253385e0e1",
-   "size": 63964
+   "sha1": "4a8a274524a5ec06b711ee5082c6abfbb0dfe207",
+   "sha256": "0cc884ab2d13fd64d1dd7cb6d1fd9fd29cb37a8f67e68f8b0d6f815a2806ee45",
+   "size": 64144
   }
  ],
  "modpack": [
@@ -1218,9 +1218,9 @@
   },
   {
    "path": "mods/vagalumes_core-1.0.0.jar",
-   "sha1": "7bd81dbb06c20526e2949cdc483bb3fd08b1dbeb",
-   "sha256": "eb97a7be05f7a3978b35ca2cb3a157071f07eae0a80e43e0adf125a718524a7d",
-   "size": 413326
+   "sha1": "84906f0ddee199cd2d4759923922a4c12b1df7c0",
+   "sha256": "8b27a4bfb1dce0617ebf0d5d6fd2eea332d857ca5e29ecd22900f6e05b7ee37d",
+   "size": 413598
   },
   {
    "path": "mods/vagalumes_especies-1.0.0.jar",
