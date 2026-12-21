@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-20 23:32",
- "serie": 1797820339,
+ "versao": "2026-12-20 23:41",
+ "serie": 1797820883,
  "app": [
   {
    "path": "requirements.txt",
@@ -1260,9 +1260,9 @@
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "a30dde0024be6f6d8a0bf2c212370af0c15b066c",
-   "sha256": "9be2c1a2cd0ab61cafc5554959ecb2b2e1e389b06f7c94ecb11128ad9cc6c0f1",
-   "size": 114931
+   "sha1": "b29e6290a9d3faac833a4cad98ec34b1c7760e12",
+   "sha256": "e21890c0aa8e8cb81dd853b8261726afe0020158458372948d4519afe39d495c",
+   "size": 246420
   },
   {
    "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",
