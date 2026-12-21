@@ -1,5 +1,12 @@
 [
  {
+  "data": "21/12/2026 08:08",
+  "titulo": "Atualização 21/12",
+  "itens": [
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "21/12/2026 07:48",
   "titulo": "Atualização 21/12",
   "itens": [
@@ -144,14 +151,6 @@
   "itens": [
    "Mods NPCs/espécies/missões atualizados; log de saída no launcher",
    "Mods atualizados: 3",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "19/12/2026 18:09",
-  "titulo": "Atualização 19/12",
-  "itens": [
-   "Revisão: ping do servidor com limite de resposta; limpeza de estado só em caminhos seguros",
    "Launcher/tela inicial atualizados"
   ]
  }
