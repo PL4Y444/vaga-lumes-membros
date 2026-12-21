@@ -1,5 +1,14 @@
 [
  {
+  "data": "21/12/2026 17:57",
+  "titulo": "Atualização 21/12",
+  "itens": [
+   "Bigorna corrigida: dois mods abriam a mesma bigorna",
+   "Ajustes de configuração",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "21/12/2026 15:33",
   "titulo": "Atualização 21/12",
   "itens": [
@@ -138,13 +147,6 @@
   "titulo": "Atualização 20/12",
   "itens": [
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "20/12/2026 19:28",
-  "titulo": "Atualização 20/12",
-  "itens": [
-   "Mods atualizados: 1"
   ]
  }
 ]

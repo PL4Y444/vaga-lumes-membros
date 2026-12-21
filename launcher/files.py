@@ -110,6 +110,30 @@ def quick_check(source: Path, game: Path, optional: dict) -> dict:
 MODS_REMOVIDOS = ("questline-",)
 
 
+# ajustes de config aplicados uma vez por cliente (sync nao sobrescreve config que ja existe): (id, arquivo, regex, troca)
+AJUSTES_CONFIG = (
+    # bigorna: Cinematic Interaction e Hands-On Vanilla abriam a mesma bigorna; fica so a do Hands-On
+    ("bigorna-1221", "config/cinematic-client.toml", r"(?m)^([ \t]*anvil[ \t]*=[ \t]*)true\b", r"\g<1>false"),
+)
+
+
+def ajustar_configs(game: Path) -> None:
+    marca = game / "config" / ".vagalumes-ajustes"
+    feitos = set(marca.read_text(encoding="utf-8").split()) if marca.exists() else set()
+    for ident, rel, padrao, troca in AJUSTES_CONFIG:
+        f = game / rel
+        if ident in feitos or not f.exists():
+            continue
+        txt = f.read_text(encoding="utf-8")
+        novo = re.sub(padrao, troca, txt, count=1)
+        if novo != txt:
+            tmp = f.with_name(f.name + ".tmp")
+            tmp.write_text(novo, encoding="utf-8")
+            winsafe.substituir(tmp, f)
+        feitos.add(ident)
+        marca.write_text("\n".join(sorted(feitos)), encoding="utf-8")
+
+
 def sync(source: Path, game: Path, optional: dict, progress, deep: bool = False) -> dict:
     """Copia mods que faltam ou mudaram e configs que faltam. deep=True confere hash de tudo (reparar)."""
     src = source_mods(source)
@@ -173,6 +197,10 @@ def sync(source: Path, game: Path, optional: dict, progress, deep: bool = False)
                         d.parent.mkdir(parents=True, exist_ok=True)
                         winsafe.copiar(f, d)
                         copied += 1
+    try:
+        ajustar_configs(game)
+    except Exception:
+        pass
     # resource packs e shaders: copia os que faltam
     progress(92, "Verificando resource packs e shaders")
     for folder in ("resourcepacks", "shaderpacks"):
