@@ -1,5 +1,12 @@
 [
  {
+  "data": "21/12/2026 15:09",
+  "titulo": "Atualização 21/12",
+  "itens": [
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "21/12/2026 15:03",
   "titulo": "Atualização 21/12",
   "itens": [
@@ -139,14 +146,6 @@
   "titulo": "Atualização 20/12",
   "itens": [
    "Mods novos: Vaga-Lumes Habilidades (cliente), Vaga-Lumes Monstros"
-  ]
- },
- {
-  "data": "20/12/2026 01:14",
-  "titulo": "Atualização 20/12",
-  "itens": [
-   "Launcher reabre de forma confiável após atualizar; cenário novo",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
