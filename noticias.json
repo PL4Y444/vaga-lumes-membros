@@ -1,5 +1,12 @@
 [
  {
+  "data": "21/12/2026 07:48",
+  "titulo": "Atualização 21/12",
+  "itens": [
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "21/12/2026 07:25",
   "titulo": "Atualização 21/12",
   "itens": [
@@ -145,15 +152,6 @@
   "titulo": "Atualização 19/12",
   "itens": [
    "Revisão: ping do servidor com limite de resposta; limpeza de estado só em caminhos seguros",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "19/12/2026 18:03",
-  "titulo": "Atualização 19/12",
-  "itens": [
-   "Otimizacao de memoria: imagens menores, aviso de RAM (minimo 2,5 GB; 3 GB para PC de 8 GB)",
-   "Mods atualizados: 2",
    "Launcher/tela inicial atualizados"
   ]
  }
