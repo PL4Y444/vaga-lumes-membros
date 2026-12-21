@@ -1,5 +1,12 @@
 [
  {
+  "data": "21/12/2026 07:25",
+  "titulo": "Atualização 21/12",
+  "itens": [
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "21/12/2026 07:16",
   "titulo": "Atualização 21/12",
   "itens": [
@@ -146,17 +153,6 @@
   "titulo": "Atualização 19/12",
   "itens": [
    "Otimizacao de memoria: imagens menores, aviso de RAM (minimo 2,5 GB; 3 GB para PC de 8 GB)",
-   "Mods atualizados: 2",
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "19/12/2026 14:17",
-  "titulo": "Atualização 19/12",
-  "itens": [
-   "Lenhador autoriza, dieta/criativo, tela corrigida",
-   "Mods novos: Vaga-Lumes Menu",
-   "Mods removidos: Vagalumes Menu",
    "Mods atualizados: 2",
    "Launcher/tela inicial atualizados"
   ]
