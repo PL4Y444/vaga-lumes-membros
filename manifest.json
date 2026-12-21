@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-21 06:53",
- "serie": 1797846838,
+ "versao": "2026-12-21 07:15",
+ "serie": 1797848147,
  "app": [
   {
    "path": "requirements.txt",
@@ -352,9 +352,9 @@
   },
   {
    "path": "main.py",
-   "sha1": "917c44c2b6ef10cd1546b8ce3c63f9e8de18537e",
-   "sha256": "1159a18dafbe7a000fe5d18a134c3df4d9680f7348c64717f988cdb051dc0b1d",
-   "size": 63960
+   "sha1": "a477d625c26c8b023958e6814c5e338a3d8825cb",
+   "sha256": "b5e40d9bb0f3dc0770027591d77af4504da34d92b69a270e439304253385e0e1",
+   "size": 63964
   }
  ],
  "modpack": [
@@ -1260,9 +1260,9 @@
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "215603c4637dc6677fa5680789d67148a7470e2f",
-   "sha256": "605b89d8dff2d80df1f19d8621cc1b2601e165941c75d7067ead0e6c2217b26e",
-   "size": 362303
+   "sha1": "cae4f04efb00f9a2273a42605cabfdb65800f7dd",
+   "sha256": "25a241ad3b9ee30bad1dd4f173b00faf7151c424a2ad122061e4dc92834953fa",
+   "size": 370337
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",

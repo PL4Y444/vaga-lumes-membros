@@ -851,11 +851,11 @@ class Api:
     def _manutencao_info(self, max_idade: float = 0) -> dict:
         """Modo manutenção = campo `manutencao` do manifesto ASSINADO (remoto.fetch só devolve manifesto com assinatura boa;
         sem assinatura válida o campo nunca é visto). Fail-safe: qualquer falha (sem rede, sem assinatura, erro) = NÃO está em manutenção.
-        Não vale para o launcher ADM (carregado do pacote como `vl_main`, fluxo próprio via login), nem para cópia git/dono (usa pasta local)."""
+        Não vale para o launcher ADM (carregado do pacote como `vl_main`, fluxo próprio via login). Vale também para a cópia git do dono (pedido 21/12)."""
         try:
-            if __name__ == "vl_main" or (ROOT / ".git").exists() or not self._remoto():
+            if __name__ == "vl_main":
                 return {"ativo": False}
-            man = remoto.fetch(self.cfg["manifest_url"], timeout=8, max_idade=max_idade)
+            man = remoto.fetch(self.cfg.get("manifest_url") or core.DEFAULT_CONFIG["manifest_url"], timeout=8, max_idade=max_idade)
             m = man.get("manutencao")
             if isinstance(m, dict) and m.get("ativo") is True:
                 msg = m.get("mensagem")

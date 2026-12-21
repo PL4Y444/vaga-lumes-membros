@@ -1,5 +1,13 @@
 [
  {
+  "data": "21/12/2026 07:16",
+  "titulo": "Atualização 21/12",
+  "itens": [
+   "Mods atualizados: 1",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "21/12/2026 06:51",
   "titulo": "Atualização 21/12",
   "itens": [
@@ -151,14 +159,6 @@
    "Mods removidos: Vagalumes Menu",
    "Mods atualizados: 2",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "19/12/2026 13:51",
-  "titulo": "Atualização 19/12",
-  "itens": [
-   "Regras de classe: Minerador só minera, sem exceção de dono",
-   "Mods atualizados: 1"
   ]
  }
 ]
