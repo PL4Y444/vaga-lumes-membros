@@ -1,5 +1,13 @@
 [
  {
+  "data": "21/12/2026 06:51",
+  "titulo": "Atualização 21/12",
+  "itens": [
+   "Novo mod: Cinematic Interactions",
+   "Mods novos: Cinematic Interactions"
+  ]
+ },
+ {
   "data": "20/12/2026 23:47",
   "titulo": "Atualização 20/12",
   "itens": [
@@ -151,14 +159,6 @@
   "itens": [
    "Regras de classe: Minerador só minera, sem exceção de dono",
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "19/12/2026 13:37",
-  "titulo": "Atualização 19/12",
-  "itens": [
-   "Corrige: remove Perelom",
-   "Mods removidos: Perelom"
   ]
  }
 ]
