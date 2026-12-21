@@ -1,5 +1,12 @@
 [
  {
+  "data": "21/12/2026 15:11",
+  "titulo": "Atualização 21/12",
+  "itens": [
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "21/12/2026 15:09",
   "titulo": "Atualização 21/12",
   "itens": [
@@ -139,13 +146,6 @@
   "itens": [
    "Mods atualizados: 1",
    "Pacotes de textura/shaders alterados"
-  ]
- },
- {
-  "data": "20/12/2026 17:52",
-  "titulo": "Atualização 20/12",
-  "itens": [
-   "Mods novos: Vaga-Lumes Habilidades (cliente), Vaga-Lumes Monstros"
   ]
  }
 ]
