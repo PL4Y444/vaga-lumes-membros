@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-21 06:50",
- "serie": 1797846642,
+ "versao": "2026-12-21 06:53",
+ "serie": 1797846838,
  "app": [
   {
    "path": "requirements.txt",
@@ -2668,5 +2668,9 @@
    "sha256": "120897768eaa8cb1f14a3e98f88dff009ae3204ee3b96904a4fe8586edfc1ead",
    "size": 3800987
   }
- ]
+ ],
+ "manutencao": {
+  "ativo": true,
+  "mensagem": "Estamos em atualização. Volte em breve!"
+ }
 }
