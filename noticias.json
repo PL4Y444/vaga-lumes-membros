@@ -1,5 +1,12 @@
 [
  {
+  "data": "22/12/2026 11:08",
+  "titulo": "Atualização 22/12",
+  "itens": [
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "22/12/2026 10:20",
   "titulo": "Atualização 22/12",
   "itens": [
@@ -143,15 +150,6 @@
   "titulo": "Atualização 20/12",
   "itens": [
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "20/12/2026 20:55",
-  "titulo": "Atualização 20/12",
-  "itens": [
-   "Removido pacote FA+Player (corrige armadura, elytra e animacao do jogador)",
-   "Pacotes de textura/shaders alterados",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]

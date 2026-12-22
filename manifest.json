@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-22 10:20",
- "serie": 1797945611,
+ "versao": "2026-12-22 11:08",
+ "serie": 1797948484,
  "app": [
   {
    "path": "requirements.txt",
@@ -1272,9 +1272,9 @@
   },
   {
    "path": "mods/vagalumes_montaria-1.0.0.jar",
-   "sha1": "0de55df94d98e681a30a326aa3f6ea4bed716ff2",
-   "sha256": "2989baf85f73047d2b35a801ba04c5633d10f5d53faeb4365dbeb36c9a07ba8f",
-   "size": 62249
+   "sha1": "d793b59287bb770a3bd161c8715314c629aba39b",
+   "sha256": "638c636a1dd37e03f13b5c54fc75a30d742c0b64890ac66a8a1806120a2073ff",
+   "size": 62289
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
