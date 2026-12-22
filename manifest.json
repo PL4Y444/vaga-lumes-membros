@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-22 20:31",
- "serie": 1797982314,
+ "versao": "2026-12-22 20:36",
+ "serie": 1797982596,
  "app": [
   {
    "path": "requirements.txt",
@@ -1230,9 +1230,9 @@
   },
   {
    "path": "mods/vagalumes_core-1.0.0.jar",
-   "sha1": "141012034c3d36f6c3c8a364e1e8c597c2b48d2c",
-   "sha256": "7e2f36f507c0a8653ff69c597bba90780e3edc4fbeda71b243750ce46f784f77",
-   "size": 1094967
+   "sha1": "b3c3e416a4cc8af08da08050d617aa14d4d0f7f8",
+   "sha256": "25ac029d344f371eb3ec3a6b5b7db2a6fa22f25f25bd2ddf761531266dc6997f",
+   "size": 1155541
   },
   {
    "path": "mods/vagalumes_escalada-1.0.0.jar",
@@ -1247,10 +1247,10 @@
    "size": 2215249
   },
   {
-   "path": "mods/vagalumes_habcli-1.2.1.jar",
-   "sha1": "a9c4699ac4220aa1a1234c005f6d50336897d1e9",
-   "sha256": "c623d08e14ab489f0f18f5faa05b7059b17256ec3cb8bc85258dc636b72c2b90",
-   "size": 236666
+   "path": "mods/vagalumes_habcli-1.3.0.jar",
+   "sha1": "934ed368d8ede2864487c16c71d46d6f9b286a03",
+   "sha256": "fd757bc2766f1489fe996b67efe1ff5c3981a1abc03589c48f04edf033ca7d12",
+   "size": 250933
   },
   {
    "path": "mods/vagalumes_mapa-1.0.0.jar",
