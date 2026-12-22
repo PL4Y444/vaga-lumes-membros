@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-22 12:06",
- "serie": 1797951982,
+ "versao": "2026-12-22 12:38",
+ "serie": 1797953882,
  "app": [
   {
    "path": "requirements.txt",
@@ -1230,9 +1230,9 @@
   },
   {
    "path": "mods/vagalumes_core-1.0.0.jar",
-   "sha1": "e251a1de315046af6fec97901b34aa35237e0cbb",
-   "sha256": "45ad8f57f5a8a83af08b1c895afbc2bee502a06686fd9095f8570b37b6698b32",
-   "size": 1011064
+   "sha1": "2cbe8e61de1c87122905fa1fde2db1375b5cb6c9",
+   "sha256": "c0ae43fecb7ac298589eb2270936896ce27cb9820ec7bb5b8e9212e0b8a3ac48",
+   "size": 1029576
   },
   {
    "path": "mods/vagalumes_escalada-1.0.0.jar",
