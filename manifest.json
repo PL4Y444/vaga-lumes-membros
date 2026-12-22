@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-22 09:14",
- "serie": 1797941673,
+ "versao": "2026-12-22 10:20",
+ "serie": 1797945611,
  "app": [
   {
    "path": "requirements.txt",
@@ -52,9 +52,9 @@
   },
   {
    "path": "launcher/files.py",
-   "sha1": "ff2f84f04f418a1da9e2297d35bb45b90f711d78",
-   "sha256": "cac6d3cc829018d0b438aa629d46a47fa13f5165762fcd81c1e4345d524b8691",
-   "size": 10330
+   "sha1": "518a4b60cf89b9106d39ccbb3957cc0f1203745c",
+   "sha256": "9b807e9d3a482f9edd7b2827fe83cefa1468978071e2de87b85da1e6e952d9d8",
+   "size": 10786
   },
   {
    "path": "launcher/game.py",

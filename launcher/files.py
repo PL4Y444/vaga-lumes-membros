@@ -112,6 +112,10 @@ MODS_REMOVIDOS = ("questline-",)
 
 # ajustes de config aplicados uma vez por cliente (sync nao sobrescreve config que ja existe): (id, arquivo, regex, troca)
 AJUSTES_CONFIG = (
+    # sodium: o pacote guardava 9 quadros na fila (padrao do mod = 3): so atrasa o comando; nao muda imagem
+    ("sodium-fila-1222", "config/sodium-options.json", r'("cpu_render_ahead_limit"\s*:\s*)9\b', r"\g<1>3"),
+    # Distant Horizons: 8 threads a 100% afogam PC de 4 a 8 nucleos ao explorar; o longe carrega mais devagar, igual no fim
+    ("dh-threads-1222", "config/DistantHorizons.toml", r"(?m)^([ \t]*numberOfThreads[ \t]*=[ \t]*)8\b", r"\g<1>4"),
     # bigorna: Cinematic Interaction e Hands-On Vanilla abriam a mesma bigorna; fica so a do Hands-On
     ("bigorna-1221", "config/cinematic-client.toml", r"(?m)^([ \t]*anvil[ \t]*=[ \t]*)true\b", r"\g<1>false"),
 )
