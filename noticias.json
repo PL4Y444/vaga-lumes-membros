@@ -1,5 +1,13 @@
 [
  {
+  "data": "22/12/2026 08:58",
+  "titulo": "Atualização 22/12",
+  "itens": [
+   "Cargo no Tab e textos das telas arrumados",
+   "Mods atualizados: 4"
+  ]
+ },
+ {
   "data": "22/12/2026 05:47",
   "titulo": "Atualização 22/12",
   "itens": [
@@ -143,15 +151,6 @@
   "itens": [
    "NPCs: portas abertas e anti-preso",
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "20/12/2026 20:38",
-  "titulo": "Atualização 20/12",
-  "itens": [
-   "Tecla J abre diario de missoes; arvore antiga removida",
-   "Mods atualizados: 2",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
