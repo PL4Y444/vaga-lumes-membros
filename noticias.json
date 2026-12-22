@@ -1,9 +1,21 @@
 [
  {
+  "data": "22/12/2026 05:47",
+  "titulo": "Atualização 22/12",
+  "itens": [
+   "Escalada de paredes, cavalo com apito, cargos e pets, árvore de habilidades e profissões com efeito de verdade",
+   "Mods novos: Vaga-Lumes Construção, Vaga-Lumes Escalada, Vaga-Lumes Montaria, Vaga-Lumes VIP",
+   "Mods removidos: Vaga-Lumes ConstruÃ§Ã£o",
+   "Mods atualizados: 5",
+   "Ajustes de configuração",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "22/12/2026 03:42",
   "titulo": "Atualização 22/12",
   "itens": [
-   "Mods novos: Vaga-Lumes ConstruÃ§Ã£o"
+   "Mods novos: Vaga-Lumes Construção"
   ]
  },
  {
@@ -140,13 +152,6 @@
    "Tecla J abre diario de missoes; arvore antiga removida",
    "Mods atualizados: 2",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "20/12/2026 19:37",
-  "titulo": "Atualização 20/12",
-  "itens": [
-   "Corrige tela cortada (escala e tamanho da janela)"
   ]
  }
 ]

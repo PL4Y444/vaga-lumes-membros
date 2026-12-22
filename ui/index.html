@@ -484,7 +484,7 @@ const gbTxt = g => String(g).replace('.', ',') + ' GB';
 const avisoRam = () => (S && S.aviso_ram) || '';
 const RES_OPCOES = [['1280x720', 1280, 720], ['1600x900', 1600, 900], ['1920x1080', 1920, 1080]];
 
-function esc(t) { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; }
+function esc(t) { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML.replace(/"/g, '&quot;'); }
 function toast(msg) {
   const t = $('toast'); t.textContent = msg; t.classList.add('vis');
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('vis'), 2600);

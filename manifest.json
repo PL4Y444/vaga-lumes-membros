@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-22 03:41",
- "serie": 1797921719,
+ "versao": "2026-12-22 05:46",
+ "serie": 1797929197,
  "app": [
   {
    "path": "requirements.txt",
@@ -40,9 +40,9 @@
   },
   {
    "path": "launcher/assinatura.py",
-   "sha1": "81406c9a6e45b6a2509e9ca8e6c680173e6fb294",
-   "sha256": "6f75f70d59308218c73bac39354d114858e403e413790309c4d11708653a9b0f",
-   "size": 7841
+   "sha1": "c6021517beb4473a57828d51c37d726b4a21c216",
+   "sha256": "283281af92f993c4d338867a765f19312cbc09de33a4093d91a30eab6abacba5",
+   "size": 8172
   },
   {
    "path": "launcher/core.py",
@@ -52,21 +52,21 @@
   },
   {
    "path": "launcher/files.py",
-   "sha1": "feaaa3fd6de0b9c5b3709361a5beaa9431c65df9",
-   "sha256": "333ba0b2cb82f07a69213f2d1a662d87162f2201aa2943f7701757f71ed9695a",
-   "size": 9989
+   "sha1": "ff2f84f04f418a1da9e2297d35bb45b90f711d78",
+   "sha256": "cac6d3cc829018d0b438aa629d46a47fa13f5165762fcd81c1e4345d524b8691",
+   "size": 10330
   },
   {
    "path": "launcher/game.py",
-   "sha1": "a5cd1c181f0870a8afa165a7211dc1c6d965c8e1",
-   "sha256": "81c640d4a71626c39d12178ffb56f96b7b970ae757cc57aa207bd7ba84787926",
-   "size": 20335
+   "sha1": "f09191442cb9f0100f109768aee87cbc2d71f9d1",
+   "sha256": "9ba86dea0b85b90fd62dc9c88d95f02dd036d3cbaf1fb2bf7489e42e42dede10",
+   "size": 20664
   },
   {
    "path": "launcher/remoto.py",
-   "sha1": "af689e63f402b840e9272f74420909691cacea09",
-   "sha256": "6fe564f3fea7567438ae8d19ed99060a0e438620d666600e81c308641a206142",
-   "size": 13076
+   "sha1": "215bad9dfcce2fd1e6f68be20804aa7f9686e379",
+   "sha256": "9728741ed920cb08070d363290650fc499d05b6e8ef418d9b2753c609b76f8b8",
+   "size": 13948
   },
   {
    "path": "launcher/diagnostico.py",
@@ -172,9 +172,9 @@
   },
   {
    "path": "ui/index.html",
-   "sha1": "27637c57d210540fbce906a39cfefb379474d135",
-   "sha256": "de11185768df61f5da6586755265a61846ea9b69e1655428cfcb62577add3e0f",
-   "size": 177572
+   "sha1": "a4ac16b86d4a210f3170d3cd4bc200032d1bd164",
+   "sha256": "66d143b8fb17408b5832475bbd77aa809cb3b5e8231b1daf23b6400043efbc87",
+   "size": 177596
   },
   {
    "path": "ui/personagem/index.html",
@@ -352,9 +352,9 @@
   },
   {
    "path": "main.py",
-   "sha1": "4a8a274524a5ec06b711ee5082c6abfbb0dfe207",
-   "sha256": "0cc884ab2d13fd64d1dd7cb6d1fd9fd29cb37a8f67e68f8b0d6f815a2806ee45",
-   "size": 64144
+   "sha1": "272d7d2f3372d8faaa80efd52dc0ef38e9b1dd56",
+   "sha256": "0074dac278c33b45244d00aad626fd3539fdecf2f8d8802c16dcb62798989cbe",
+   "size": 65150
   }
  ],
  "modpack": [
@@ -1218,15 +1218,21 @@
   },
   {
    "path": "mods/vagalumes_construcao-1.0.0.jar",
-   "sha1": "83d1f9cfd96f96fda110caf61cdc37720f3e8d0e",
-   "sha256": "cccae4658aa68595edfb3138957cb771ecaba39aaab5a5ba6a2e3e77f703ff0d",
-   "size": 220846
+   "sha1": "a0d299526cdc272d649d639bc500f9b8fe3ba11a",
+   "sha256": "1884782f0858188d3ff4c684c9d7b3f6702802488a85ca5c822d62698e018249",
+   "size": 220834
   },
   {
    "path": "mods/vagalumes_core-1.0.0.jar",
-   "sha1": "84906f0ddee199cd2d4759923922a4c12b1df7c0",
-   "sha256": "8b27a4bfb1dce0617ebf0d5d6fd2eea332d857ca5e29ecd22900f6e05b7ee37d",
-   "size": 413598
+   "sha1": "77f97155095abc975e161cffa6ecd6fe78b652e5",
+   "sha256": "cf7a6cb6abc16f37d8845ac165e29de1b04dd56829cd9d42b7a414725f6950b6",
+   "size": 955295
+  },
+  {
+   "path": "mods/vagalumes_escalada-1.0.0.jar",
+   "sha1": "60a8cd5a9f5712c7cf47aada3ea87567a873a0ee",
+   "sha256": "32fee1bd2d3ad24295686f8ba056d5d7e9124f4d7043d7accc6ee17647939f09",
+   "size": 96017
   },
   {
    "path": "mods/vagalumes_especies-1.0.0.jar",
@@ -1260,21 +1266,33 @@
   },
   {
    "path": "mods/vagalumes_monstros-1.0.0.jar",
-   "sha1": "fcb93bfd88c6cc5c4fdd2b2ea24dde41ec8411c1",
-   "sha256": "6572e37217d2d8d149c2faa68b0a5d74b604dcdbdf9da3a136ff6a6c5a3291c5",
-   "size": 18425975
+   "sha1": "304e5507a0dc3d372bfcdfe80c297e3039e07b0f",
+   "sha256": "be31021e3f98e45ef491b7a39a2a67a875dcd079f9fcd677890e68fb87a07697",
+   "size": 18538886
+  },
+  {
+   "path": "mods/vagalumes_montaria-1.0.0.jar",
+   "sha1": "0de55df94d98e681a30a326aa3f6ea4bed716ff2",
+   "sha256": "2989baf85f73047d2b35a801ba04c5633d10f5d53faeb4365dbeb36c9a07ba8f",
+   "size": 62249
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "f607bf23e1fb69c430da042940fa7feae6b37821",
-   "sha256": "6aa9538970b9c33172c739d7b6c773957fae835670a61b51892b440b08405f1c",
-   "size": 431727
+   "sha1": "1fe167f0557da2ff77feefb028f15e68bcfce7d0",
+   "sha256": "379b8deae192e2c3478949b56f1e6b18618558b1659fceb4af4a7d9b249c96c6",
+   "size": 432017
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "c3f41c99839f5c1a58863a1b7377dbb791d29a0b",
-   "sha256": "6ac3884b87a9a9d20e98e8c7c7c3d401bf4c3fb7b31c4a1bb4ee4310b4e60cea",
-   "size": 246606
+   "sha1": "c2a1f19947e488fa2afc4afb884619a618cc0b62",
+   "sha256": "d88e0956b86d403cd7232833d693764bc2d0a701f77e25d7da6a6814e91563b8",
+   "size": 331401
+  },
+  {
+   "path": "mods/vagalumes_vip-1.0.0.jar",
+   "sha1": "62b0fcedb099681e7fed519a28d48d92c77002c5",
+   "sha256": "dad7f4134a22ddee97d39b4c69a8586bbe1f604f908b9213877686ab0a02f265",
+   "size": 398491
   },
   {
    "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",
@@ -2295,12 +2313,6 @@
    "sha1": "3987b283c16bfd775570bfff9bcc3644f65ef4e1",
    "sha256": "3ed177b247ed530bbf1ac59f84edac59ebcd2e7ff92927480b0b0284b9a54087",
    "size": 2078
-  },
-  {
-   "path": "config/magic_coins-client.toml.bak-curios",
-   "sha1": "d0da7c3556c1a9c23373238f3188a6db3012d7da",
-   "sha256": "acbb8a55c42fe2a5311f26809ae0ed04fb66d5c3288cac912d9af7c6d0736506",
-   "size": 2081
   },
   {
    "path": "config/magic_coins-server.toml",

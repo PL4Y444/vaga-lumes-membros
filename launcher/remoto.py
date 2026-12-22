@@ -89,13 +89,19 @@ _ult_fetch = {}
 ULTIMO_VERIFICADO = {}   # último manifesto com assinatura boa por URL (sem prazo; usado para ler o endereço do relay sem rede)
 
 
+MAX_JSON = 8 << 20   # manifesto/notícias nunca chegam perto disto: resposta gigante não enche a memória
+
+
 def _ler_bytes(url: str, timeout: float, tentativas: int = 3) -> bytes:
     winsafe.preparar_rede()
     req = urllib.request.Request(url, headers={**UA, "Cache-Control": "no-cache"})
     for i in range(tentativas):   # até 3 tentativas (rede instável)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read()
+                dado = r.read(MAX_JSON + 1)
+                if len(dado) > MAX_JSON:
+                    raise ValueError("resposta grande demais")
+                return dado
         except Exception as e:
             vlog.ultima_falha = f"{type(e).__name__}: {e} | {url}"[:300]
             vlog.log(f"download falhou ({i + 1}/{tentativas}): {vlog.ultima_falha}")
@@ -245,6 +251,14 @@ def _opt_key(path: str, optional_mods: dict):
     return None
 
 
+def _aplicado(game: Path) -> dict:
+    """{caminho: sha1} do último manifesto aplicado nesta pasta. Estado ausente/corrompido = vazio (não trava a atualização)."""
+    try:
+        return {f["path"]: f["sha1"] for f in json.loads((game / ESTADO).read_text(encoding="utf-8")).get("modpack", [])}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}
+
+
 def quick_check(url: str, game: Path, optional: dict, optional_mods: dict) -> dict:
     try:
         man = fetch(url, max_idade=30)
@@ -252,7 +266,7 @@ def quick_check(url: str, game: Path, optional: dict, optional_mods: dict) -> di
         return {"ok": False, "missing": 0, "reason": assinatura.MSG_NAO_VERIFICADA, "nao_verificada": True}
     except Exception:
         return {"ok": False, "missing": 0, "reason": "sem conexão com o servidor de atualização"}
-    falta = 0
+    falta, antes = 0, _aplicado(game)
     for f in man.get("modpack", []):
         k = _opt_key(f["path"], optional_mods)
         if k and not optional.get(k, True):
@@ -261,8 +275,8 @@ def quick_check(url: str, game: Path, optional: dict, optional_mods: dict) -> di
         if f["path"].startswith(("config/", "defaultconfigs/")):
             if not d.exists():
                 falta += 1
-        elif not d.exists() or d.stat().st_size != f["size"]:
-            falta += 1
+        elif not d.exists() or d.stat().st_size != f["size"] or antes.get(f["path"], f["sha1"]) != f["sha1"]:
+            falta += 1   # mesmo tamanho não quer dizer mesmo arquivo: compara também com o que foi aplicado da última vez
     return {"ok": falta == 0, "missing": falta, "reason": ""}
 
 
@@ -270,12 +284,7 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
     man = fetch(url)
     base = _base(url)
     estado = game / ESTADO
-    antes = {}
-    if estado.exists():
-        try:
-            antes = {f["path"]: f["sha1"] for f in json.loads(estado.read_text(encoding="utf-8")).get("modpack", [])}
-        except (OSError, ValueError, KeyError, TypeError, AttributeError):
-            antes = {}   # estado corrompido não pode travar a atualização
+    antes = _aplicado(game)
     agora = {f["path"]: f for f in man.get("modpack", [])}
 
     # remove o que você tirou do modpack (só arquivos que vieram dele)
@@ -312,9 +321,14 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
         if not dest.exists() or dest.stat().st_size != f["size"]:
             _baixar(_url(base, "modpack", p), dest, f["sha1"], tolera_404=not p.startswith("mods/"), sha256=f["sha256"])
             copied += 1
-        elif deep and _sha1(dest, cache=False) != f["sha1"]:
+        elif _sha1(dest, cache=not deep) != f["sha1"]:   # sem deep usa o cache (só relê o que mudou de data ou tamanho)
+            novo = antes.get(p, f["sha1"]) != f["sha1"]     # mudou no manifesto = atualização; senão o arquivo daqui foi alterado
             _baixar(_url(base, "modpack", p), dest, f["sha1"], tolera_404=not p.startswith("mods/"), sha256=f["sha256"])
-            repaired += 1
+            if novo:
+                copied += 1
+            else:
+                repaired += 1
+                vlog.log(f"arquivo diferente do original, baixado de novo: {p}")
     game.mkdir(parents=True, exist_ok=True)
     tmp_estado = estado.with_name(estado.name + ".tmp")
     tmp_estado.write_text(json.dumps(man), encoding="utf-8")

@@ -131,9 +131,15 @@ def montar_sig(assinatura: bytes, publica_hex: str) -> str:
 _HEX = {"sha1": re.compile(r"^[0-9a-f]{40}$"), "sha256": re.compile(r"^[0-9a-f]{64}$")}
 
 
+# nomes que o Windows trata como dispositivo (CON, NUL.txt...)
+_RESERVADO = re.compile(r"^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.|$)", re.I)
+
+
 def _caminho_ok(p) -> bool:
-    return (isinstance(p, str) and p and "\\" not in p and not p.startswith("/") and ":" not in p.split("/")[0]
-            and all(parte not in ("", ".", "..") for parte in p.split("/")))
+    """Caminho relativo que fica dentro da pasta também no Windows (lá "x." e "x " perdem o final e "a:b" é outro fluxo do arquivo)."""
+    if not isinstance(p, str) or not p or len(p) > 400 or "\\" in p or ":" in p or any(ord(c) < 32 for c in p):
+        return False
+    return all(parte and parte[-1] not in ". " and not _RESERVADO.match(parte) for parte in p.split("/"))
 
 
 def conferir_hashes(man: dict) -> None:

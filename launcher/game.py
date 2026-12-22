@@ -24,13 +24,15 @@ NEOFORGE_VERSION = "21.1.268"
 VERSION_ID = f"neoforge-{NEOFORGE_VERSION}"
 INSTALLER_URL = (f"https://maven.neoforged.net/releases/net/neoforged/neoforge/{NEOFORGE_VERSION}/"
                  f"neoforge-{NEOFORGE_VERSION}-installer.jar")
+# trocou NEOFORGE_VERSION? troque junto (sha256 publicado em INSTALLER_URL + ".sha256")
+INSTALLER_SHA256 = "6e9da1f350ab34b303ebdec2d446389bd176632d84b61f7ba52eb5a80086c8ff"
 ASSETS_URL = "https://resources.download.minecraft.net"
 UA = {"User-Agent": "VagaLumesLauncher/1.0"}
 
 
 # ---------------------------------------------------------------- util
-def _download(url: str, dest: Path) -> None:
-    vlog.baixar(url, dest, UA, timeout=60)
+def _download(url: str, dest: Path, sha256: str = "") -> None:
+    vlog.baixar(url, dest, UA, timeout=60, sha256=sha256)
 
 
 def _sha1(path: Path) -> str:
@@ -119,9 +121,9 @@ def install_neoforge(game: Path, java: str, progress) -> None:
     if not prof.exists():
         prof.write_text('{"profiles": {}}', encoding="utf-8")
     inst = game / ".cache" / f"neoforge-{NEOFORGE_VERSION}-installer.jar"
-    if not _jar_ok(inst):
+    if not inst.exists() or vlog._hashes_arq(inst)[1] != INSTALLER_SHA256:   # é um programa que vai rodar: só o original exato
         progress(3, "Baixando o NeoForge")
-        _download(INSTALLER_URL, inst)
+        _download(INSTALLER_URL, inst, INSTALLER_SHA256)
     progress(4, "Baixando o Minecraft base")
     try:
         _prefetch_client(game)

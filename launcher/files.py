@@ -159,9 +159,15 @@ def sync(source: Path, game: Path, optional: dict, progress, deep: bool = False)
         if not dest.exists() or dest.stat().st_size != p.stat().st_size:
             winsafe.copiar(p, dest)
             copied += 1
-        elif deep and _sha1(dest) != _sha1(p):
-            winsafe.copiar(p, dest)
-            repaired += 1
+        elif deep or p.stat().st_mtime_ns != dest.stat().st_mtime_ns:   # a cópia guarda a data: data igual = mesmo arquivo
+            if _sha1(dest) != _sha1(p):
+                winsafe.copiar(p, dest)
+                repaired += 1
+            else:
+                try:
+                    os.utime(dest, ns=(p.stat().st_atime_ns, p.stat().st_mtime_ns))   # iguais: não relê na próxima
+                except OSError:
+                    pass
     # versões antigas dos mods próprios (vagalumes_x-1.0.0.jar ao lado do 1.1.0): o jogo carregaria os dois
     try:
         import re as _re
