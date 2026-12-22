@@ -1,5 +1,13 @@
 [
  {
+  "data": "22/12/2026 09:15",
+  "titulo": "Atualização 22/12",
+  "itens": [
+   "Covis animados nas salas dos 11 chefes",
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "22/12/2026 08:58",
   "titulo": "Atualização 22/12",
   "itens": [
@@ -143,14 +151,6 @@
   "titulo": "Atualização 20/12",
   "itens": [
    "Ajuste animação: não deita ao bater com arma pesada"
-  ]
- },
- {
-  "data": "20/12/2026 20:42",
-  "titulo": "Atualização 20/12",
-  "itens": [
-   "NPCs: portas abertas e anti-preso",
-   "Mods atualizados: 1"
   ]
  }
 ]
