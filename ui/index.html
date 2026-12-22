@@ -424,6 +424,16 @@ input[type=range]{width:100%;accent-color:#ffb84d}
     </div>
   </div>
 
+  <div id="acesso" class="modal" role="dialog" aria-modal="true" aria-labelledby="ac-t">
+    <div class="caixa peq">
+      <h2 id="ac-t">Entrar no Vaga-Lumes</h2>
+      <p>Os mods do servidor são só para quem foi convidado. Digite o código que o dono mandou para você. Só precisa fazer isso uma vez neste PC.</p>
+      <input id="ac-campo" class="inp" placeholder="ABCD-EFGH-JKLM" maxlength="20" autocomplete="off" spellcheck="false" aria-label="Código de acesso">
+      <div class="msg" id="ac-msg" role="alert"></div>
+      <div class="acoes"><button id="ac-nao" class="btn sec" type="button">Agora não</button><button id="ac-ok" class="btn ouro" type="button">Entrar</button></div>
+    </div>
+  </div>
+
   <div id="termo" class="modal" role="dialog" aria-modal="true" aria-labelledby="termo-t">
     <div class="caixa">
       <h2 id="termo-t">Termo de uso do launcher Vaga-Lumes</h2>
@@ -625,11 +635,13 @@ function renderContaMenu() {
       <span class="tag">${a.name === c.active ? 'ativa' : 'offline'}</span></button>`).join('');
   h += `<div class="menu-sep"></div>
     <button type="button" class="menu-item" role="menuitem" id="mi-add">+ Adicionar conta offline</button>
+    <button type="button" class="menu-item" role="menuitem" id="mi-cod">Entrar com código</button>
     <button type="button" class="menu-item" role="menuitem" disabled>Entrar com Microsoft <span class="tag">em breve</span></button>`;
   $('conta-menu').innerHTML = h;
   $('conta-menu').querySelectorAll('[data-conta]').forEach(b => b.onclick = async () => {
     S.cfg = await api().set_active(b.dataset.conta); render(); $('conta').classList.remove('aberto');
   });
+  $('mi-cod').onclick = () => { $('conta').classList.remove('aberto'); pedirAcesso(); };
   $('mi-add').onclick = () => { $('conta').classList.remove('aberto'); abrirAba('config'); trocarCfg('conta'); };
 }
 $('conta-btn').onclick = e => { e.stopPropagation(); $('conta').classList.toggle('aberto'); };
@@ -1023,6 +1035,25 @@ escala();
 })();
 setIc('jogar-ic', 'play');
 
+/* ======================= acesso aos mods (código do dono) ======================= */
+async function pedirAcesso() {
+  $('ac-campo').value = ''; $('ac-msg').textContent = ''; $('ac-ok').disabled = false;
+  $('acesso').classList.add('vis'); $('ac-campo').focus();
+  try { const a = await api().get_acesso(); if (a && a.entrou && !$('ac-msg').textContent) $('ac-msg').textContent = a.nick ? `Este PC já entrou como ${a.nick}.` : 'Este PC já entrou.'; } catch (e) {}
+}
+$('ac-ok').onclick = async () => {
+  if ($('ac-ok').disabled) return;
+  $('ac-ok').disabled = true; $('ac-msg').textContent = 'Conferindo o código...';
+  let r;
+  try { r = await api().entrar_codigo($('ac-campo').value); } catch (e) { r = { ok: false, msg: 'Não consegui falar com o launcher. Feche e abra de novo.' }; }
+  $('ac-ok').disabled = false;
+  if (!r.ok) { $('ac-msg').textContent = r.msg || 'Não deu certo. Tente de novo.'; return; }
+  $('acesso').classList.remove('vis'); toast('Pronto! Acesso liberado neste PC.');
+  if (precisaAtualizar()) acaoJogar();
+};
+$('ac-nao').onclick = () => $('acesso').classList.remove('vis');
+$('ac-campo').onkeydown = e => { if (e.key === 'Enter') $('ac-ok').click(); };
+
 /* ======================= termo de uso ======================= */
 function mostrarTermo() { $('termo').classList.add('vis'); $('termo-campo').focus(); }
 $('termo-ok').onclick = async () => {
@@ -1074,6 +1105,7 @@ document.addEventListener('keydown', e => {
   $('conta').classList.remove('aberto');
   $('confirma-reiniciar').classList.remove('vis');
   $('rel').classList.remove('vis');
+  $('acesso').classList.remove('vis');
 });
 window.addEventListener('pywebviewready', recarregar);
 </script>

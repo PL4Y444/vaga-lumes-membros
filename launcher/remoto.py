@@ -15,7 +15,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from launcher import assinatura
+from launcher import acesso, assinatura
 from launcher import log as vlog
 from launcher import winsafe
 from launcher.assinatura import AtualizacaoNaoVerificada
@@ -280,12 +280,49 @@ def quick_check(url: str, game: Path, optional: dict, optional_mods: dict) -> di
     return {"ok": falta == 0, "missing": falta, "reason": ""}
 
 
+def _instalado_inteiro(game: Path, antes: dict) -> bool:
+    """O que foi aplicado da última vez continua todo aqui? (os nossos mods com o conteúdo certo) Se sim, dá para jogar com ele."""
+    mods = [p for p in antes if p.startswith("mods/")]
+    for p in mods:
+        d = game / p
+        if not d.exists() and not (game / (p + ".disabled")).exists():
+            return False
+        if p.startswith("mods/vagalumes") and (not d.exists() or _sha1(d) != antes[p]):
+            return False
+    return bool(mods)
+
+
+def _baixar_nossos(base: str, game: Path, man: dict, antes: dict, progress, deep: bool):
+    """Mods com `restrito` no manifesto: só para quem entrou. Baixa e confere TODOS antes de mexer em qualquer arquivo do jogo.
+    Devolve {caminho: arquivo pronto} ou None = servidor de downloads fora do ar e a versão instalada está inteira (joga com ela).
+    restrito = "ponte" (migração): se o caminho novo falhar, usa o endereço público de antes."""
+    pend = [f for f in man.get("modpack", []) if f.get("restrito") and not (
+        (game / f["path"]).exists() and (game / f["path"]).stat().st_size == f["size"] and _sha1(game / f["path"], cache=not deep) == f["sha1"])]
+    if not pend:
+        return {}
+    pasta = game / ".vl-novos"
+    try:
+        return acesso.baixar(base, pend, pasta, lambda i, n: progress(int(i / n * 20), f"Baixando os mods do Vaga-Lumes ({i}/{n})"))
+    except (acesso.PrecisaEntrar, acesso.SemServidor) as e:
+        if all(f["restrito"] == "ponte" for f in pend):
+            vlog.log(f"ponte: baixando do endereço público ({type(e).__name__})")
+            return {}
+        if isinstance(e, acesso.SemServidor) and _instalado_inteiro(game, antes):
+            vlog.log("servidor de downloads fora do ar: fica a versão instalada")
+            return None
+        raise
+
+
 def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, deep=False) -> dict:
     man = fetch(url)
     base = _base(url)
     estado = game / ESTADO
     antes = _aplicado(game)
     agora = {f["path"]: f for f in man.get("modpack", [])}
+
+    prontos = _baixar_nossos(base, game, man, antes, progress, deep)
+    if prontos is None:   # nada foi mexido: o conjunto antigo continua inteiro
+        return {"copied": 0, "repaired": 0, "total": 0, "sem_servidor": True}
 
     # remove o que você tirou do modpack (só arquivos que vieram dele)
     for p in antes:
@@ -298,6 +335,12 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
     for i, (p, f) in enumerate(agora.items(), 1):
         progress(int(i / max(total, 1) * 90), f"Atualizando arquivos ({i}/{total})")
         dest = game / p
+        if p in prontos:   # já baixado e conferido (sha1 + sha256)
+            conserto = dest.exists() and antes.get(p) == f["sha1"]
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            winsafe.substituir(prontos[p], dest)
+            copied, repaired = copied + (not conserto), repaired + conserto
+            continue
         k = _opt_key(p, optional_mods)
         if k:
             off = game / (p + ".disabled")
@@ -333,6 +376,7 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
     tmp_estado = estado.with_name(estado.name + ".tmp")
     tmp_estado.write_text(json.dumps(man), encoding="utf-8")
     winsafe.substituir(tmp_estado, estado)
+    winsafe.apagar_pasta(game / ".vl-novos")
     salvar_cache()
     return {"copied": copied, "repaired": repaired, "total": total}
 

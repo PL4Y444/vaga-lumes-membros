@@ -82,6 +82,7 @@ def baixar(url: str, dest: Path, headers: dict, timeout: float = 60, sha1: str =
     import threading
     _prepara_rede()
     dest.parent.mkdir(parents=True, exist_ok=True)
+    visivel = url.split("?")[0]   # link curto de download: a assinatura não vai para o log nem para o relatório
     tmp = dest.with_name(f"{dest.name}.{threading.get_ident()}.part")
     ultimo, desistir = None, False
     for i in range(tentativas):
@@ -114,11 +115,11 @@ def baixar(url: str, dest: Path, headers: dict, timeout: float = 60, sha1: str =
             return
         except Exception as e:
             ultimo = e
-            ultima_falha = f"{type(e).__name__}: {e} | {url}"[:300]
+            ultima_falha = f"{type(e).__name__}: {e} | {visivel}"[:300]
             if not (isinstance(e, RuntimeError) and ("sha1" in str(e) or "sha256" in str(e))):
                 falha_info.pop("sha1_esperado", None)
                 falha_info.pop("sha1_recebido", None)
-            falha_info.update({"tipo": type(e).__name__, "url": url, "http": getattr(e, "code", None)})
+            falha_info.update({"tipo": type(e).__name__, "url": visivel, "http": getattr(e, "code", None)})
             log(f"download falhou ({i + 1}/{tentativas}): {ultima_falha}")
             if isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403, 404, 410) and e.code != 403:
                 desistir = True
@@ -134,4 +135,4 @@ def baixar(url: str, dest: Path, headers: dict, timeout: float = 60, sha1: str =
                 except (TypeError, ValueError):
                     pass
             time.sleep(espera)
-    raise RuntimeError(f"Falha ao baixar {dest.name}: {type(ultimo).__name__} {ultimo} | {url}")
+    raise RuntimeError(f"Falha ao baixar {dest.name}: {type(ultimo).__name__} {ultimo} | {visivel}") from ultimo

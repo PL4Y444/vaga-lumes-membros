@@ -114,7 +114,7 @@ def _falha_de_inicio(tb: str) -> None:
 try:
     import webview
 
-    from launcher import core, files, remoto, winsafe
+    from launcher import acesso, core, files, remoto, winsafe
     from launcher import log as vlog
     from launcher import game as game_mod
 except Exception:   # módulo quebrado/faltando: o launcher se cura sozinho e tenta de novo
@@ -359,6 +359,28 @@ class Api:
                 progress(100, remoto.assinatura.MSG_NAO_VERIFICADA + " Usando a versão instalada.", "run")
                 return {"copied": 0, "repaired": 0, "total": 0, "nao_verificada": True}
         return files.sync(source, game, self.cfg["optional"], progress, deep=deep)
+
+    def _sem_servidor(self, r: dict) -> bool:
+        """Servidor de downloads fora do ar com a versão instalada inteira: avisa e libera JOGAR com ela por 10 min."""
+        if not r.get("sem_servidor"):
+            return False
+        self._sem_srv_ate = time.monotonic() + 600
+        return True
+
+    def _base_downloads(self) -> str:
+        return (self.cfg.get("manifest_url") or core.DEFAULT_CONFIG["manifest_url"]).rsplit("/", 1)[0] + "/"
+
+    def entrar_codigo(self, codigo: str) -> dict:
+        """Troca o código do dono pelo acesso deste PC. Só envia o código, nada do PC."""
+        try:
+            return acesso.entrar(self._base_downloads(), codigo)
+        except Exception:
+            vlog.exc("entrar com código")
+            return {"ok": False, "msg": "Não consegui guardar o acesso neste PC. Tente de novo."}
+
+    def get_acesso(self) -> dict:
+        """{entrou, nick} deste PC."""
+        return acesso.estado()
 
     def _aviso_reiniciar(self, r: dict, game: Path) -> None:
         """Atualização chegou com o jogo aberto: avisa para reabrir (não reinicia sozinho)."""
@@ -651,7 +673,10 @@ class Api:
             app = 0 if __name__ == "vl_main" or (ROOT / ".git").exists() else remoto.app_pendente(url, ROOT)
         if self._remoto():
             # o manifesto é baixado uma vez só (cache curto em remoto.fetch)
-            return {"check": remoto.quick_check(url, game, self.cfg["optional"], files.OPTIONAL_MODS),
+            chk = remoto.quick_check(url, game, self.cfg["optional"], files.OPTIONAL_MODS)
+            if not chk["ok"] and time.monotonic() < getattr(self, "_sem_srv_ate", 0):   # senão o botão ficava preso em ATUALIZAR
+                chk = {"ok": False, "missing": 0, "reason": "Downloads fora do ar: usando a versão instalada"}
+            return {"check": chk,
                     "optional": remoto.optional_status(url, files.OPTIONAL_MODS), "app_update": app}
         return {"check": files.quick_check(source, game, self.cfg["optional"]),
                 "optional": files.optional_status(source), "app_update": app}
@@ -897,6 +922,9 @@ class Api:
         def wrapper():
             try:
                 job()
+            except acesso.PrecisaEntrar as e:
+                self._progress(100, str(e), "aviso")
+                self._js("pedirAcesso()")
             except Exception as e:  # mostra a causa em linguagem simples
                 vlog.exc("Erro na tarefa")
                 self._causa = f"{type(e).__name__}: {e}"[:300]
@@ -911,6 +939,9 @@ class Api:
             source, game = self._paths()
             self._progress(0, "Verificando arquivos")
             r = self._sync(self._progress, deep=True)
+            if self._sem_servidor(r):
+                self._progress(100, acesso.MSG_VERSAO_ATUAL, "aviso")
+                return
             self._progress(100, f"Pronto: {r['copied']} baixado(s), {r['repaired']} reparado(s)", "ok")
             self._aviso_reiniciar(r, game)
         return self._run(job)
@@ -932,6 +963,9 @@ class Api:
             self._preflight(game)
             self._progress(0, "Etapa 1/4: verificando os mods")
             r = self._sync(self._progress)
+            if self._sem_servidor(r):
+                self._progress(20, acesso.MSG_VERSAO_ATUAL)
+                time.sleep(2.5)
             if r.get("repaired"):   # integridade: avisa, conserta e segue (nunca bloqueia nem apaga nada do jogador)
                 self._progress(0, f"{r['repaired']} arquivo(s) do pacote estavam diferentes do original e foram baixados de novo.")
                 time.sleep(1.5)
@@ -1030,6 +1064,9 @@ class Api:
                     reabrir()
             self._progress(10, "Verificando arquivos")
             r = self._sync(self._progress)
+            if self._sem_servidor(r):
+                self._progress(100, acesso.MSG_VERSAO_ATUAL + " Clique em JOGAR.", "aviso")
+                return
             n = r.get("copied", 0) + r.get("repaired", 0)
             self._progress(100, f"Pronto: {n} arquivo(s) baixado(s)" if n else "Tudo atualizado!", "ok")
             self._aviso_reiniciar(r, self._paths()[1])

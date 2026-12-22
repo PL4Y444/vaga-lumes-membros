@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-22 11:08",
- "serie": 1797948484,
+ "versao": "2026-12-22 12:06",
+ "serie": 1797951982,
  "app": [
   {
    "path": "requirements.txt",
@@ -34,15 +34,21 @@
   },
   {
    "path": "launcher/log.py",
-   "sha1": "8fa452c26bfbdfc76cda268054d5501205095e55",
-   "sha256": "dc608d9721776049651d05dee616a20f9c8634e52e64268f78ebee26c7e13891",
-   "size": 5610
+   "sha1": "b4708e6e58ea8b7e3d73ab42a6009efa409efdad",
+   "sha256": "c25ee9305b9894bfe2fbdc4b2effa1c82cb25bffdc3fef26a311c8ff45b7ef63",
+   "size": 5749
   },
   {
    "path": "launcher/assinatura.py",
    "sha1": "c6021517beb4473a57828d51c37d726b4a21c216",
    "sha256": "283281af92f993c4d338867a765f19312cbc09de33a4093d91a30eab6abacba5",
    "size": 8172
+  },
+  {
+   "path": "launcher/acesso.py",
+   "sha1": "a2a94253b0c98f88ec5312de435cea8215f9e8df",
+   "sha256": "a7b777d23ec9737ccd569d79e03c4f1ac5c223c3dcefe0f14e1d05e4505a3fd4",
+   "size": 8035
   },
   {
    "path": "launcher/core.py",
@@ -64,9 +70,9 @@
   },
   {
    "path": "launcher/remoto.py",
-   "sha1": "215bad9dfcce2fd1e6f68be20804aa7f9686e379",
-   "sha256": "9728741ed920cb08070d363290650fc499d05b6e8ef418d9b2753c609b76f8b8",
-   "size": 13948
+   "sha1": "068e7c967e1bbec4de412c71f4b8b8437cbfc613",
+   "sha256": "40de512eceee244dda09de1c7673b4957bf0d179494bc4105b05b01db999b4ce",
+   "size": 16400
   },
   {
    "path": "launcher/diagnostico.py",
@@ -172,9 +178,9 @@
   },
   {
    "path": "ui/index.html",
-   "sha1": "a4ac16b86d4a210f3170d3cd4bc200032d1bd164",
-   "sha256": "66d143b8fb17408b5832475bbd77aa809cb3b5e8231b1daf23b6400043efbc87",
-   "size": 177596
+   "sha1": "8b8abd3635104511fbfbb9696d71c01351e6d068",
+   "sha256": "da9aaa4234403bc281642e0b9ad78f9da53c6a8cd8524d7eeaccdf97b420314b",
+   "size": 179725
   },
   {
    "path": "ui/personagem/index.html",
@@ -352,9 +358,9 @@
   },
   {
    "path": "main.py",
-   "sha1": "272d7d2f3372d8faaa80efd52dc0ef38e9b1dd56",
-   "sha256": "0074dac278c33b45244d00aad626fd3539fdecf2f8d8802c16dcb62798989cbe",
-   "size": 65150
+   "sha1": "54d7b4e05ef331923afd06d834ee0acdd2dc9566",
+   "sha256": "9aa87dd5a5a95405454fea66e7daca886ccdbe906339a31cb603456b4fba3bd2",
+   "size": 66924
   }
  ],
  "modpack": [
@@ -1224,15 +1230,15 @@
   },
   {
    "path": "mods/vagalumes_core-1.0.0.jar",
-   "sha1": "77f97155095abc975e161cffa6ecd6fe78b652e5",
-   "sha256": "cf7a6cb6abc16f37d8845ac165e29de1b04dd56829cd9d42b7a414725f6950b6",
-   "size": 955295
+   "sha1": "e251a1de315046af6fec97901b34aa35237e0cbb",
+   "sha256": "45ad8f57f5a8a83af08b1c895afbc2bee502a06686fd9095f8570b37b6698b32",
+   "size": 1011064
   },
   {
    "path": "mods/vagalumes_escalada-1.0.0.jar",
-   "sha1": "60a8cd5a9f5712c7cf47aada3ea87567a873a0ee",
-   "sha256": "32fee1bd2d3ad24295686f8ba056d5d7e9124f4d7043d7accc6ee17647939f09",
-   "size": 96017
+   "sha1": "4e952f2f70a99d315db70038578e20c2a5636c95",
+   "sha256": "f4435fc50b020ceb4ffba8139c5819c26ac907b4edb0e39d590647d3df7f6e32",
+   "size": 96663
   },
   {
    "path": "mods/vagalumes_especies-1.0.0.jar",
@@ -1242,9 +1248,9 @@
   },
   {
    "path": "mods/vagalumes_habcli-1.2.1.jar",
-   "sha1": "e77f923d8fac9030e937e71fcc9e505aeae0982d",
-   "sha256": "cfe3c7be17f69fc426fc7879e4c4055a5f4654ae80962aadb5cf6de86b36acff",
-   "size": 236930
+   "sha1": "a9c4699ac4220aa1a1234c005f6d50336897d1e9",
+   "sha256": "c623d08e14ab489f0f18f5faa05b7059b17256ec3cb8bc85258dc636b72c2b90",
+   "size": 236666
   },
   {
    "path": "mods/vagalumes_mapa-1.0.0.jar",
@@ -1284,9 +1290,9 @@
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "136dabbd34c7b07b4639d5f9a1cbd6e410cfda54",
-   "sha256": "5d2aefb176575d3a2fc47d838d0833ea3b9369ce5d46babdd115b3dcb679b96b",
-   "size": 337991
+   "sha1": "227d7c1f528239b7b24db266206e30aa326d4dc8",
+   "sha256": "4d702469b1ae5dba4cd17804510daa70d910b2b81d570adbddb6a84039db4c0c",
+   "size": 436006
   },
   {
    "path": "mods/vagalumes_vip-1.0.0.jar",

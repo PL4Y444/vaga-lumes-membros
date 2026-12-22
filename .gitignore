@@ -13,5 +13,6 @@ relatorios/
 *.p12
 .vl-serie
 .vl-manutencao.json
+.vl-acesso.json*
 vagalumes-ed25519*
 CHAVES-LEIA-ME.md
