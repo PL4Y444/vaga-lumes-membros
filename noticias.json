@@ -1,5 +1,12 @@
 [
  {
+  "data": "22/12/2026 03:42",
+  "titulo": "Atualização 22/12",
+  "itens": [
+   "Mods novos: Vaga-Lumes ConstruÃ§Ã£o"
+  ]
+ },
+ {
   "data": "21/12/2026 17:57",
   "titulo": "Atualização 21/12",
   "itens": [
@@ -140,13 +147,6 @@
   "titulo": "Atualização 20/12",
   "itens": [
    "Corrige tela cortada (escala e tamanho da janela)"
-  ]
- },
- {
-  "data": "20/12/2026 19:36",
-  "titulo": "Atualização 20/12",
-  "itens": [
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
