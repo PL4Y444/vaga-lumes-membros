@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-22 21:29",
- "serie": 1797985797,
+ "versao": "2026-12-22 21:36",
+ "serie": 1797986172,
  "app": [
   {
    "path": "requirements.txt",
@@ -1230,9 +1230,9 @@
   },
   {
    "path": "mods/vagalumes_core-1.0.0.jar",
-   "sha1": "b3c3e416a4cc8af08da08050d617aa14d4d0f7f8",
-   "sha256": "25ac029d344f371eb3ec3a6b5b7db2a6fa22f25f25bd2ddf761531266dc6997f",
-   "size": 1155541
+   "sha1": "02ea26bfadd508389ad5fd0939b7e7bffda17c09",
+   "sha256": "f57a73bba99a559285a03c5cefade03bd59e49fc9970ddf9cfc95175ed9bd6e6",
+   "size": 1135087
   },
   {
    "path": "mods/vagalumes_escalada-1.0.0.jar",
@@ -1272,9 +1272,9 @@
   },
   {
    "path": "mods/vagalumes_monstros-1.0.0.jar",
-   "sha1": "494d81ac0e0793212ba4da11f8bb75782f14b222",
-   "sha256": "d816be6cbf079b5573632aa1e86820b2f4d2a6b01646e0d8b3944d7752d98644",
-   "size": 22978114
+   "sha1": "7243b5350d3032146928fe7e1cb2d7a48b5201da",
+   "sha256": "69da7420effa9c63d03746e098bb1b32bf3539a86bc43a5060bca27e364d9fe7",
+   "size": 22984406
   },
   {
    "path": "mods/vagalumes_montaria-1.0.0.jar",
