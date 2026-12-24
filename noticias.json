@@ -1,5 +1,13 @@
 [
  {
+  "data": "24/12/2026 13:33",
+  "titulo": "Atualização 24/12",
+  "itens": [
+   "Aventureiros: 4 classes (guerreiro, arqueiro, mago, bardo), lutam como jogador, escalam paredes e comem sozinhos.",
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "24/12/2026 13:30",
   "titulo": "Atualização 24/12",
   "itens": [
@@ -143,14 +151,6 @@
   "titulo": "Atualização 21/12",
   "itens": [
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "21/12/2026 15:03",
-  "titulo": "Atualização 21/12",
-  "itens": [
-   "Mods atualizados: 1",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
