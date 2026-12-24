@@ -1,5 +1,13 @@
 [
  {
+  "data": "24/12/2026 17:49",
+  "titulo": "Atualização 24/12",
+  "itens": [
+   "NPC lenhador na floresta e ajustes de madeira",
+   "Mods atualizados: 2"
+  ]
+ },
+ {
   "data": "24/12/2026 17:46",
   "titulo": "Atualização 24/12",
   "itens": [
@@ -136,14 +144,6 @@
   "titulo": "Atualização 22/12",
   "itens": [
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "22/12/2026 12:06",
-  "titulo": "Atualização 22/12",
-  "itens": [
-   "Mods atualizados: 4",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]

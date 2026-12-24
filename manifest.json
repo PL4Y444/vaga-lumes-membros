@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-24 17:46",
- "serie": 1798145178,
+ "versao": "2026-12-24 17:48",
+ "serie": 1798145316,
  "app": [
   {
    "path": "requirements.txt",
@@ -1295,16 +1295,16 @@
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "efb6f57386ac136310fc0395893f5a520effde2f",
-   "sha256": "93ee0074663444befe6bc3cc0dddce94466a3c8d3ed788380e52e141ea4b3136",
-   "size": 479792,
+   "sha1": "287d4c9f966e0d9249bc6e2c1ebe1fec630335c6",
+   "sha256": "38ba4ce7df9db6dc441b12f84e994e440e0d0d4313fdb81a7ad6906cbf100b90",
+   "size": 485165,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "d74e6e40d92ccd603a51ef8a5edfce7e619bedb2",
-   "sha256": "b124f1b1c53cb22871cada6f079f7ed6e472cdda30a9c0cc83f6ecbb6e303d38",
-   "size": 433769,
+   "sha1": "f860bb534e70c5668c6592f1521181e73c16b34e",
+   "sha256": "2e5f789f8c6df92a43c1f071b0229a3daca0ed1afee6248c4f86e687cfb97be8",
+   "size": 436345,
    "restrito": true
   },
   {
