@@ -1,5 +1,14 @@
 [
  {
+  "data": "24/12/2026 13:30",
+  "titulo": "Atualização 24/12",
+  "itens": [
+   "Ovelha e outros bichos deformados: corrigido (feche o jogo e abra de novo pelo launcher)",
+   "Pacotes de textura/shaders alterados",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "22/12/2026 21:36",
   "titulo": "Atualização 22/12",
   "itens": [
@@ -142,13 +151,6 @@
   "itens": [
    "Mods atualizados: 1",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "21/12/2026 10:55",
-  "titulo": "Atualização 21/12",
-  "itens": [
-   "Mods atualizados: 2"
   ]
  }
 ]

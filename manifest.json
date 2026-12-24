@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-24 13:28",
- "serie": 1798129735,
+ "versao": "2026-12-24 13:29",
+ "serie": 1798129792,
  "app": [
   {
    "path": "requirements.txt",
@@ -64,8 +64,8 @@
   },
   {
    "path": "launcher/game.py",
-   "sha1": "f09191442cb9f0100f109768aee87cbc2d71f9d1",
-   "sha256": "9ba86dea0b85b90fd62dc9c88d95f02dd036d3cbaf1fb2bf7489e42e42dede10",
+   "sha1": "002f60bf4b8f6a9e84e28f5b6c38d7c5835fb676",
+   "sha256": "ab1e27a684ade30a621d8698198507ae549bed3dd09fb47c53f0a7fbe4ce30a3",
    "size": 20664
   },
   {
@@ -2646,9 +2646,9 @@
   },
   {
    "path": "resourcepacks/Excalibur_V26.3_01.zip",
-   "sha1": "699aeb19d8203cb83acc9c0cc11c936bd485dcae",
-   "sha256": "b8a87ed9525229c092c446ead6975593444f903546646ed3f442ac5e51804866",
-   "size": 21026731
+   "sha1": "c6bf92005e5e0c3b4283f32d1ca0e17009e1cdd4",
+   "sha256": "3fd49a27eeacd97c56ea449099653cb01dd47deac37a9c9a5f919235c04df9b8",
+   "size": 20963471
   },
   {
    "path": "resourcepacks/FA+All_Extensions-v1.10.2.zip",
