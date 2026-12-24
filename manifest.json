@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-24 14:19",
- "serie": 1798132751,
+ "versao": "2026-12-24 16:27",
+ "serie": 1798140457,
  "app": [
   {
    "path": "requirements.txt",
@@ -1218,87 +1218,101 @@
   },
   {
    "path": "mods/vagalumes_arrastar-1.0.0.jar",
-   "sha1": "7b0a2955644471956b039830809ce8e6d0a98642",
-   "sha256": "ea0e73045913fee5da4553a682e158dc0273db2b4e8032327e8e8ae71158f154",
-   "size": 3061
+   "sha1": "7a1e3575c6f79216bd5594b4ed3be4606fcecc7d",
+   "sha256": "ed9d3d1b93c093193c4c4a5f454a04c264103af774adc6055da956a9d0f57576",
+   "size": 3714,
+   "restrito": true
   },
   {
    "path": "mods/vagalumes_construcao-1.0.0.jar",
-   "sha1": "a7e15bb3525c31a51279bff6c90ba47ce87c6931",
-   "sha256": "7ebf7b85112f6a81056cd34abacf0c8c73059dede3e70e8dd6c1e603c8cc7091",
-   "size": 221616
+   "sha1": "62a623b8466d40014731565258be216af4248389",
+   "sha256": "988bbc9dd01db839b12df10e08696518def0a22fc3ee96c2b10945e7cd4c64e7",
+   "size": 222256,
+   "restrito": true
   },
   {
    "path": "mods/vagalumes_core-1.0.0.jar",
-   "sha1": "2f6cc26ec6532f9510224a57329feb2dd9080b56",
-   "sha256": "99513b20c9c834405975d4138d12155d57e7b9881f52e37a72223bb7cf703393",
-   "size": 1139785
+   "sha1": "07ecc57078923f5d45b8f613ef22e86b176e533a",
+   "sha256": "1d25e1febba397502ce52c99933b57474e9d255db0fd97c3bb3cbd343c643c3c",
+   "size": 1140429,
+   "restrito": true
   },
   {
    "path": "mods/vagalumes_escalada-1.0.0.jar",
-   "sha1": "4e952f2f70a99d315db70038578e20c2a5636c95",
-   "sha256": "f4435fc50b020ceb4ffba8139c5819c26ac907b4edb0e39d590647d3df7f6e32",
-   "size": 96663
+   "sha1": "d6a37677b697fad5053f27b3dffbdb98337bfdd6",
+   "sha256": "8fe357cc96f2c90332b9be0ae23facc17fbe0e3ac483cccd023694d6b4b6ca2e",
+   "size": 97303,
+   "restrito": true
   },
   {
    "path": "mods/vagalumes_especies-1.0.0.jar",
-   "sha1": "f2c98e27f6da03a25bb186f729f8fa7c2e6e373b",
-   "sha256": "037ab637643ed09af7a4f16592bef59fa84ad7611ccd2ce37d294a6a3df39bf2",
-   "size": 2214895
+   "sha1": "1bac6a1ba58e846adb43e1433d3cbfd6faa72f7b",
+   "sha256": "b8377637daea614ab93394975903c3562d49315358765edbe5985318c8eb8c34",
+   "size": 2215538,
+   "restrito": true
   },
   {
    "path": "mods/vagalumes_habcli-1.3.0.jar",
-   "sha1": "934ed368d8ede2864487c16c71d46d6f9b286a03",
-   "sha256": "fd757bc2766f1489fe996b67efe1ff5c3981a1abc03589c48f04edf033ca7d12",
-   "size": 250933
+   "sha1": "83dc1b752ff1ba45bc7dcfee09a8110b7f03c87e",
+   "sha256": "ea729b31936d35d4302889f2128f4e1c52b8aba699a989d68842a409bfe40426",
+   "size": 251577,
+   "restrito": true
   },
   {
    "path": "mods/vagalumes_mapa-1.0.0.jar",
-   "sha1": "5cd748bc2c5892d8575c00aa99c268caed9bdba7",
-   "sha256": "4d819ce34cfda739975af4655676d7f8477b637dc3adb894322cc50686831bdd",
-   "size": 29947
+   "sha1": "d9b10e6e6bd069d9827403f284faa43a6fcfef66",
+   "sha256": "a144debe57200e526e2815ff13c584aa1768ef2f88261282ed31f3267bdc329c",
+   "size": 30596,
+   "restrito": true
   },
   {
    "path": "mods/vagalumes_menu-1.2.1.jar",
-   "sha1": "3fac6538c50b909b32e7f32a4dce28c7881769c1",
-   "sha256": "204f970c77c45ed72b0af992de30aa1fcff7463b7ea04999628cf137eb74d3b1",
-   "size": 256993
+   "sha1": "dd1f3ce08194fcecfed8ff8f7ee1b6fc19401226",
+   "sha256": "047c5d3789cd38c2b34a968e338e90d14923f9cc3cb0165539a5a0710d7340b2",
+   "size": 257642,
+   "restrito": true
   },
   {
    "path": "mods/vagalumes_missoes-1.0.0.jar",
-   "sha1": "4b0ebadf4a3a1577d3d74284907af7de3740c90f",
-   "sha256": "f73ae5d579929e8afa08aaa46662cb4d7afea21044b3104b676eae6697439114",
-   "size": 176987
+   "sha1": "4aca4323f3d8a29947ecb47f2fa2ca90ed4fee84",
+   "sha256": "dcc8d47f73633700669e4e46351b6d642f014d7a93349a3421dc545ad828ee0f",
+   "size": 177635,
+   "restrito": true
   },
   {
    "path": "mods/vagalumes_monstros-1.0.0.jar",
-   "sha1": "1081d80dd633eb456d5d2590d75d96637a224107",
-   "sha256": "76213d7b0ab60ed976c21173ae57b998ffcd6c451400541dd83f9ffbea5c1fa5",
-   "size": 24709588
+   "sha1": "753360cc68bdb305a2b21f59cf9d3deeb0b290e4",
+   "sha256": "ae29da2cc122966064e9cb21e91089d3c1f5e411cab3153cb929d3799edae8b6",
+   "size": 24710235,
+   "restrito": true
   },
   {
    "path": "mods/vagalumes_montaria-1.0.0.jar",
-   "sha1": "d793b59287bb770a3bd161c8715314c629aba39b",
-   "sha256": "638c636a1dd37e03f13b5c54fc75a30d742c0b64890ac66a8a1806120a2073ff",
-   "size": 62289
+   "sha1": "f98138e31ac605f74ae86f45a4aca122cff7323d",
+   "sha256": "570c6f4a0e8adf5c9d43ab0123583d02998ccd0173ef319603364b6a7794cee6",
+   "size": 62938,
+   "restrito": true
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "ceefabfd3bd6fe5cb5af469154933c9579cd90d9",
-   "sha256": "4a8efd7df109daafa3e351c84ca6004965b106fc33dce55dcfb5deec241a185f",
-   "size": 467661
+   "sha1": "a8431aa103a404c061754402fde83aa021ebf1a3",
+   "sha256": "989bb8fa08e7c65848a1a500466231a4d89f3a4be6c05ee3bfe7c902df46550f",
+   "size": 468308,
+   "restrito": true
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "dd04195d1c5aa602a604ec4e3d9d28fe68f83923",
-   "sha256": "f136c356317efa0e2430022f3530daa286dfa30add016f6e856a3e56a431c857",
-   "size": 434164
+   "sha1": "4315ff01ddf05dd9fb750b12cf2be2c943b36893",
+   "sha256": "30f07965f1507cbcd6cbcabdbf1d514407cee78fdf2a5d4d1631922904f4990f",
+   "size": 434808,
+   "restrito": true
   },
   {
    "path": "mods/vagalumes_vip-1.0.0.jar",
-   "sha1": "11c27b2c57d25ddaaf2692be503c2d2a75d3b2ef",
-   "sha256": "fc802c1c9f8b270b335348793492f5802ff3e63643bacaa6f2a9018784e0a5fd",
-   "size": 401529
+   "sha1": "268edd3cb4c2841795761267203606c3cd7306f7",
+   "sha256": "c0e5c65aac513845328e5048a801ae760b465c59165e5a59029dc92cf1ff1794",
+   "size": 402178,
+   "restrito": true
   },
   {
    "path": "mods/visual_keybinder-1.21.1-0.1.13-neoforge.jar",
