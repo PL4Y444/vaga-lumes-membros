@@ -1,5 +1,12 @@
 [
  {
+  "data": "24/12/2026 14:15",
+  "titulo": "Atualização 24/12",
+  "itens": [
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "24/12/2026 14:08",
   "titulo": "Atualização 24/12",
   "itens": [
@@ -137,18 +144,6 @@
   "itens": [
    "Cargo no Tab e textos das telas arrumados",
    "Mods atualizados: 4"
-  ]
- },
- {
-  "data": "22/12/2026 05:47",
-  "titulo": "Atualização 22/12",
-  "itens": [
-   "Escalada de paredes, cavalo com apito, cargos e pets, árvore de habilidades e profissões com efeito de verdade",
-   "Mods novos: Vaga-Lumes Construção, Vaga-Lumes Escalada, Vaga-Lumes Montaria, Vaga-Lumes VIP",
-   "Mods removidos: Vaga-Lumes ConstruÃ§Ã£o",
-   "Mods atualizados: 5",
-   "Ajustes de configuração",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]

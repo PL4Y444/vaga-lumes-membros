@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-24 14:07",
- "serie": 1798132052,
+ "versao": "2026-12-24 14:15",
+ "serie": 1798132516,
  "app": [
   {
    "path": "requirements.txt",
@@ -1272,9 +1272,9 @@
   },
   {
    "path": "mods/vagalumes_monstros-1.0.0.jar",
-   "sha1": "7243b5350d3032146928fe7e1cb2d7a48b5201da",
-   "sha256": "69da7420effa9c63d03746e098bb1b32bf3539a86bc43a5060bca27e364d9fe7",
-   "size": 22984406
+   "sha1": "1081d80dd633eb456d5d2590d75d96637a224107",
+   "sha256": "76213d7b0ab60ed976c21173ae57b998ffcd6c451400541dd83f9ffbea5c1fa5",
+   "size": 24709588
   },
   {
    "path": "mods/vagalumes_montaria-1.0.0.jar",
