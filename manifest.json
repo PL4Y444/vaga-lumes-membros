@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-24 16:27",
- "serie": 1798140457,
+ "versao": "2026-12-24 17:40",
+ "serie": 1798144854,
  "app": [
   {
    "path": "requirements.txt",
@@ -22,9 +22,9 @@
   },
   {
    "path": "launcher/__init__.py",
-   "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-   "size": 0
+   "sha1": "53c194d3fdeba99511442e39a682bc9662de3120",
+   "sha256": "a147c3de72f6ce91666a4af867be7bb734ed7c09cf2ed13eef1b6794b3c623ee",
+   "size": 186
   },
   {
    "path": "launcher/winsafe.py",
@@ -94,9 +94,9 @@
   },
   {
    "path": "assets/madeira.png",
-   "sha1": "71e48b99b0a4451ff0976e15dde08113248eb129",
-   "sha256": "0b2aa4239622e2f0f4f41075d1b196d8079a2163fd63783c20ae6939630212cc",
-   "size": 1643
+   "sha1": "07e8209ffab2a2838c8f68bcfdc6995ef6344264",
+   "sha256": "648d58ea087d2ee8a6511f4cf250c4b8ba4788b726ca4a40efaedb71a09e1638",
+   "size": 1810
   },
   {
    "path": "assets/PressStart2P.ttf",
@@ -106,9 +106,9 @@
   },
   {
    "path": "assets/botao-limpo.png",
-   "sha1": "37c4a22055193750f74b3a18da87d47ae0e0e8c9",
-   "sha256": "d5b346728440daf0cefb41359fa195db78001001a148203c60f61167fb70cea8",
-   "size": 15838
+   "sha1": "06bbe055ba7d25b277d8be9c4471da88e952a4ea",
+   "sha256": "7edb6addbe76c5f6dc2cae44f81c5e374df6526ed054f4ad6455e3cb02fddc58",
+   "size": 16005
   },
   {
    "path": "assets/lampiao.ico",
@@ -130,9 +130,9 @@
   },
   {
    "path": "assets/roxo-botao.png",
-   "sha1": "5e4410ff02a4c267ad91c2f704dcc765f7a4913a",
-   "sha256": "c2cbcc7fc12dde91aadb71e258a6ef44598e6ee1497387c481b8bc288208a83c",
-   "size": 187162
+   "sha1": "809278c5f4882985e56bf6e9dee7c7c1ec1546b0",
+   "sha256": "03e42099b6285769ca57f081fcca38a0d68963cdc34a4f12b5d007c9c1d907b3",
+   "size": 187329
   },
   {
    "path": "assets/NotoSans-SemiBold.ttf",
@@ -148,39 +148,39 @@
   },
   {
    "path": "assets/roxo-esp0.png",
-   "sha1": "a4c6922f17bed8074572806b1e219163179fa435",
-   "sha256": "fb3ab55976a5accf9e10f59227e03708453543005628bf5738d7c347db4c0221",
-   "size": 33410
+   "sha1": "fbb7d1e03d979821db0c26c62f49b023ef0578fa",
+   "sha256": "0bf6f49d750243f627304e49d0a0d97015c9cc1f73386c929f093e81389fe452",
+   "size": 33577
   },
   {
    "path": "assets/roxo-esp1.png",
-   "sha1": "55caff823090916d2673b8fa20dbc990a858765a",
-   "sha256": "d3d98a4e1a05a1eb94cdd7716256ee4c6347e3f12e907f02362fd6b52109c670",
-   "size": 38799
+   "sha1": "4ef4b31f3a0e72786c41540ae42702ef38361ebe",
+   "sha256": "a2a3b956be67161375a4688071d0a3145169fa5f4bfd9abd5cbf086205e022d4",
+   "size": 38966
   },
   {
    "path": "assets/roxo-esp2.png",
-   "sha1": "4df2f48727f96666685c39c9868df9f4e9b88596",
-   "sha256": "bef2ce06c6b071b62b7ce07b76f191bf9d5eb6c76f625290bf31c33c2abd91ca",
-   "size": 37922
+   "sha1": "aaadc4ad3049ee7394a58f4470477c544d8364e3",
+   "sha256": "5e751e6ff097c4254c8292b11263ecd4d1c7584be94f56c133bd46040ea057c7",
+   "size": 38089
   },
   {
    "path": "assets/roxo-esp3.png",
-   "sha1": "2e142596a26432c26813063533d999df09ad058b",
-   "sha256": "64f5edf09ac48775d24322e0d0f4231369aee83306d15ea8c3cb09b764a03431",
-   "size": 35477
+   "sha1": "7bc532f26810f2442f6f22678a586c6b11fe1906",
+   "sha256": "7c58e35f85cdec9d3c80410dabe1ce1c6656af397e591f5fb03963bbe92035f1",
+   "size": 35644
   },
   {
    "path": "assets/roxo-esp4.png",
-   "sha1": "00b438117e32576031c69bd4cb4934b8e9d4b564",
-   "sha256": "639aaf3f53cf83d229c4ebea8331ac4fc4b1dee7fd1f552b83d9dd17b668d911",
-   "size": 39918
+   "sha1": "d38f4799d9f6b57a8e16f11c4ca02b2f1510f1d1",
+   "sha256": "02cb8361bb82b74bfea09059c421f8344728a5bea2ad6fbfb8f29217713f334b",
+   "size": 40085
   },
   {
    "path": "ui/index.html",
-   "sha1": "8b8abd3635104511fbfbb9696d71c01351e6d068",
-   "sha256": "da9aaa4234403bc281642e0b9ad78f9da53c6a8cd8524d7eeaccdf97b420314b",
-   "size": 179725
+   "sha1": "f452fa6a0261dd42d510a441fa265536fd9253d4",
+   "sha256": "85a7fd8d2da6d1a3d8bdf00b68eafd8a204bee09350d514d40d41da2269b7656",
+   "size": 179926
   },
   {
    "path": "ui/personagem/index.html",
@@ -358,9 +358,9 @@
   },
   {
    "path": "main.py",
-   "sha1": "54d7b4e05ef331923afd06d834ee0acdd2dc9566",
-   "sha256": "9aa87dd5a5a95405454fea66e7daca886ccdbe906339a31cb603456b4fba3bd2",
-   "size": 66924
+   "sha1": "fd0ca3a4c11b39f958da3655640298b493859827",
+   "sha256": "6c575c57475e9bcb15b31c571ac3d227bbdda3bf9e55b928e44be4955da17d06",
+   "size": 67089
   }
  ],
  "modpack": [
@@ -1218,100 +1218,100 @@
   },
   {
    "path": "mods/vagalumes_arrastar-1.0.0.jar",
-   "sha1": "7a1e3575c6f79216bd5594b4ed3be4606fcecc7d",
-   "sha256": "ed9d3d1b93c093193c4c4a5f454a04c264103af774adc6055da956a9d0f57576",
-   "size": 3714,
+   "sha1": "e0d079df9dd41703cee836e52fe36a5348b8d834",
+   "sha256": "80817d1d00123cadae4784495504738c8dc59ff45c04d07af82afdd5582bb115",
+   "size": 4581,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_construcao-1.0.0.jar",
-   "sha1": "62a623b8466d40014731565258be216af4248389",
-   "sha256": "988bbc9dd01db839b12df10e08696518def0a22fc3ee96c2b10945e7cd4c64e7",
-   "size": 222256,
+   "sha1": "daed978d09fb6e42c996ff0681531e08bc163d48",
+   "sha256": "977471366f77a256cd82390df37916dfeca3499ddf29cdf285b85d65e49644c3",
+   "size": 222702,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_core-1.0.0.jar",
-   "sha1": "07ecc57078923f5d45b8f613ef22e86b176e533a",
-   "sha256": "1d25e1febba397502ce52c99933b57474e9d255db0fd97c3bb3cbd343c643c3c",
-   "size": 1140429,
+   "sha1": "3594922900f2a50f615466287672f7e3987ef1b5",
+   "sha256": "792056a2dd94016a16b5c7e4a332c820a99f92a5481bae1d130d8f613c9a5e24",
+   "size": 1138860,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_escalada-1.0.0.jar",
-   "sha1": "d6a37677b697fad5053f27b3dffbdb98337bfdd6",
-   "sha256": "8fe357cc96f2c90332b9be0ae23facc17fbe0e3ac483cccd023694d6b4b6ca2e",
-   "size": 97303,
+   "sha1": "ab0d5cf2a71e4fb0626a42fa03d1c864d85c0365",
+   "sha256": "bd18fe5b27a6eacf8818339d3cdb67add21883a9f365a84b2357b384ec8143b4",
+   "size": 97001,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_especies-1.0.0.jar",
-   "sha1": "1bac6a1ba58e846adb43e1433d3cbfd6faa72f7b",
-   "sha256": "b8377637daea614ab93394975903c3562d49315358765edbe5985318c8eb8c34",
-   "size": 2215538,
+   "sha1": "3c5e498457feccce4a258377a17b6582f68bcda4",
+   "sha256": "32a3a57efdad4ec41ce1c09c96510d06dce5611c3f26333827e52c229f38cdad",
+   "size": 2219484,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_habcli-1.3.0.jar",
-   "sha1": "83dc1b752ff1ba45bc7dcfee09a8110b7f03c87e",
-   "sha256": "ea729b31936d35d4302889f2128f4e1c52b8aba699a989d68842a409bfe40426",
-   "size": 251577,
+   "sha1": "82a803a110cdcce2f1dc32d77734902a141e2026",
+   "sha256": "610834fe4279c3403767c75080b7a8a4f9de85c2b491ac77d88bed09b2141c6e",
+   "size": 251622,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_mapa-1.0.0.jar",
-   "sha1": "d9b10e6e6bd069d9827403f284faa43a6fcfef66",
-   "sha256": "a144debe57200e526e2815ff13c584aa1768ef2f88261282ed31f3267bdc329c",
-   "size": 30596,
+   "sha1": "614e300744bdd139969e15b3e138fdf7ae87edf7",
+   "sha256": "57661478357500cd48a4fb211d219680ba68ba84a545661e6a36063d035fbb28",
+   "size": 31369,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_menu-1.2.1.jar",
-   "sha1": "dd1f3ce08194fcecfed8ff8f7ee1b6fc19401226",
-   "sha256": "047c5d3789cd38c2b34a968e338e90d14923f9cc3cb0165539a5a0710d7340b2",
-   "size": 257642,
+   "sha1": "3711412530645c68f43cc1e4c6995ff8b59f38a1",
+   "sha256": "27ca3187ff48b257b3ff9e950e491451fbca4a8b9d60c7328b17978c7b4b231f",
+   "size": 264874,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_missoes-1.0.0.jar",
-   "sha1": "4aca4323f3d8a29947ecb47f2fa2ca90ed4fee84",
-   "sha256": "dcc8d47f73633700669e4e46351b6d642f014d7a93349a3421dc545ad828ee0f",
-   "size": 177635,
+   "sha1": "0aaf2c033528c8524103e82b26a9db6b0c015a1c",
+   "sha256": "4b96d06c705d01caa9fd3e3cf0ff6c5f5a335a11ab5f81d08b42c40dd082a4dc",
+   "size": 178238,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_monstros-1.0.0.jar",
-   "sha1": "753360cc68bdb305a2b21f59cf9d3deeb0b290e4",
-   "sha256": "ae29da2cc122966064e9cb21e91089d3c1f5e411cab3153cb929d3799edae8b6",
-   "size": 24710235,
+   "sha1": "9765c38b4cf1dc9b6cb10b9d49751fdf47152e5c",
+   "sha256": "79543e8ccd97e0e6adb5a46563b492e45bc56e155110d60ce17ad668ba07d336",
+   "size": 24527296,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_montaria-1.0.0.jar",
-   "sha1": "f98138e31ac605f74ae86f45a4aca122cff7323d",
-   "sha256": "570c6f4a0e8adf5c9d43ab0123583d02998ccd0173ef319603364b6a7794cee6",
-   "size": 62938,
+   "sha1": "ab091981973470fc30f5653abf09310ba26b3efc",
+   "sha256": "ffc1311df98df1fc5aff5e4a48e9479912b62f254395c206b622bf1563aa0619",
+   "size": 63690,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "a8431aa103a404c061754402fde83aa021ebf1a3",
-   "sha256": "989bb8fa08e7c65848a1a500466231a4d89f3a4be6c05ee3bfe7c902df46550f",
-   "size": 468308,
+   "sha1": "efb6f57386ac136310fc0395893f5a520effde2f",
+   "sha256": "93ee0074663444befe6bc3cc0dddce94466a3c8d3ed788380e52e141ea4b3136",
+   "size": 479792,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "4315ff01ddf05dd9fb750b12cf2be2c943b36893",
-   "sha256": "30f07965f1507cbcd6cbcabdbf1d514407cee78fdf2a5d4d1631922904f4990f",
-   "size": 434808,
+   "sha1": "d74e6e40d92ccd603a51ef8a5edfce7e619bedb2",
+   "sha256": "b124f1b1c53cb22871cada6f079f7ed6e472cdda30a9c0cc83f6ecbb6e303d38",
+   "size": 433769,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_vip-1.0.0.jar",
-   "sha1": "268edd3cb4c2841795761267203606c3cd7306f7",
-   "sha256": "c0e5c65aac513845328e5048a801ae760b465c59165e5a59029dc92cf1ff1794",
-   "size": 402178,
+   "sha1": "cfc9a9abf370b8b5acb2ac529b437c3950127bbc",
+   "sha256": "019eaa2f101791e480db1365b8fa05a0e297c6795533cab3eb9d011508711d5c",
+   "size": 382441,
    "restrito": true
   },
   {
@@ -2684,9 +2684,9 @@
   },
   {
    "path": "resourcepacks/VagaLumes-Mesa.zip",
-   "sha1": "072af14cc7e6a884d8c9105771ac0f5ca6689f40",
-   "sha256": "c40d48af5c6b3774f086221b06a1598fe6ba0b273e0f487477360621c06080d6",
-   "size": 52101
+   "sha1": "05d81bfdca5328bd9196df8d1e1a0922b78fd32d",
+   "sha256": "c9600b50b1f57d99503e08f9390d47a24cea0a8567c3f45d18b65990e03a31dc",
+   "size": 51611
   },
   {
    "path": "shaderpacks/ComplementaryReimagined_r5.10.1.zip",

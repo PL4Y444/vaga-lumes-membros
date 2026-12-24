@@ -1,5 +1,14 @@
 [
  {
+  "data": "24/12/2026 17:41",
+  "titulo": "Atualização 24/12",
+  "itens": [
+   "Mods atualizados: 14",
+   "Pacotes de textura/shaders alterados",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "24/12/2026 16:28",
   "titulo": "Atualização 24/12",
   "itens": [
@@ -134,14 +143,6 @@
   "titulo": "Atualização 22/12",
   "itens": [
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "22/12/2026 10:20",
-  "titulo": "Atualização 22/12",
-  "itens": [
-   "Jogo mais leve: mais FPS",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
