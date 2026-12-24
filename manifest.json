@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-24 13:38",
- "serie": 1798130304,
+ "versao": "2026-12-24 13:59",
+ "serie": 1798131556,
  "app": [
   {
    "path": "requirements.txt",
@@ -419,10 +419,10 @@
    "size": 2801488
   },
   {
-   "path": "mods/DistantHorizons-3.4.1-1.21.1-fabric-neoforge.jar",
-   "sha1": "6646ca07ee59ceb2545d3301e396a100401f4537",
-   "sha256": "8aa2776478dbd6b1a7c549efb09f2ced757dc22acdbc11a3893e7a402b2860d3",
-   "size": 30175105
+   "path": "mods/DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar",
+   "sha1": "796018fcae060183766e11ae803f8064c722b9e3",
+   "sha256": "527a083f9b5e4a1c80409321ac05274fff4c47a0cd30e33ffb9172d9481e0a81",
+   "size": 30336220
   },
   {
    "path": "mods/FarmersDelight-1.21.1-1.3.4.jar",
