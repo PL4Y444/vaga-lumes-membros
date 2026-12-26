@@ -1,5 +1,14 @@
 [
  {
+  "data": "26/12/2026 12:18",
+  "titulo": "Atualização 26/12",
+  "itens": [
+   "Bancada de ferraria: corrigido o conflito entre dois mods",
+   "Ajustes de configuração",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "26/12/2026 12:14",
   "titulo": "Atualização 26/12",
   "itens": [
@@ -137,13 +146,6 @@
  },
  {
   "data": "22/12/2026 21:30",
-  "titulo": "Atualização 22/12",
-  "itens": [
-   "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "22/12/2026 21:19",
   "titulo": "Atualização 22/12",
   "itens": [
    "Mods atualizados: 1"

@@ -118,6 +118,8 @@ AJUSTES_CONFIG = (
     ("dh-threads-1222", "config/DistantHorizons.toml", r"(?m)^([ \t]*numberOfThreads[ \t]*=[ \t]*)8\b", r"\g<1>4"),
     # bigorna: Cinematic Interaction e Hands-On Vanilla abriam a mesma bigorna; fica so a do Hands-On
     ("bigorna-1221", "config/cinematic-client.toml", r"(?m)^([ \t]*anvil[ \t]*=[ \t]*)true\b", r"\g<1>false"),
+    # ferraria: mesma briga da bigorna, na bancada de ferraria
+    ("ferraria-1226", "config/cinematic-client.toml", r"(?m)^([ \t]*smithing[ \t]*=[ \t]*)true\b", r"\g<1>false"),
 )
 
 

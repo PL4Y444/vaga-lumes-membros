@@ -19,7 +19,7 @@
 		#Whether grindstone plays its scene (false: the block keeps its usual window).
 		grindstone = true
 		#Whether smithing plays its scene (false: the block keeps its usual window).
-		smithing = true
+		smithing = false
 		#Whether stonecutter plays its scene (false: the block keeps its usual window).
 		stonecutter = true
 		#Whether loom plays its scene (false: the block keeps its usual window).

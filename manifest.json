@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-26 12:13",
- "serie": 1798298018,
+ "versao": "2026-12-26 12:18",
+ "serie": 1798298302,
  "app": [
   {
    "path": "requirements.txt",
@@ -58,9 +58,9 @@
   },
   {
    "path": "launcher/files.py",
-   "sha1": "518a4b60cf89b9106d39ccbb3957cc0f1203745c",
-   "sha256": "9b807e9d3a482f9edd7b2827fe83cefa1468978071e2de87b85da1e6e952d9d8",
-   "size": 10786
+   "sha1": "1bbe96457ac691bfd8d9289dab809037d98b88be",
+   "sha256": "de442c31ecc7ad0bcde2fccb76e3823e31813556d0c97c2fca4745b1dbcd0d70",
+   "size": 10964
   },
   {
    "path": "launcher/game.py",
@@ -2012,9 +2012,9 @@
   },
   {
    "path": "config/cinematic-client.toml",
-   "sha1": "ec2b46127c01dafe6ddce6ec6f6bd74ce055a470",
-   "sha256": "2d3a760f984dfcdb57e64c09a31faf11b2f286ddfc3347f9a9173a10b548da40",
-   "size": 4665
+   "sha1": "6a57a7e280458f8cecc9f2b20460be8e5dd2bc5e",
+   "sha256": "8cce4ddf3a9e325fec8760f2b4c5863d124be7c2f4bea70569932c861a6186d4",
+   "size": 4666
   },
   {
    "path": "config/citadel-common.toml",
