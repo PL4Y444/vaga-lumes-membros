@@ -1,5 +1,12 @@
 [
  {
+  "data": "26/12/2026 17:18",
+  "titulo": "Atualização 26/12",
+  "itens": [
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "26/12/2026 17:04",
   "titulo": "Atualização 26/12",
   "itens": [
@@ -144,15 +151,6 @@
   "itens": [
    "Escalada mais suave",
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "24/12/2026 17:41",
-  "titulo": "Atualização 24/12",
-  "itens": [
-   "Mods atualizados: 14",
-   "Pacotes de textura/shaders alterados",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]

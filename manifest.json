@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-26 17:04",
- "serie": 1798315450,
+ "versao": "2026-12-26 17:17",
+ "serie": 1798316266,
  "app": [
   {
    "path": "requirements.txt",
@@ -1226,9 +1226,9 @@
   },
   {
    "path": "mods/vagalumes_core-1.0.0.jar",
-   "sha1": "00ebce9c82d7bbe7bba4abb2f4281060ddf5093c",
-   "sha256": "3c87eb09ca92d4a3e6558834c05ae5a4e2181deb3e91ab7eca105ec723e870fe",
-   "size": 1203094,
+   "sha1": "10ac1ebe422b65245afc529fd2da089237c68a2a",
+   "sha256": "c131fc6e2da508414e9bcfc5ac97ae53338fc14e3f6c46d5eaac151082685cf2",
+   "size": 1203655,
    "restrito": true
   },
   {
