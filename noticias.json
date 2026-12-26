@@ -1,5 +1,14 @@
 [
  {
+  "data": "26/12/2026 12:22",
+  "titulo": "Atualização 26/12",
+  "itens": [
+   "Mods novos: Cinematic Interaction",
+   "Mods removidos: Cinematic Interactions",
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "26/12/2026 12:18",
   "titulo": "Atualização 26/12",
   "itens": [
@@ -142,13 +151,6 @@
   "titulo": "Atualização 22/12",
   "itens": [
    "Mods atualizados: 2"
-  ]
- },
- {
-  "data": "22/12/2026 21:30",
-  "titulo": "Atualização 22/12",
-  "itens": [
-   "Mods atualizados: 1"
   ]
  }
 ]

@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-26 12:18",
- "serie": 1798298302,
+ "versao": "2026-12-26 12:21",
+ "serie": 1798298512,
  "app": [
   {
    "path": "requirements.txt",
@@ -1302,9 +1302,9 @@
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "6fa8ef00be940be76d3560b081e74e40843f8ffa",
-   "sha256": "01e5a6ba8b821f33d3e46981f502dc5d6b9c0533175b2c6375c66f8f1c924a6e",
-   "size": 437732,
+   "sha1": "c99607ce3874a36c8f1ae1ce03b63b7efd9386ba",
+   "sha256": "8a61e890ee35ecc82b9bf72e6b82fbb6d8e1e082211a70eea74e6cd39565d92d",
+   "size": 443155,
    "restrito": true
   },
   {

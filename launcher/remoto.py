@@ -18,6 +18,7 @@ from pathlib import Path
 from launcher import acesso, assinatura
 from launcher import log as vlog
 from launcher import winsafe
+from launcher.files import MODS_REMOVIDOS
 from launcher.assinatura import AtualizacaoNaoVerificada
 
 UA = {"User-Agent": "VagaLumesLauncher/1.0"}
@@ -329,6 +330,11 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
         if p not in agora and assinatura._caminho_ok(p):   # estado local adulterado não apaga fora da pasta do jogo
             for alvo in (game / p, game / (p + ".disabled")):
                 winsafe.apagar(alvo)
+
+    # mods retirados do pacote: apaga tambem a copia que nao veio do manifesto (o laco acima so tira o que ele aplicou)
+    for jar in (game / "mods").glob("*.jar*"):
+        if "mods/" + jar.name not in agora and jar.name.lower().startswith(MODS_REMOVIDOS):
+            winsafe.apagar(jar)
 
     copied = repaired = 0
     total = len(agora)
