@@ -1,5 +1,13 @@
 [
  {
+  "data": "26/12/2026 18:13",
+  "titulo": "Atualização 26/12",
+  "itens": [
+   "Folhas de azaleia sem as placas saindo do bloco.",
+   "Pacotes de textura/shaders alterados"
+  ]
+ },
+ {
   "data": "26/12/2026 17:39",
   "titulo": "Atualização 26/12",
   "itens": [
@@ -142,14 +150,6 @@
   "itens": [
    "Novas missões na Guilda: fale com a Recepcionista.",
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "24/12/2026 17:49",
-  "titulo": "Atualização 24/12",
-  "itens": [
-   "NPC lenhador na floresta e ajustes de madeira",
-   "Mods atualizados: 2"
   ]
  }
 ]

@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-26 17:39",
- "serie": 1798317561,
+ "versao": "2026-12-26 18:12",
+ "serie": 1798319569,
  "app": [
   {
    "path": "requirements.txt",
@@ -2642,15 +2642,15 @@
   },
   {
    "path": "resourcepacks/Better-Leaves-9.6.zip",
-   "sha1": "fa3a961b82a9f15a4e80b1f7f021bc121649f073",
-   "sha256": "cbeeccd774f910ed270dbe9651d789a8f785d055499f846e466d86f9cae91e90",
-   "size": 1977146
+   "sha1": "922fe3de82640848f076692974869d3eda2eac1e",
+   "sha256": "b1d13780c0760c835481f508695751d79cbb69497d0969585fa5db28cbc9420d",
+   "size": 1975177
   },
   {
    "path": "resourcepacks/Excalibur_V26.3_01.zip",
-   "sha1": "c6bf92005e5e0c3b4283f32d1ca0e17009e1cdd4",
-   "sha256": "3fd49a27eeacd97c56ea449099653cb01dd47deac37a9c9a5f919235c04df9b8",
-   "size": 20963471
+   "sha1": "f30e3b783966d8b65b3fbcdb16b12cbd0a906cb0",
+   "sha256": "eeaded4cff2edc4a512fbde20199b7664990dbc619d711adca5ec5a4f156171c",
+   "size": 20961451
   },
   {
    "path": "resourcepacks/FA+All_Extensions-v1.10.2.zip",
