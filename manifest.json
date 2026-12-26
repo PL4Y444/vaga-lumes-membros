@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-24 18:02",
- "serie": 1798146122,
+ "versao": "2026-12-25 21:04",
+ "serie": 1798243446,
  "app": [
   {
    "path": "requirements.txt",
@@ -1274,9 +1274,9 @@
   },
   {
    "path": "mods/vagalumes_missoes-1.0.0.jar",
-   "sha1": "869d9a5af327d24fde9ae351719b5a40b9d70c51",
-   "sha256": "6f8633d1a55a5aceff92a30e7c46c2081ea4fff5b0914fe730a0bbd17a3eb3cd",
-   "size": 179554,
+   "sha1": "d806db0d9b87734b87588ad658f2331b2872832f",
+   "sha256": "b234f16aeb0d26a419011ff90b64599c856e8181f8d7842a290dd75a3fef5995",
+   "size": 193960,
    "restrito": true
   },
   {
@@ -1295,9 +1295,9 @@
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "287d4c9f966e0d9249bc6e2c1ebe1fec630335c6",
-   "sha256": "38ba4ce7df9db6dc441b12f84e994e440e0d0d4313fdb81a7ad6906cbf100b90",
-   "size": 485165,
+   "sha1": "4f02cc2eff6460b28041464e1376a60765c0e684",
+   "sha256": "5996f9517c8b1c00495ff9f46c6274854698f9e02a44cfe9e896972f844de92d",
+   "size": 544449,
    "restrito": true
   },
   {
