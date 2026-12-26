@@ -3,6 +3,17 @@
   "data": "26/12/2026 12:22",
   "titulo": "Atualização 26/12",
   "itens": [
+   "Cinematic Interaction removido; Distant Horizons só na versão 3.5.0",
+   "Mods removidos: Cinematic Interactions",
+   "Mods atualizados: 1",
+   "Ajustes de configuração",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
+  "data": "26/12/2026 12:22",
+  "titulo": "Atualização 26/12",
+  "itens": [
    "Mods novos: Cinematic Interaction",
    "Mods removidos: Cinematic Interactions",
    "Mods atualizados: 1"
@@ -144,13 +155,6 @@
    "Ovelha e outros bichos deformados: corrigido (feche o jogo e abra de novo pelo launcher)",
    "Pacotes de textura/shaders alterados",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "22/12/2026 21:36",
-  "titulo": "Atualização 22/12",
-  "itens": [
-   "Mods atualizados: 2"
   ]
  }
 ]
