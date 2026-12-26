@@ -1,5 +1,12 @@
 [
  {
+  "data": "26/12/2026 12:34",
+  "titulo": "Atualização 26/12",
+  "itens": [
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "26/12/2026 12:22",
   "titulo": "Atualização 26/12",
   "itens": [
@@ -146,15 +153,6 @@
   "itens": [
    "Aventureiros: 4 classes (guerreiro, arqueiro, mago, bardo), lutam como jogador, escalam paredes e comem sozinhos.",
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "24/12/2026 13:30",
-  "titulo": "Atualização 24/12",
-  "itens": [
-   "Ovelha e outros bichos deformados: corrigido (feche o jogo e abra de novo pelo launcher)",
-   "Pacotes de textura/shaders alterados",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
