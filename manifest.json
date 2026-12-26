@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-26 13:25",
- "serie": 1798302315,
+ "versao": "2026-12-26 14:05",
+ "serie": 1798304711,
  "app": [
   {
    "path": "requirements.txt",
@@ -1254,9 +1254,9 @@
   },
   {
    "path": "mods/vagalumes_mapa-1.0.0.jar",
-   "sha1": "20baf80c8d4a5faffe6817ba5f6a04df3f99c21f",
-   "sha256": "efe1c47120f2671f179ab00372c98acf457a555c8e85d2ae9610394f9f72c30b",
-   "size": 38394,
+   "sha1": "e62ddc3f6b59c2bf747c459dae4bab4b93c34d50",
+   "sha256": "585d70a15ed8434f48bd486c69b026d805ed85ada1eb48c64d33c872c9b3aea1",
+   "size": 38774,
    "restrito": true
   },
   {
@@ -1289,9 +1289,9 @@
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "0cb69b0d41c42588a537e63e59271062b70d7ab8",
-   "sha256": "33f1b0a964f275ffcfa7eb7b4e238c135225a701ea08f6cf4725d6cf6123dcfe",
-   "size": 564526,
+   "sha1": "06859780898a6e48241789a7200018d2be597586",
+   "sha256": "7c8eaa94695b8cf8403422d131128023b8b67bd1932e1753a9468f2cb2842cf6",
+   "size": 580100,
    "restrito": true
   },
   {
