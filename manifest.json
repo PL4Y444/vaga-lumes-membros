@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-26 12:21",
- "serie": 1798298589,
+ "versao": "2026-12-26 12:24",
+ "serie": 1798298659,
  "app": [
   {
    "path": "requirements.txt",
@@ -58,9 +58,9 @@
   },
   {
    "path": "launcher/files.py",
-   "sha1": "1bbe96457ac691bfd8d9289dab809037d98b88be",
-   "sha256": "de442c31ecc7ad0bcde2fccb76e3823e31813556d0c97c2fca4745b1dbcd0d70",
-   "size": 10964
+   "sha1": "3fea0e041526d4aa3b522fb6de10e2447a342287",
+   "sha256": "d21ce3cf0dfbcc6b5483d6fa302a16654136b8b3b29fd1c89f229432f2d36ca9",
+   "size": 11013
   },
   {
    "path": "launcher/game.py",
@@ -70,9 +70,9 @@
   },
   {
    "path": "launcher/remoto.py",
-   "sha1": "068e7c967e1bbec4de412c71f4b8b8437cbfc613",
-   "sha256": "40de512eceee244dda09de1c7673b4957bf0d179494bc4105b05b01db999b4ce",
-   "size": 16400
+   "sha1": "377dd72c2764db2a20996a013f11667056d8a6c5",
+   "sha256": "d0f92abfaee35bef22a2ce67869b038a7d9e9be86a22e9738645429a5ad1cc3f",
+   "size": 16734
   },
   {
    "path": "launcher/diagnostico.py",
@@ -369,12 +369,6 @@
    "sha1": "a42d4acc12584c8c3ffffcf02c9c4cc32bc60c6e",
    "sha256": "b15a36e5849e33516c422102903625667dea6f7f13713a674b6cee3bbb69c725",
    "size": 84815916
-  },
-  {
-   "path": "mods/Cinematic Interaction-NeoForge-1.21.1-0.18.30.jar",
-   "sha1": "6ce24a0d4ebd7bd34e2c41ed5e3bea6d34fe58b6",
-   "sha256": "4a6bb18685bb8adbd2ee08a242b08088dbd5d9ddf0bf1c3d140269107ba4d7c5",
-   "size": 1302874
   },
   {
    "path": "mods/CloudWorksAPI-1.0.4-1.21.1.jar",
@@ -2009,12 +2003,6 @@
    "sha1": "d34d5068d126e00927c8bf03e0581f6377b85eb2",
    "sha256": "fb00604fac375f6b9f9742def34fa0b2e46de38fdef9b0aafa2a1e87b6aa2f51",
    "size": 11052
-  },
-  {
-   "path": "config/cinematic-client.toml",
-   "sha1": "6a57a7e280458f8cecc9f2b20460be8e5dd2bc5e",
-   "sha256": "8cce4ddf3a9e325fec8760f2b4c5863d124be7c2f4bea70569932c861a6186d4",
-   "size": 4666
   },
   {
    "path": "config/citadel-common.toml",
