@@ -1,5 +1,12 @@
 [
  {
+  "data": "26/12/2026 23:13",
+  "titulo": "Atualização 26/12",
+  "itens": [
+   "Furtividade: luta faz barulho, andar conta, clique nao se perde"
+  ]
+ },
+ {
   "data": "26/12/2026 23:10",
   "titulo": "Atualização 26/12",
   "itens": [
@@ -140,13 +147,6 @@
    "Bancada de ferraria: corrigido o conflito entre dois mods",
    "Ajustes de configuração",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "26/12/2026 12:14",
-  "titulo": "Atualização 26/12",
-  "itens": [
-   "Mods atualizados: 1"
   ]
  }
 ]
