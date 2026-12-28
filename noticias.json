@@ -1,5 +1,12 @@
 [
  {
+  "data": "28/12/2026 00:10",
+  "titulo": "Atualização 28/12",
+  "itens": [
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "26/12/2026 23:13",
   "titulo": "Atualização 26/12",
   "itens": [
@@ -138,15 +145,6 @@
    "Mods novos: Cinematic Interaction",
    "Mods removidos: Cinematic Interactions",
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "26/12/2026 12:18",
-  "titulo": "Atualização 26/12",
-  "itens": [
-   "Bancada de ferraria: corrigido o conflito entre dois mods",
-   "Ajustes de configuração",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
