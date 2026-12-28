@@ -1,5 +1,15 @@
 [
  {
+  "data": "28/12/2026 00:35",
+  "titulo": "Atualização 28/12",
+  "itens": [
+   "Sem a musica do Minecraft, barra de mana visivel e sem contorno no alvo",
+   "Pacotes de textura/shaders alterados",
+   "Ajustes de configuração",
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "28/12/2026 00:10",
   "titulo": "Atualização 28/12",
   "itens": [
@@ -136,15 +146,6 @@
    "Mods atualizados: 1",
    "Ajustes de configuração",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "26/12/2026 12:22",
-  "titulo": "Atualização 26/12",
-  "itens": [
-   "Mods novos: Cinematic Interaction",
-   "Mods removidos: Cinematic Interactions",
-   "Mods atualizados: 1"
   ]
  }
 ]

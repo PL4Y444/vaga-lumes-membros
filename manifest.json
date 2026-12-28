@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-28 00:09",
- "serie": 1798427399,
+ "versao": "2026-12-28 00:34",
+ "serie": 1798428881,
  "app": [
   {
    "path": "requirements.txt",
@@ -58,15 +58,15 @@
   },
   {
    "path": "launcher/files.py",
-   "sha1": "3fea0e041526d4aa3b522fb6de10e2447a342287",
-   "sha256": "d21ce3cf0dfbcc6b5483d6fa302a16654136b8b3b29fd1c89f229432f2d36ca9",
-   "size": 11013
+   "sha1": "ace1d204d5d6f2fb537aecd0a4bec3d98b20a37d",
+   "sha256": "f60a35e6417b57aecbebefe0cb08b287b479912e5576897cae448494c18ce72e",
+   "size": 11414
   },
   {
    "path": "launcher/game.py",
-   "sha1": "002f60bf4b8f6a9e84e28f5b6c38d7c5835fb676",
-   "sha256": "ab1e27a684ade30a621d8698198507ae549bed3dd09fb47c53f0a7fbe4ce30a3",
-   "size": 20664
+   "sha1": "36d7acca011d255489d918e9b92c1d740cdaa0bc",
+   "sha256": "814ac882df43ca16ccdd36498b01c3ecd2951bf4fd4edba3678c419db65a59a4",
+   "size": 20695
   },
   {
    "path": "launcher/remoto.py",
@@ -2252,9 +2252,9 @@
   },
   {
    "path": "config/irons_spellbooks-client.toml",
-   "sha1": "b146c8843cb821e906c9d2226e2004090e76f95c",
-   "sha256": "8cfc49e1817d272cff281178fadf822fcfbf5ccb126481f1d5bddc831efc189f",
-   "size": 3566
+   "sha1": "2c4f69fd310f6dc5b635637729d5e5b2c1304085",
+   "sha256": "6beb668c942a607fd602e65ebec4281939eb0122c4fff02f01336bb47d257963",
+   "size": 3571
   },
   {
    "path": "config/irons_spellbooks-server.toml",
@@ -2545,6 +2545,12 @@
    "size": 352
   },
   {
+   "path": "config/spell_engine/client.json5",
+   "sha1": "1a35fca3adbea9b59fd2836f063d514bff0dcfaf",
+   "sha256": "b8af222ad1c2169826f199ba43305094053f11a65953ed56689139022f0a16bd",
+   "size": 864
+  },
+  {
    "path": "config/thirstwastaken2.json",
    "sha1": "c2bfc16d045cdbff80acc0d601145e52bb93c67f",
    "sha256": "5cf6e7f45db585df9a583109815517dc768ced8271de54a1f376ac422d65417d",
@@ -2675,6 +2681,12 @@
    "sha1": "05d81bfdca5328bd9196df8d1e1a0922b78fd32d",
    "sha256": "c9600b50b1f57d99503e08f9390d47a24cea0a8567c3f45d18b65990e03a31dc",
    "size": 51611
+  },
+  {
+   "path": "resourcepacks/VagaLumes-SemMusica.zip",
+   "sha1": "2dddabbb5f33126c9fdb9ebf657a38d40412a3fc",
+   "sha256": "8b7189d9585d0339b557b680d262b2db429cf8ca2c7d963cbe470c6c8d5a10e7",
+   "size": 635
   },
   {
    "path": "shaderpacks/ComplementaryReimagined_r5.10.1.zip",

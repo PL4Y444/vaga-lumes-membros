@@ -120,6 +120,10 @@ AJUSTES_CONFIG = (
     ("bigorna-1221", "config/cinematic-client.toml", r"(?m)^([ \t]*anvil[ \t]*=[ \t]*)true\b", r"\g<1>false"),
     # ferraria: mesma briga da bigorna, na bancada de ferraria
     ("ferraria-1226", "config/cinematic-client.toml", r"(?m)^([ \t]*smithing[ \t]*=[ \t]*)true\b", r"\g<1>false"),
+    # mana do Iron's vinha escondida ("Never"): aparece com item magico na mao ou mana incompleta
+    ("mana-1228", "config/irons_spellbooks-client.toml", r'(manaBarDisplay[ \t]*=[ \t]*)"Never"', r'\g<1>"Contextual"'),
+    # Spell Engine pintava o contorno do alvo (monstro) para o jogador
+    ("contorno-1228", "config/spell_engine/client.json5", r'("highlightTarget"\s*:\s*)true\b', r"\g<1>false"),
 )
 
 
