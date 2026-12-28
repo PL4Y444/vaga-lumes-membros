@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-28 02:00",
- "serie": 1798434054,
+ "versao": "2026-12-28 13:10",
+ "serie": 1798474212,
  "app": [
   {
    "path": "requirements.txt",
@@ -1289,9 +1289,9 @@
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "199e21f22ee96c6e8afda09e90cd806681620493",
-   "sha256": "f503cbc39ab1dfc44e249e2190972ed136d8cca20cd86eae2e89984ffa08e60d",
-   "size": 644813,
+   "sha1": "01e31bb21cad1b4f4589d5040f9a6f8191fad79b",
+   "sha256": "a5108a654b2cfdbe95d5772dd9f3feea10563efbaaeec0eb9c218cd7f502639a",
+   "size": 653638,
    "restrito": true
   },
   {
