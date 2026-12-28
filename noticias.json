@@ -1,5 +1,13 @@
 [
  {
+  "data": "28/12/2026 00:43",
+  "titulo": "Atualização 28/12",
+  "itens": [
+   "Mods novos: Vaga-Lumes XP",
+   "Mods atualizados: 4"
+  ]
+ },
+ {
   "data": "28/12/2026 00:35",
   "titulo": "Atualização 28/12",
   "itens": [
@@ -135,17 +143,6 @@
   "titulo": "Atualização 26/12",
   "itens": [
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "26/12/2026 12:22",
-  "titulo": "Atualização 26/12",
-  "itens": [
-   "Cinematic Interaction removido; Distant Horizons só na versão 3.5.0",
-   "Mods removidos: Cinematic Interactions",
-   "Mods atualizados: 1",
-   "Ajustes de configuração",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]

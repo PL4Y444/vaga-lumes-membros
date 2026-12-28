@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-28 00:34",
- "serie": 1798428881,
+ "versao": "2026-12-28 00:42",
+ "serie": 1798429373,
  "app": [
   {
    "path": "requirements.txt",
@@ -1226,9 +1226,9 @@
   },
   {
    "path": "mods/vagalumes_core-1.0.0.jar",
-   "sha1": "10ac1ebe422b65245afc529fd2da089237c68a2a",
-   "sha256": "c131fc6e2da508414e9bcfc5ac97ae53338fc14e3f6c46d5eaac151082685cf2",
-   "size": 1203655,
+   "sha1": "dd6ffea9155fa7d908980178dae66a91b3f5f944",
+   "sha256": "afbe41a5dd92edfa6aecdc032e31f75a941d99c4540f8ee32365e2d29f728278",
+   "size": 1213256,
    "restrito": true
   },
   {
@@ -1247,9 +1247,9 @@
   },
   {
    "path": "mods/vagalumes_habcli-1.4.0.jar",
-   "sha1": "426bdb3f6f2a89216a7150543b74ad43257996a2",
-   "sha256": "44e4a0940c35d84093d0b773a486ff8aa8361327ed33c63e8fafc94e32e00763",
-   "size": 312293,
+   "sha1": "6504c6f5af2411fd8eaaead612cd55e40c0a0beb",
+   "sha256": "187465a947d99198fa1cecc7529501f43b586016ba50eee3039c306604af6338",
+   "size": 332108,
    "restrito": true
   },
   {
@@ -1268,9 +1268,9 @@
   },
   {
    "path": "mods/vagalumes_missoes-1.0.0.jar",
-   "sha1": "d806db0d9b87734b87588ad658f2331b2872832f",
-   "sha256": "b234f16aeb0d26a419011ff90b64599c856e8181f8d7842a290dd75a3fef5995",
-   "size": 193960,
+   "sha1": "4732a69d16294ccc12c95b163522d8edcaaa649b",
+   "sha256": "5a905504e1616f9f4942ca1af85a0531a8302726bf16e33bb82e1e7947c32ca3",
+   "size": 193822,
    "restrito": true
   },
   {
@@ -1289,9 +1289,9 @@
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "c66cdf7206631dec06e707845fb826ff32b9b0b0",
-   "sha256": "4f745b926e04d2f15cf97867b8817e6873f27f7d10aa40386e05afdee8fed3f4",
-   "size": 628904,
+   "sha1": "06f3f279d6c9a430f4f3e1bdd2dd81ca5d5007f5",
+   "sha256": "398cfa724eb93cc89908af2a91471d83c43348fcebe1808f0d1e8d6a46ef19ae",
+   "size": 635971,
    "restrito": true
   },
   {
@@ -1306,6 +1306,13 @@
    "sha1": "cfc9a9abf370b8b5acb2ac529b437c3950127bbc",
    "sha256": "019eaa2f101791e480db1365b8fa05a0e297c6795533cab3eb9d011508711d5c",
    "size": 382441,
+   "restrito": true
+  },
+  {
+   "path": "mods/vagalumes_xp-1.0.0.jar",
+   "sha1": "3d50f2b8aacb4900087e9ad83c96a5dee5dd5ff3",
+   "sha256": "50ccf1e6be9ba10761242b543325f6e3039c87705499de862d17e8584d932d5f",
+   "size": 18975,
    "restrito": true
   },
   {
