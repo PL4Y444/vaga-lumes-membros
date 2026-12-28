@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-28 00:51",
- "serie": 1798429886,
+ "versao": "2026-12-28 00:52",
+ "serie": 1798429977,
  "app": [
   {
    "path": "requirements.txt",
@@ -1941,9 +1941,9 @@
   },
   {
    "path": "config/ars_nouveau-client.toml",
-   "sha1": "fe000805e70594ee31967a30b74981260030c390",
-   "sha256": "0d6cca1464b3138edf3902dedf3d7861d2248f1aa751c4e3f1a91c18ba59a8d4",
-   "size": 2802
+   "sha1": "486b5cbb096ccdadf8c90aa99b338de0fae26b53",
+   "sha256": "ba7775d89f394c78b828799a12866c6269326d181fff239e12f98b5d6474a762",
+   "size": 2790
   },
   {
    "path": "config/ars_nouveau-common.toml",
@@ -2679,9 +2679,9 @@
   },
   {
    "path": "resourcepacks/VagaLumes-Ajustes.zip",
-   "sha1": "2a283246d23cdbfb7e3620501e16997300614f69",
-   "sha256": "15642b369cdc6d386f1aa145917b27a609c8d19f3ae8da51fb15f8f8ee6b5a99",
-   "size": 1046
+   "sha1": "7708683c172455c57142340e11cb918e23934258",
+   "sha256": "3be04add38f7b2f6b04d708f350df58d92c21e7cbaaae7a3b00fe0603172ad42",
+   "size": 1480
   },
   {
    "path": "resourcepacks/VagaLumes-Mesa.zip",
