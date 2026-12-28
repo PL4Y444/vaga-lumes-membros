@@ -236,7 +236,7 @@ body{margin:0;background:#06040f;overflow:hidden}
     <span class="co tl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co tr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co bl" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span><span class="co br" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#9a7ae0" d="M4 0h1v1H4zM3 1h3v1H3zM2 2h5v1H2zM1 3h7v1H1zM0 4h9v1H0zM1 5h7v1H1zM2 6h5v1H2zM3 7h3v1H3zM4 8h1v1H4z"></path><path fill="#1a1030" d="M4 2h1v1H4zM3 3h3v1H3zM2 4h5v1H2zM3 5h3v1H3zM4 6h1v1H4z"></path><path fill="#f4efff" d="M4 4h1v1H4z"></path></svg></span>
     <div class="ttl"><svg width="22" height="22" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" style="color: #e9c29a"><path fill="currentColor" d="{{ic.book}}"></path></svg><label for="vl-lore" class="t">História (Lore)</label><span class="ln"></span></div>
     <div class="fld" style="flex: 1; display: flex; padding: 10px 14px; min-height: 0">
-      <textarea id="vl-lore" maxlength="1000" placeholder="Conte um pouco sobre seu personagem. Sua origem, seus objetivos, o que o move." value="{{lore}}" onChange="{{setLore}}" onInput="{{setLore}}" style="flex: 1; font-size: 15px"></textarea>
+      <textarea id="vl-lore" maxlength="1000" placeholder="Escreva sobre seu personagem. De onde veio, o que quer." value="{{lore}}" onChange="{{setLore}}" onInput="{{setLore}}" style="flex: 1; font-size: 15px"></textarea>
     </div>
     <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #b7abd9">
       <span>Máximo de 1000 caracteres · <b class="{{loreCls}}" style="font-weight: 600">{{loreCont}}</b>/1000</span>
@@ -591,14 +591,14 @@ class Component extends DCLogic {
     const SP = [
       { id: 'humano', impacto: 'Nenhum', nome: 'Humano', img: 'especies/icone-humano.png', curta: 'Adaptável e equilibrado.',
         skins: ['especies/skin-humano-frente.png', 'especies/skin-humano-lado.png', 'especies/skin-humano-costas.png'],
-        longa: 'Adaptáveis e equilibrados. Não têm bônus, mas vão bem em qualquer lugar.',
+        longa: 'Gente comum. Sem bônus, vai bem em qualquer lugar.',
         vida: 20, vd: 0,
         stats: [['Velocidade', '100%', 0], ['Resist. ao frio', 'Normal', 0], ['Resist. ao calor', 'Normal', 0]],
         passivaTitulo: 'Passiva · Equilíbrio', passiva: 'Sem bônus e sem fraquezas em nenhum bioma.',
         desvantagem: 'Nenhuma.', fraco: false },
       { id: 'elfo', impacto: 'Baixo', nome: 'Elfo', img: 'especies/icone-elfo.png', curta: 'Ágil e de sentidos aguçados.',
         skins: ['especies/skin-elfo-frente.png', 'especies/skin-elfo-lado.png', 'especies/skin-elfo-costas.png'],
-        longa: 'Ágeis e de sentidos aguçados, com afinidade com a floresta e com o arco.',
+        longa: 'Rápidos, bons de arco e de floresta.',
         vida: 18, vd: -1,
         stats: [['Velocidade', '+8%', 1], ['Dano com arco', '+10%', 1], ['Dano corpo a corpo', '−5%', -1], ['Resist. ao frio', 'Normal', 0], ['Resist. ao calor', 'Normal', 0]],
         passivaTitulo: 'Passiva · Olhos da floresta', passiva: 'Mais ágil e atento dentro das florestas.',
@@ -619,7 +619,7 @@ class Component extends DCLogic {
         desvantagem: 'Acumula calor mais rápido (desertos).', fraco: true },
       { id: 'driade', impacto: 'Médio', nome: 'Dríade', img: 'especies/icone-driade.png', curta: 'Alma ligada à natureza.',
         skins: ['especies/skin-driade-frente.png', 'especies/skin-driade-lado.png', 'especies/skin-driade-costas.png'],
-        longa: 'Alma ligada à natureza. Regenera rápido, mas sofre no frio.',
+        longa: 'Recupera vida rápido perto de plantas, mas sofre no frio.',
         vida: 18, vd: -1,
         stats: [['Velocidade', 'Normal', 0], ['Regeneração', '+25%', 1], ['Resist. ao frio', '−15%', -1], ['Resist. ao calor', '+10%', 1]],
         passivaTitulo: 'Passiva · Raízes vivas', passiva: 'Regenera vida mais rápido perto da natureza.',

@@ -342,8 +342,8 @@ input[type=range]{width:100%;accent-color:#ffb84d}
           <div id="status-srv" class="px espera" role="status"><span class="bola"></span><span id="srv-txt" style="display:flex;align-items:center;gap:12px">Verificando servidor...</span></div>
           <div id="titulo">
             <h1>VAGA-LUMES</h1>
-            <p class="l1">Um mundo. Milhares de histórias.</p>
-            <p class="l2">Uma chama ainda resiste na escuridão.</p>
+            <p class="l1">Servidor de RPG em português</p>
+            <p class="l2">Crie seu personagem e entre.</p>
           </div>
           <aside id="noticias" class="px" aria-label="Notícias">
             <div class="cab"><h2>Notícias</h2><button id="nt-todas" class="lk" type="button">Ver todas</button></div>
@@ -826,7 +826,7 @@ function renderConfig() {
         <div class="campo-l"><label>Personagem</label>
           ${(() => { const p = c.personagem; return p && p.nome ? `<div class="pers-res"><img src="${PERS_BASE}especies/icone-${esc(p.especie)}.png" alt=""><div><b>${esc(p.nome)}</b> · ${esc(ESP_NOME[p.especie] || p.especie)}</div></div>` : ''; })()}
           <button class="btn" id="b-pers">${c.personagem && c.personagem.nome ? 'Mudar espécie e história' : 'Escolher espécie e criar personagem'}</button>
-          <div class="nota">Esta conta serve só para entrar (whitelist). A escolha fica guardada aqui no launcher; o personagem de verdade — nome, espécie e história — é criado dentro do servidor, na primeira vez que você clicar em Jogar.</div></div>
+          <div class="nota">Esta conta serve só para entrar (whitelist). A escolha fica guardada aqui no launcher; o personagem de verdade (nome, espécie e história) é criado dentro do servidor, na primeira vez que você clicar em Jogar.</div></div>
         <div class="campo-l"><label>Conta Microsoft</label>
           <button class="btn" disabled>Entrar com Microsoft</button>
           <div class="nota">Ainda não disponível: o login Microsoft precisa que o launcher seja registrado na Microsoft.</div></div>
