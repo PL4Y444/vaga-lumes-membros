@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-28 13:28",
- "serie": 1798475301,
+ "versao": "2026-12-28 13:29",
+ "serie": 1798475385,
  "app": [
   {
    "path": "requirements.txt",
@@ -1254,9 +1254,9 @@
   },
   {
    "path": "mods/vagalumes_mapa-1.0.0.jar",
-   "sha1": "8b425daf9f4a3c84dc40f6a6b9305c1f73c645ef",
-   "sha256": "bb79beaeb65e3f59a57353e2f59cf2869b646df50298ad4580704991f96ad638",
-   "size": 72288,
+   "sha1": "6498166dec7b5d0155743648850f58dd4e113e43",
+   "sha256": "4a7075414df641a7cc94d26ee36d245e33884d982880c96437682cc7d8d649f6",
+   "size": 67905,
    "restrito": true
   },
   {
