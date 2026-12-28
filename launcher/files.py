@@ -124,6 +124,9 @@ AJUSTES_CONFIG = (
     ("mana-1228", "config/irons_spellbooks-client.toml", r'(manaBarDisplay[ \t]*=[ \t]*)"Never"', r'\g<1>"Contextual"'),
     # Spell Engine pintava o contorno do alvo (monstro) para o jogador
     ("contorno-1228", "config/spell_engine/client.json5", r'("highlightTarget"\s*:\s*)true\b', r"\g<1>false"),
+    # bolsas: modulos desligados por enquanto (somem do criativo e da receita); para religar, criar ajuste inverso com id novo
+    ("bolsas-modulos-1228", "config/sophisticatedcore-common.toml", r"(?m)^[ \t]*enabledItems[ \t]*=.*$",
+     lambda m: re.sub(r'(sophisticatedbackpacks:\w*(?:upgrade|conversion|downgrade)\w*\|)true', r"\g<1>false", m[0])),
 )
 
 
