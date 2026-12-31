@@ -1,5 +1,12 @@
 [
  {
+  "data": "31/12/2026 13:49",
+  "titulo": "Atualização 31/12",
+  "itens": [
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "31/12/2026 13:30",
   "titulo": "Atualização 31/12",
   "itens": [
@@ -144,13 +151,6 @@
   "titulo": "Atualização 28/12",
   "itens": [
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "26/12/2026 23:13",
-  "titulo": "Atualização 26/12",
-  "itens": [
-   "Furtividade: luta faz barulho, andar conta, clique nao se perde"
   ]
  }
 ]

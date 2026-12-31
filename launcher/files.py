@@ -107,7 +107,7 @@ def quick_check(source: Path, game: Path, optional: dict) -> dict:
 
 
 # prefixos de jars retirados do modpack (apagados do cliente no sync)
-MODS_REMOVIDOS = ("questline-", "cinematic interaction-", "distanthorizons-3.4.")
+MODS_REMOVIDOS = ("questline-", "ars_nouveau-", "reliquified_ars_nouveau-", "cinematic interaction-", "distanthorizons-3.4.")
 
 
 # ajustes de config aplicados uma vez por cliente (sync nao sobrescreve config que ja existe): (id, arquivo, regex, troca)
