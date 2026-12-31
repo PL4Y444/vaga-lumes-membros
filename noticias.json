@@ -1,5 +1,12 @@
 [
  {
+  "data": "31/12/2026 14:24",
+  "titulo": "Atualização 31/12",
+  "itens": [
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "31/12/2026 14:08",
   "titulo": "Atualização 31/12",
   "itens": [
@@ -141,16 +148,6 @@
   "itens": [
    "Mods novos: Vaga-Lumes XP",
    "Mods atualizados: 4"
-  ]
- },
- {
-  "data": "28/12/2026 00:35",
-  "titulo": "Atualização 28/12",
-  "itens": [
-   "Sem a musica do Minecraft, barra de mana visivel e sem contorno no alvo",
-   "Pacotes de textura/shaders alterados",
-   "Ajustes de configuração",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
