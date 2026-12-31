@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-31 14:23",
- "serie": 1798737804,
+ "versao": "2026-12-31 14:28",
+ "serie": 1798738080,
  "app": [
   {
    "path": "requirements.txt",
@@ -58,9 +58,9 @@
   },
   {
    "path": "launcher/files.py",
-   "sha1": "072f9ae66c445f6bb7aa568bb57d8cbec618201f",
-   "sha256": "316f798ac90518713bb78e59a544fb162aee37a855a5283e1e2f010a6a5acd93",
-   "size": 12035
+   "sha1": "b17698eafb532bf527cb9b739fc052f955880c8a",
+   "sha256": "ef6beca922bd50ea964ac76ae36051c4a486905987a1c1739c710263fb0aec6a",
+   "size": 12182
   },
   {
    "path": "launcher/game.py",
@@ -70,9 +70,9 @@
   },
   {
    "path": "launcher/remoto.py",
-   "sha1": "377dd72c2764db2a20996a013f11667056d8a6c5",
-   "sha256": "d0f92abfaee35bef22a2ce67869b038a7d9e9be86a22e9738645429a5ad1cc3f",
-   "size": 16734
+   "sha1": "78acd084f4dcef88f1906ad257a067e147d0c2ad",
+   "sha256": "9afd7648281b7614a57160ce3e7e6de89c593e76afedc4f2a6daf360ee736ece",
+   "size": 16994
   },
   {
    "path": "launcher/diagnostico.py",

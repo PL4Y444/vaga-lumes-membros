@@ -1,5 +1,12 @@
 [
  {
+  "data": "31/12/2026 14:28",
+  "titulo": "Atualização 31/12",
+  "itens": [
+   "Launcher/tela inicial atualizados"
+  ]
+ },
+ {
   "data": "31/12/2026 14:24",
   "titulo": "Atualização 31/12",
   "itens": [
@@ -140,14 +147,6 @@
   "itens": [
    "Pacotes de textura/shaders alterados",
    "Ajustes de configuração"
-  ]
- },
- {
-  "data": "28/12/2026 00:43",
-  "titulo": "Atualização 28/12",
-  "itens": [
-   "Mods novos: Vaga-Lumes XP",
-   "Mods atualizados: 4"
   ]
  }
 ]

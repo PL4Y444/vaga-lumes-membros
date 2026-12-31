@@ -18,7 +18,7 @@ from pathlib import Path
 from launcher import acesso, assinatura
 from launcher import log as vlog
 from launcher import winsafe
-from launcher.files import MODS_REMOVIDOS
+from launcher.files import MODS_REMOVIDOS, ajustar_configs
 from launcher.assinatura import AtualizacaoNaoVerificada
 
 UA = {"User-Agent": "VagaLumesLauncher/1.0"}
@@ -378,6 +378,10 @@ def sync(url: str, game: Path, optional: dict, optional_mods: dict, progress, de
             else:
                 repaired += 1
                 vlog.log(f"arquivo diferente do original, baixado de novo: {p}")
+    try:   # options.txt nao vem no manifesto (config vem): as teclas so chegam aos jogadores por aqui
+        ajustar_configs(game, so="options.txt")
+    except Exception as e:
+        vlog.log(f"ajuste de teclas falhou: {type(e).__name__}")
     game.mkdir(parents=True, exist_ok=True)
     tmp_estado = estado.with_name(estado.name + ".tmp")
     tmp_estado.write_text(json.dumps(man), encoding="utf-8")

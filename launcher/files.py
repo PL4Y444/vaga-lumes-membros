@@ -132,12 +132,13 @@ AJUSTES_CONFIG = (
 )
 
 
-def ajustar_configs(game: Path) -> None:
+def ajustar_configs(game: Path, so: str = "") -> None:
+    """so = aplica apenas os ajustes desse arquivo."""
     marca = game / "config" / ".vagalumes-ajustes"
     feitos = set(marca.read_text(encoding="utf-8").split()) if marca.exists() else set()
     for ident, rel, padrao, troca in AJUSTES_CONFIG:
         f = game / rel
-        if ident in feitos or not f.exists():
+        if ident in feitos or (so and rel != so) or not f.exists():
             continue
         txt = f.read_text(encoding="utf-8")
         novo = re.sub(padrao, troca, txt, count=1)
@@ -146,6 +147,7 @@ def ajustar_configs(game: Path) -> None:
             tmp.write_text(novo, encoding="utf-8")
             winsafe.substituir(tmp, f)
         feitos.add(ident)
+        marca.parent.mkdir(parents=True, exist_ok=True)
         marca.write_text("\n".join(sorted(feitos)), encoding="utf-8")
 
 
