@@ -1,5 +1,12 @@
 [
  {
+  "data": "31/12/2026 15:41",
+  "titulo": "Atualização 31/12",
+  "itens": [
+   "Mods atualizados: 5"
+  ]
+ },
+ {
   "data": "31/12/2026 14:28",
   "titulo": "Atualização 31/12",
   "itens": [
@@ -139,14 +146,6 @@
   "titulo": "Atualização 28/12",
   "itens": [
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "28/12/2026 00:53",
-  "titulo": "Atualização 28/12",
-  "itens": [
-   "Pacotes de textura/shaders alterados",
-   "Ajustes de configuração"
   ]
  }
 ]

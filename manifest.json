@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-31 14:28",
- "serie": 1798738080,
+ "versao": "2026-12-31 15:40",
+ "serie": 1798742447,
  "app": [
   {
    "path": "requirements.txt",
@@ -1221,9 +1221,9 @@
   },
   {
    "path": "mods/vagalumes_core-1.0.0.jar",
-   "sha1": "9e0e42c1f27d73a2afadfe5da7559d70a2fb33de",
-   "sha256": "ea84b544275fefdc1ff8ba86b0fc203fabc799ff0014e7f8adaf4c9e706e89b4",
-   "size": 1294915,
+   "sha1": "b3fa88a2130582492c9fdf57fa3bdd606c22c62d",
+   "sha256": "712335d164703c79dc7d471a8178654b55a75e2d01e0f23bcb77077e413938f5",
+   "size": 1332301,
    "restrito": true
   },
   {
@@ -1235,16 +1235,16 @@
   },
   {
    "path": "mods/vagalumes_especies-1.0.0.jar",
-   "sha1": "19e3bb4ed34fef0bcc27d6324127e655c749e7c6",
-   "sha256": "f74e441c62903d018f3de36350a47b030ac2f675316d4cdbc11cc014f196ae27",
-   "size": 2248350,
+   "sha1": "16aabe5fedf734edd03c7a920daad59d45c794c0",
+   "sha256": "cfaf603658b42c96fe9f4a7376630d44f84a427f72a4b6289bf66e30f26daf62",
+   "size": 2249348,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_habcli-1.4.0.jar",
-   "sha1": "df16530fd566e8aa01cb581c464901485ec6103a",
-   "sha256": "ea4013fb9680ba685ecdec59e7ac9cb0cd1d2799dcd86783483044d5ee99537c",
-   "size": 507380,
+   "sha1": "5233bc1bc07b65f1c84b0606c4caa0414492fd10",
+   "sha256": "f987274e7fd60bb4a14fb109ffce4f937adab238bdcdd20406a04b24ccdb4dbc",
+   "size": 514568,
    "restrito": true
   },
   {
@@ -1284,16 +1284,16 @@
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "2344c68800c873b43ce40a8b32d00c36269bd358",
-   "sha256": "213e158879e5f7f7614ab32cdc57dad0de87299b90e367a77622e8c4b815cfb7",
-   "size": 641142,
+   "sha1": "9dcafeb3ffcf3bc4ff1a76de4d3efa3671033ad2",
+   "sha256": "f1bbde77818330b5492ccf086947c7573789804d0beb7df008d1daa1b9356369",
+   "size": 651692,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "6e3e5ff37ad7c8e86c5ab794ad0351c0f3b4368b",
-   "sha256": "573d61abf65fab7cb7c4141770eb51eefde3851c0c5d42fbbc91394af5989e4c",
-   "size": 593581,
+   "sha1": "2799825272359f78401332115a3408c7c7a08fdf",
+   "sha256": "309c8e889dbe2cbf292efa90c92de11cd58fffc7efd56cd4ec3f06ea53eb9fd3",
+   "size": 615374,
    "restrito": true
   },
   {
