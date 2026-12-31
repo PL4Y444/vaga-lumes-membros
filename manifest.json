@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-31 01:15",
- "serie": 1798690555,
+ "versao": "2026-12-31 01:35",
+ "serie": 1798691732,
  "app": [
   {
    "path": "requirements.txt",
@@ -1226,9 +1226,9 @@
   },
   {
    "path": "mods/vagalumes_core-1.0.0.jar",
-   "sha1": "1971c4c777216830c3f52a030f314a0540bb9fbd",
-   "sha256": "bd38cdcb82975ccfe4cf7ad080aa2a911a3653851abbc8757807fb05610cd53c",
-   "size": 1226453,
+   "sha1": "68f69b8e5e11ede156c35bccf64fda45f41ad52a",
+   "sha256": "4e06f9bb7c5efad7b24622c7e04777a1f4fc7d83eb2b426b65505045c2d4f9d3",
+   "size": 1214798,
    "restrito": true
   },
   {
@@ -1247,9 +1247,9 @@
   },
   {
    "path": "mods/vagalumes_habcli-1.4.0.jar",
-   "sha1": "64017d5913212c92307c4b70e788bf15bb3bd6b5",
-   "sha256": "ba1831c22ff92ce15c83b5f38291ab3ec9978d64c9ae7c01eff577d26de473bd",
-   "size": 338147,
+   "sha1": "fe7aad073a1bf97223af850db787582b47805610",
+   "sha256": "c0790f4ac6e9111d3131927f4964c4bdf5871ac0608a2513485f40c3eced69da",
+   "size": 382154,
    "restrito": true
   },
   {
@@ -1296,9 +1296,9 @@
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "361819346255bf16dfeb1a803a81a302607a995a",
-   "sha256": "5f26f0ec550131e646fe5c526e8198c06ce6f91d1ea71ebaf572606b48864f55",
-   "size": 439895,
+   "sha1": "ab281f936a9c9115787afc892f3c26657e1820e8",
+   "sha256": "c5ad06549e177501d0f1112aa8b0e8722b6834f6f295cbc3fdb864387a02b5e4",
+   "size": 492727,
    "restrito": true
   },
   {
@@ -2259,9 +2259,9 @@
   },
   {
    "path": "config/irons_spellbooks-client.toml",
-   "sha1": "2c4f69fd310f6dc5b635637729d5e5b2c1304085",
-   "sha256": "6beb668c942a607fd602e65ebec4281939eb0122c4fff02f01336bb47d257963",
-   "size": 3571
+   "sha1": "4c18f42f9e879f694a40f40f2f623914dd226003",
+   "sha256": "16a303dada2996ef2ab4a5da773d11015c6fb576201ecfda40d5da7777923566",
+   "size": 3567
   },
   {
    "path": "config/irons_spellbooks-server.toml",

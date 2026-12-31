@@ -1,5 +1,13 @@
 [
  {
+  "data": "31/12/2026 01:36",
+  "titulo": "Atualização 31/12",
+  "itens": [
+   "Mods atualizados: 3",
+   "Ajustes de configuração"
+  ]
+ },
+ {
   "data": "31/12/2026 01:16",
   "titulo": "Atualização 31/12",
   "itens": [
@@ -140,13 +148,6 @@
   "titulo": "Atualização 26/12",
   "itens": [
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "26/12/2026 21:29",
-  "titulo": "Atualização 26/12",
-  "itens": [
-   "Furtividade: monstros veem e ouvem, finalizacao pelas costas"
   ]
  }
 ]
