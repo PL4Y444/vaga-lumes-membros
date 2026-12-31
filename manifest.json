@@ -1,6 +1,6 @@
 {
- "versao": "2026-12-31 01:35",
- "serie": 1798691732,
+ "versao": "2026-12-31 13:29",
+ "serie": 1798734565,
  "app": [
   {
    "path": "requirements.txt",
@@ -569,12 +569,6 @@
    "size": 91856
   },
   {
-   "path": "mods/ars_nouveau-1.21.1-5.14.0.jar",
-   "sha1": "34172009aa3bdef9449e863c4223fdbe947a891d",
-   "sha256": "24cb2ec429f830428fb7d133c6240605431d3ea6dfa0a0e5dc513a0f52b22092",
-   "size": 19964709
-  },
-  {
    "path": "mods/arsenal-neoforge-1.5.0+1.21.1.jar",
    "sha1": "60a4017c070443fe2e18b3c7cfe0385923696346",
    "sha256": "6f70f8c6e1753ac2171c0ac52577ce0258f2dfbc1606dcceb4cd8a7cad81e0f2",
@@ -1085,12 +1079,6 @@
    "size": 2753166
   },
   {
-   "path": "mods/reliquified_ars_nouveau-1.21.1-0.6.1.jar",
-   "sha1": "882aba237860441a7ad2943775ffa3cc4d6324a9",
-   "sha256": "35589debf65b4e458b6218c9894eea088b08239bf5028d65c7c4bf0f74cea388",
-   "size": 1079396
-  },
-  {
    "path": "mods/rhino-2101.2.8-build.91.jar",
    "sha1": "56eab1d464ed0811c64040c64bd047df5cbc3aad",
    "sha256": "1d53d962aa4dac54bcbb4f998c1845980cf194318f1d6b1580ea6ac15cce5ef3",
@@ -1218,6 +1206,13 @@
    "restrito": true
   },
   {
+   "path": "mods/vagalumes_cla-1.0.0.jar",
+   "sha1": "13b7151dd6e6bf0af026bb05555ea5b6fa06962a",
+   "sha256": "de55f60742bea15abe89dd67e0f0de88bb3c4c008d7faa4de1de81d17fc71405",
+   "size": 10822,
+   "restrito": true
+  },
+  {
    "path": "mods/vagalumes_construcao-1.0.0.jar",
    "sha1": "daed978d09fb6e42c996ff0681531e08bc163d48",
    "sha256": "977471366f77a256cd82390df37916dfeca3499ddf29cdf285b85d65e49644c3",
@@ -1226,30 +1221,30 @@
   },
   {
    "path": "mods/vagalumes_core-1.0.0.jar",
-   "sha1": "68f69b8e5e11ede156c35bccf64fda45f41ad52a",
-   "sha256": "4e06f9bb7c5efad7b24622c7e04777a1f4fc7d83eb2b426b65505045c2d4f9d3",
-   "size": 1214798,
+   "sha1": "9e0e42c1f27d73a2afadfe5da7559d70a2fb33de",
+   "sha256": "ea84b544275fefdc1ff8ba86b0fc203fabc799ff0014e7f8adaf4c9e706e89b4",
+   "size": 1294915,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_escalada-1.0.0.jar",
-   "sha1": "eec360e3790159c2fb403f4fdda6716a4b0b21f9",
-   "sha256": "1f528a9acb86553baa08bbc392fdb40bbd08b591d9d9091b92621da17b5b56c8",
-   "size": 99272,
+   "sha1": "8d3c61313c36e53e932daf3599d9e912e932719b",
+   "sha256": "7eae1149098330d441cf7bedff934f940dd4f4a2032d1d7a6baae43209215bff",
+   "size": 121615,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_especies-1.0.0.jar",
-   "sha1": "6729d9a4ccfdc03e22e66f4afcae623663b424ad",
-   "sha256": "bf349903c6ad3f94ce4d1d1bcd4638e8f6668a8d049800d1019d6bbb12f448ac",
-   "size": 2211102,
+   "sha1": "19e3bb4ed34fef0bcc27d6324127e655c749e7c6",
+   "sha256": "f74e441c62903d018f3de36350a47b030ac2f675316d4cdbc11cc014f196ae27",
+   "size": 2248350,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_habcli-1.4.0.jar",
-   "sha1": "fe7aad073a1bf97223af850db787582b47805610",
-   "sha256": "c0790f4ac6e9111d3131927f4964c4bdf5871ac0608a2513485f40c3eced69da",
-   "size": 382154,
+   "sha1": "df16530fd566e8aa01cb581c464901485ec6103a",
+   "sha256": "ea4013fb9680ba685ecdec59e7ac9cb0cd1d2799dcd86783483044d5ee99537c",
+   "size": 507380,
    "restrito": true
   },
   {
@@ -1268,37 +1263,37 @@
   },
   {
    "path": "mods/vagalumes_missoes-1.0.0.jar",
-   "sha1": "6888e32b79b8750746acab926c6cda4b46164b19",
-   "sha256": "3aa1bf27516161be10d9f365d3b93ed7f09acf43ae8e9e921df3259cf049cef3",
-   "size": 193621,
+   "sha1": "eacde4d61435228059832f9a01056653dec14128",
+   "sha256": "6411b1b8557ac38e67264f23c9c3195157df08834e2fc4e53189753815b05944",
+   "size": 193815,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_monstros-1.0.0.jar",
-   "sha1": "1fcf3900c213d3fddd0bd2e53a511f4cd36318bc",
-   "sha256": "b3e2b58c4ed7d4852e98eab120f9583ade2064f6701c6083a5ea62965ed56e3b",
-   "size": 25486173,
+   "sha1": "76981fa1a3de397d7b45fbe0c3d7df3459bcafd7",
+   "sha256": "df971b3a0cdaa82c1d62c8c4273a0744d17e22c1fa3da3dc62c82e944ef98cd9",
+   "size": 26171221,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_montaria-1.0.0.jar",
-   "sha1": "ab091981973470fc30f5653abf09310ba26b3efc",
-   "sha256": "ffc1311df98df1fc5aff5e4a48e9479912b62f254395c206b622bf1563aa0619",
-   "size": 63690,
+   "sha1": "01addca5999e28bc21c538b919c64b33b5ff2192",
+   "sha256": "30e2aeb78df62b8e681ec9b0b3be3d93ea58e92018f20acc4a6047a1da0738ee",
+   "size": 70791,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "9710b6429c6856193b1ea55430e1d054fb632497",
-   "sha256": "abaa3b9d025dc1c2dd0604b50a31861db0100c18f0baae9a62f43e0cb1fc8360",
-   "size": 614782,
+   "sha1": "a53afa62a40fcf0666465a9bd71c7f76121b0fcb",
+   "sha256": "6aa36da9d509de71c03c87be9c9dbc74b385e1b3f488d403eed25b9404817be4",
+   "size": 641873,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "ab281f936a9c9115787afc892f3c26657e1820e8",
-   "sha256": "c5ad06549e177501d0f1112aa8b0e8722b6834f6f295cbc3fdb864387a02b5e4",
-   "size": 492727,
+   "sha1": "6e3e5ff37ad7c8e86c5ab794ad0351c0f3b4368b",
+   "sha256": "573d61abf65fab7cb7c4141770eb51eefde3851c0c5d42fbbc91394af5989e4c",
+   "size": 593581,
    "restrito": true
   },
   {
@@ -1392,576 +1387,6 @@
    "sha1": "8f167f14bbd81163f78c5e3459dcffdb50225117",
    "sha256": "7127a276c7305371397053cd8d0833e6825c828850626e4067b9fed1430ed217",
    "size": 1376
-  },
-  {
-   "path": "config/ars_nouveau/doc_data.json",
-   "sha1": "8e3e6b121a0bbe8189eec9cfad65608922b05249",
-   "sha256": "5b55c8b43eaf148f4ab3273a8c0224ca05822603be343ee4261b331d3b104810",
-   "size": 126
-  },
-  {
-   "path": "config/ars_nouveau/glyph_accelerate.toml",
-   "sha1": "f4a2c7b73b7abc8937db32490d06d4f11deabaeb",
-   "sha256": "a31f5889f63fe0dbf691ee7dd7206899a57deef186b3b2b46d7efa628c4c9d80",
-   "size": 378
-  },
-  {
-   "path": "config/ars_nouveau/glyph_amplify.toml",
-   "sha1": "227e5811490f350768c3681d7e1dfb89a08da9d2",
-   "sha256": "1f08cedc144ec201d890842b5073d9c5f7a9b061274a472b29ca564b4ba819cf",
-   "size": 378
-  },
-  {
-   "path": "config/ars_nouveau/glyph_animate_block.toml",
-   "sha1": "aab110a5615c1e39cb84e14a000d7a8e66536442",
-   "sha256": "0fb48deefa414eb5b2df9f519ae8e8df8253f8d26565a41c275b9b8a54254fc4",
-   "size": 1004
-  },
-  {
-   "path": "config/ars_nouveau/glyph_aoe.toml",
-   "sha1": "79baf7f6b5eee0a85e0f857535aece0a25533aff",
-   "sha256": "6067cc16ce094c79c33841a718a5b9af9ecfaddb56f186b0901df50e76b7c0ab",
-   "size": 378
-  },
-  {
-   "path": "config/ars_nouveau/glyph_blink.toml",
-   "sha1": "8abe8998188211c897d61b8f7ad2b9ce3a2d09ef",
-   "sha256": "b1be9bd915365b3abbe81b327dab17f7f26bb43f3ad11ea6bb4bfea35d091b28",
-   "size": 976
-  },
-  {
-   "path": "config/ars_nouveau/glyph_bounce.toml",
-   "sha1": "298ebc567f82508d7cf0fb39107bae6c57af584f",
-   "sha256": "62447efc5276f8069a2ea44a1627c59a92e260fea86cf3ba8b617cca3509e1d2",
-   "size": 1006
-  },
-  {
-   "path": "config/ars_nouveau/glyph_break.toml",
-   "sha1": "abac3c22590a75977c301eadd2324a0a7dceead8",
-   "sha256": "ad9edccc148cb07d3134acb4a4ece9a77c38cad6e5ef2ca9bb11ca25ae5ef05e",
-   "size": 902
-  },
-  {
-   "path": "config/ars_nouveau/glyph_bubble.toml",
-   "sha1": "440980feb552317cdc53b7f52afcdf8c5430d916",
-   "sha256": "92fc53b20e893fcf59264d4804f875936ba78e4e593591fef16e095e094fb70a",
-   "size": 1052
-  },
-  {
-   "path": "config/ars_nouveau/glyph_burst.toml",
-   "sha1": "fe9d9f1095c42ba2ea448b3daf1fe91cc67dff20",
-   "sha256": "78ab4ac2f8e4b1509226075249774feb048851007aa5b6bd1dde6132f68bfed1",
-   "size": 910
-  },
-  {
-   "path": "config/ars_nouveau/glyph_cold_snap.toml",
-   "sha1": "36532f299596ce107d17437dfd874ab2c56061bb",
-   "sha256": "228b1ac24a26b16c65ea1e40d7cb6adc912e17e319f741ceb6fe025cbcd988c6",
-   "size": 1187
-  },
-  {
-   "path": "config/ars_nouveau/glyph_conjure_water.toml",
-   "sha1": "de79ad1172b8fcf7eef23704d13bf8997bb72d2c",
-   "sha256": "8c09b754d12127b13e3b5c4b1ca02f833480e5b17ea5c30407fff2bf2437bbc6",
-   "size": 1039
-  },
-  {
-   "path": "config/ars_nouveau/glyph_craft.toml",
-   "sha1": "2a1a0a2e432c0d203b733a9cf49cb30ff05c43e2",
-   "sha256": "a816b622f7f5f854eab26acc5482df2b3899ac5347552bbfa4fd9d9c0463c85c",
-   "size": 841
-  },
-  {
-   "path": "config/ars_nouveau/glyph_crush.toml",
-   "sha1": "4de90e95c3a413e41d4428c0e0bcf971f0ebc7b9",
-   "sha256": "14eb1329449f03ac7941a6eea6e74fd1fea8b47e42a250ce2099e00e3ee4988d",
-   "size": 1030
-  },
-  {
-   "path": "config/ars_nouveau/glyph_cut.toml",
-   "sha1": "06f64c1b6f433e07ef9defb3e4e17b5b5407b7fe",
-   "sha256": "b8415cea74a8a393207ff5246ddb8e1834eff5f6bd23c7bc410c60c1611e9d83",
-   "size": 995
-  },
-  {
-   "path": "config/ars_nouveau/glyph_dampen.toml",
-   "sha1": "23492a1a410e2b979af5b4fd0c2b33932784cf18",
-   "sha256": "dd21ec3899d06bff70793eeefbdc372e0b93b3842bf1e1c8a15f7e0b0f8e5f7f",
-   "size": 376
-  },
-  {
-   "path": "config/ars_nouveau/glyph_decelerate.toml",
-   "sha1": "1ad762b3539869582a0cac26e1202a4094d513ad",
-   "sha256": "b5990e67e62d60837508ef900955ba274ed580aa865cd377379ddf69762cdc85",
-   "size": 376
-  },
-  {
-   "path": "config/ars_nouveau/glyph_delay.toml",
-   "sha1": "c772a7197fc4d061cc44f79f0cadf60994bc8d6f",
-   "sha256": "64b39a22cd33e19c245dbec70e14da76da09368a16e346e42bd95cce5fd91e54",
-   "size": 1243
-  },
-  {
-   "path": "config/ars_nouveau/glyph_dispel.toml",
-   "sha1": "6682118a710fb7f737a1c5bd53d2c9d4d0ad083f",
-   "sha256": "0526dbfce1d8351539200857e343455871cc811a025f43568217d360e335413a",
-   "size": 841
-  },
-  {
-   "path": "config/ars_nouveau/glyph_duration_down.toml",
-   "sha1": "cfd87753247647e320a68628e24d01f4e77d8d78",
-   "sha256": "102d57868ed836487c5e9d1060027211f86eea12cc95db7c8650fe8c4bf1239b",
-   "size": 378
-  },
-  {
-   "path": "config/ars_nouveau/glyph_ender_inventory.toml",
-   "sha1": "d5051696fdb4e48fe951a063cabfbc87f0149e28",
-   "sha256": "2a1fcb27cfcdf2ae95bafe7b485977cd22b64ff593a9a0034827858e47bd935b",
-   "size": 841
-  },
-  {
-   "path": "config/ars_nouveau/glyph_evaporate.toml",
-   "sha1": "2a1a0a2e432c0d203b733a9cf49cb30ff05c43e2",
-   "sha256": "a816b622f7f5f854eab26acc5482df2b3899ac5347552bbfa4fd9d9c0463c85c",
-   "size": 841
-  },
-  {
-   "path": "config/ars_nouveau/glyph_exchange.toml",
-   "sha1": "d5051696fdb4e48fe951a063cabfbc87f0149e28",
-   "sha256": "2a1fcb27cfcdf2ae95bafe7b485977cd22b64ff593a9a0034827858e47bd935b",
-   "size": 841
-  },
-  {
-   "path": "config/ars_nouveau/glyph_explosion.toml",
-   "sha1": "494a7f162939c6c164ded81dae9e824e61e0bb6d",
-   "sha256": "beacf60540f77b97b4bc12e4aa722c425893bf6d22745c8e6c935b8d85d90aba",
-   "size": 1263
-  },
-  {
-   "path": "config/ars_nouveau/glyph_extend_time.toml",
-   "sha1": "f4a2c7b73b7abc8937db32490d06d4f11deabaeb",
-   "sha256": "a31f5889f63fe0dbf691ee7dd7206899a57deef186b3b2b46d7efa628c4c9d80",
-   "size": 378
-  },
-  {
-   "path": "config/ars_nouveau/glyph_extract.toml",
-   "sha1": "a11e8eabceb4f71cef49a084be5a16007d4e369d",
-   "sha256": "558434e11f6a82855a8e43c6bf4896bcc86677aed0f6a06827295c0c1d33fbe7",
-   "size": 378
-  },
-  {
-   "path": "config/ars_nouveau/glyph_fangs.toml",
-   "sha1": "8eb257cca677541793db4dbba501859332574e7f",
-   "sha256": "4cc4c94639da07abb843d2f0e213c7e00e6f97ac25f4d9bd47ec592f25f4a022",
-   "size": 997
-  },
-  {
-   "path": "config/ars_nouveau/glyph_fell.toml",
-   "sha1": "5c72e25370c773825b42381831accd0f87e2f089",
-   "sha256": "2d63e4dab44c445888035153f016535a471b45a5b63cb5060727dbcdd4eb4e41",
-   "size": 1010
-  },
-  {
-   "path": "config/ars_nouveau/glyph_firework.toml",
-   "sha1": "668a4f18d2925cb8f0345028feaf00e0575c8251",
-   "sha256": "8e7fbe8d06d9e7fdfe4e191f9a1ad699813eee2e41e1ba3ecec22392925591e7",
-   "size": 870
-  },
-  {
-   "path": "config/ars_nouveau/glyph_flare.toml",
-   "sha1": "2bdb1e69eb36a7a26cb0664175c1a04412a48ac1",
-   "sha256": "61e5c27ed697fb87fb693aaf0f1dd0e7d40081a589c59c00bb2b004aa2a743ea",
-   "size": 1081
-  },
-  {
-   "path": "config/ars_nouveau/glyph_fortune.toml",
-   "sha1": "d75e3b6126b9d287e3adec8b30dbd76539b71552",
-   "sha256": "a1b14281c77dc0588771af4e235d03912b17b73090d68a2f4106b6a0d3ff4fd5",
-   "size": 378
-  },
-  {
-   "path": "config/ars_nouveau/glyph_freeze.toml",
-   "sha1": "65dc512c503533f48a7f31fc2f41f2e5a6b6f2aa",
-   "sha256": "cd7351df30eadfd4a5583dee4882fac2f76fef2e0d1f7e3cd7a9b9a354d61e65",
-   "size": 1037
-  },
-  {
-   "path": "config/ars_nouveau/glyph_glide.toml",
-   "sha1": "fb21a6492d9cefc7a9eb77a3de2f98a3093ca2cb",
-   "sha256": "ea07f2419ded616ff01c33cb04c81cdc1eff77ca681eb16b2351e0a7aa41fbb1",
-   "size": 1014
-  },
-  {
-   "path": "config/ars_nouveau/glyph_gravity.toml",
-   "sha1": "3a91da13e6dae8d4613cae4d2260a8556361bd4b",
-   "sha256": "db83e5fb8ce9e8fb19e25655a233c3a6800f8437f8e776c9e3cca78875cda12c",
-   "size": 1006
-  },
-  {
-   "path": "config/ars_nouveau/glyph_grow.toml",
-   "sha1": "de2b5c30d375325b8ba528175af1152c9e644514",
-   "sha256": "8cb26465bdad2ecee54319f83445a41ba2bbf26a7071eac93131812ea0af3e53",
-   "size": 841
-  },
-  {
-   "path": "config/ars_nouveau/glyph_gust.toml",
-   "sha1": "a233da41779149f2890a505aacd53f4720647994",
-   "sha256": "9f60447a11660f62afafcf56c295faa78208fc83df991a4ccde07ce9cd9f28d0",
-   "size": 1036
-  },
-  {
-   "path": "config/ars_nouveau/glyph_harm.toml",
-   "sha1": "05781ed6e9f1853cb5c8d750f9039bb413e05417",
-   "sha256": "e132dad7db10594ae4c4f421300194e66d242b3c12017b5bd878cc6d17c0c781",
-   "size": 1159
-  },
-  {
-   "path": "config/ars_nouveau/glyph_harvest.toml",
-   "sha1": "2c9bee9c25dbc2788bfddb7da080b2385b006200",
-   "sha256": "63274ce775cae15a45124a0e8cb84021aa4e3f228a48cc3e88157c90f3aaf84b",
-   "size": 841
-  },
-  {
-   "path": "config/ars_nouveau/glyph_heal.toml",
-   "sha1": "46ef5e060a342c987d97725e7a43812259fee31d",
-   "sha256": "8973781972472014a1b81e4107734c482ef9cc268ddb08d73901838503b776a7",
-   "size": 1000
-  },
-  {
-   "path": "config/ars_nouveau/glyph_hex.toml",
-   "sha1": "7e75ef881b5e19591feff459061cbdb2863ec0e7",
-   "sha256": "4169a17c968a70aed11b64fab82f61c19d9d07f0fcc569365ff212008da64c12",
-   "size": 1037
-  },
-  {
-   "path": "config/ars_nouveau/glyph_ignite.toml",
-   "sha1": "2c67f36299e90cf71eca5ee19572e3345e7b53b7",
-   "sha256": "a8063898d4c718297aa4862f68d4174a6f0d384e05e7b7b55f48fbc01de4c8e2",
-   "size": 1035
-  },
-  {
-   "path": "config/ars_nouveau/glyph_infuse.toml",
-   "sha1": "5f5efe4b80c3e35acd387869066a207c8099d437",
-   "sha256": "06aa8cd35dea1dd11468c882d121365ef4f786eba6a3cd3eb6687e7715fc1449",
-   "size": 901
-  },
-  {
-   "path": "config/ars_nouveau/glyph_intangible.toml",
-   "sha1": "063934ad03f8347d1e8035a14f1c4d4f49fabd01",
-   "sha256": "be5aca1382603d2de080205417d063e09602018ce910ec789cdb47da87f8e46f",
-   "size": 995
-  },
-  {
-   "path": "config/ars_nouveau/glyph_interact.toml",
-   "sha1": "9155c911a86bfe5eba75dd26f757e7714dc2c394",
-   "sha256": "07b250690cc61289a015440fd7b3e97764157b12625ce69f857bc57bc131373f",
-   "size": 933
-  },
-  {
-   "path": "config/ars_nouveau/glyph_invisibility.toml",
-   "sha1": "73eaae24d5844da265e9fad8f1867017bb369eae",
-   "sha256": "cad5a54db1c8515614c12f0aae81de81db83a52d4803463f46a998adaaf1c533",
-   "size": 1006
-  },
-  {
-   "path": "config/ars_nouveau/glyph_launch.toml",
-   "sha1": "2b11e1633a86502ec0d81389ad70268a68ce25e5",
-   "sha256": "3982b1d34b2ca9665699e3c14bf9919c9e82da79e27cbe0b084b9b578f7ab125",
-   "size": 1034
-  },
-  {
-   "path": "config/ars_nouveau/glyph_leap.toml",
-   "sha1": "3f5b75c21f891dda0bd43933d6ade3de5c825ad7",
-   "sha256": "3f2a6124981a7a360867e319cfd3731c493d449083239a02560ae8ffaa3d284f",
-   "size": 1126
-  },
-  {
-   "path": "config/ars_nouveau/glyph_light.toml",
-   "sha1": "cb43144a2607c85353373560bf043cf4697567b7",
-   "sha256": "bd0bc89ccb0ba38c181596a4378a323e578805bd89e1ba980b2fb3781e2d1d64",
-   "size": 1068
-  },
-  {
-   "path": "config/ars_nouveau/glyph_lightning.toml",
-   "sha1": "c35795d75aa0781dc4b3b9be616f327e7f164854",
-   "sha256": "0177b63a5fcb9e0b50523bb39c5babfd8a6fdf1c6d11b736d337254d5fa4e57a",
-   "size": 1107
-  },
-  {
-   "path": "config/ars_nouveau/glyph_linger.toml",
-   "sha1": "c4560e4dda7c28746f5439056cfe5a83d2ba3091",
-   "sha256": "a7c281c535969659ba1578598eeaa0d7751c94081acf09f6953bff5b76cf4756",
-   "size": 858
-  },
-  {
-   "path": "config/ars_nouveau/glyph_name.toml",
-   "sha1": "996f34b58c56dd6a07ed945fa0160838e647806b",
-   "sha256": "bb76094a2602e94a1b04703879c154b9c7e785e028c06bc48f3c5c377d664070",
-   "size": 841
-  },
-  {
-   "path": "config/ars_nouveau/glyph_orbit.toml",
-   "sha1": "0eda34979e77137f821527d8efddfe41e9a46f91",
-   "sha256": "2c62e6e7d96d7bbe5cb9e67af0d0f2003c6021c0a18bfff0de65e2371cf8fae2",
-   "size": 841
-  },
-  {
-   "path": "config/ars_nouveau/glyph_pantomime.toml",
-   "sha1": "925326cd8c2e383b820c6d5eab9e1adb74ffd713",
-   "sha256": "59279368035dd965e62431da2d189d417ae78371668b49f8bd6b1c1e325047bd",
-   "size": 732
-  },
-  {
-   "path": "config/ars_nouveau/glyph_phantom_block.toml",
-   "sha1": "ab7c8b90bc2df826d77c63c2271977cb10ee3148",
-   "sha256": "595b43d01cdd6aa3b878f032f3e4c240559fba498f0c135ea6e2bdb2e05349cc",
-   "size": 868
-  },
-  {
-   "path": "config/ars_nouveau/glyph_pickup.toml",
-   "sha1": "2c9bee9c25dbc2788bfddb7da080b2385b006200",
-   "sha256": "63274ce775cae15a45124a0e8cb84021aa4e3f228a48cc3e88157c90f3aaf84b",
-   "size": 841
-  },
-  {
-   "path": "config/ars_nouveau/glyph_pierce.toml",
-   "sha1": "be5cc8714b48aec30c2edd427f4f15940d340693",
-   "sha256": "a514cd3b7a903a483ae2dacc7ed00cfeb9b2e0663997d4821acb6343a2a19958",
-   "size": 378
-  },
-  {
-   "path": "config/ars_nouveau/glyph_place_block.toml",
-   "sha1": "111ca7c7a8dd7d5c0c49355c95672bd9a84997e3",
-   "sha256": "53883e24d2ec0a7a86d0246ec373e74b252476d3a8aed44a9697b5d61eeb9b62",
-   "size": 872
-  },
-  {
-   "path": "config/ars_nouveau/glyph_prestidigitation.toml",
-   "sha1": "60a8c636368843d82b31b7a54061afaf8c70ceb9",
-   "sha256": "dce9b819f6078583fe575c1f465b0c1bcda44e64edb02d367728512adf65fafe",
-   "size": 839
-  },
-  {
-   "path": "config/ars_nouveau/glyph_projectile.toml",
-   "sha1": "236181dab0cae9dbf290155dd14b10f1f6124d38",
-   "sha256": "75e67c910beb7a4ac4a20d929fa0075ff3430642b337bd0e59a472b6921e0424",
-   "size": 803
-  },
-  {
-   "path": "config/ars_nouveau/glyph_pull.toml",
-   "sha1": "5cd3e79c76612099f2b4c65345e0831e1107ffd5",
-   "sha256": "94f4318b159b004eb17817aa60a0d25fa38e6994e48704ec4e82582010480de9",
-   "size": 1038
-  },
-  {
-   "path": "config/ars_nouveau/glyph_randomize.toml",
-   "sha1": "fa626a80f1866a6a6e9f80e148ba96f9907eaa0e",
-   "sha256": "1fbef113921700cb95768f8c25cd28c03ef3814c146592cac08567319169cc4c",
-   "size": 376
-  },
-  {
-   "path": "config/ars_nouveau/glyph_redstone_signal.toml",
-   "sha1": "cfa36bc2d0cc4e9b6fb3dcbe2964b6a68a7c2616",
-   "sha256": "fcc34d8f285896bb7bdacbd05a7ead8f70ce95b0b11834ac75eb9d267c526b63",
-   "size": 1023
-  },
-  {
-   "path": "config/ars_nouveau/glyph_rotate.toml",
-   "sha1": "b62f72f44b66d470cdecf83700b7ced1ef142c50",
-   "sha256": "ab29558b612a2aae5770be84688c7a363874fe3a97662fda1558328b72afd595",
-   "size": 905
-  },
-  {
-   "path": "config/ars_nouveau/glyph_rune.toml",
-   "sha1": "65f7ce8435e2a789b8dde54109bac5e36b551cfd",
-   "sha256": "d97f22e6a2dda9ad91f1dab25b2a700ed87a4d91a9420e576e9516c8476603f4",
-   "size": 872
-  },
-  {
-   "path": "config/ars_nouveau/glyph_self.toml",
-   "sha1": "18a36387936939ed8b678f856c2be238a0ebbbe1",
-   "sha256": "1e88e21e1251b0ec88e73df02fa317ce62b744eaaebc42b1d17349e2b716df73",
-   "size": 705
-  },
-  {
-   "path": "config/ars_nouveau/glyph_sense_magic.toml",
-   "sha1": "f4fa07d3adc85f828074ff11e0d6e30206b10b80",
-   "sha256": "944f91fb6ea9d469f2ab8ec81d908af0ff86a2d1d93098d3bcd3fd517046cab7",
-   "size": 1008
-  },
-  {
-   "path": "config/ars_nouveau/glyph_sensitive.toml",
-   "sha1": "2e1a1e6dc1005bb574842540e8cd2e7ea7ccd901",
-   "sha256": "3bfc7fe9767892cf8d9e8d9622eaa0885e19813bb286c8ce65c18be244a7755a",
-   "size": 378
-  },
-  {
-   "path": "config/ars_nouveau/glyph_slowfall.toml",
-   "sha1": "73eaae24d5844da265e9fad8f1867017bb369eae",
-   "sha256": "cad5a54db1c8515614c12f0aae81de81db83a52d4803463f46a998adaaf1c533",
-   "size": 1006
-  },
-  {
-   "path": "config/ars_nouveau/glyph_smelt.toml",
-   "sha1": "3f317c1f29c4b5cedcb1668af3e07701f0ba82be",
-   "sha256": "b3319285867d0e5cf609e171e9d0d1c8a2b3a8706bb26c798ca8a10cbe273cea",
-   "size": 874
-  },
-  {
-   "path": "config/ars_nouveau/glyph_snare.toml",
-   "sha1": "c0c468c276e7ef1abeb0e52372d5c60c5dc4067e",
-   "sha256": "bcc530d2c08046256cd0ceadca6369826157b6dd9d571f7661e60e5e16ce3a79",
-   "size": 1006
-  },
-  {
-   "path": "config/ars_nouveau/glyph_split.toml",
-   "sha1": "21cc755074f55e9c195ce46615942d9135d9341b",
-   "sha256": "084c274c075eca508a74685b21c066eea0b14d816652152cd3cc75e6b4f692e8",
-   "size": 378
-  },
-  {
-   "path": "config/ars_nouveau/glyph_summon_decoy.toml",
-   "sha1": "cb03f01175edfe697746769d79e0349627f410d7",
-   "sha256": "1bdadb76d582d01fb61ece1415abcc684cd37502c759e153c39af3768536a014",
-   "size": 1004
-  },
-  {
-   "path": "config/ars_nouveau/glyph_summon_steed.toml",
-   "sha1": "5f6b23d7c2bb7701f161a07795223c8f62796f65",
-   "sha256": "14d04da5fa4e1230b4a0ec76bb55cc5d39d1d7d6ecfbec806add2b5eef2b1d7d",
-   "size": 1008
-  },
-  {
-   "path": "config/ars_nouveau/glyph_summon_undead.toml",
-   "sha1": "08b92cd8fb4033ad64ab83d48e809d7f8e1e0354",
-   "sha256": "15786295b7aa1295bff15d52139baefbb0ba532ffa67a9b5a265e664ad7c4d98",
-   "size": 1004
-  },
-  {
-   "path": "config/ars_nouveau/glyph_summon_vex.toml",
-   "sha1": "08b92cd8fb4033ad64ab83d48e809d7f8e1e0354",
-   "sha256": "15786295b7aa1295bff15d52139baefbb0ba532ffa67a9b5a265e664ad7c4d98",
-   "size": 1004
-  },
-  {
-   "path": "config/ars_nouveau/glyph_summon_wolves.toml",
-   "sha1": "b2b81a800404d90dbdd239beb482af1742e141d6",
-   "sha256": "afc91de685aa8e4a619443ff158a55392fc6f300c45aaa83c46cf097c26cd6fa",
-   "size": 1004
-  },
-  {
-   "path": "config/ars_nouveau/glyph_toss.toml",
-   "sha1": "2c9bee9c25dbc2788bfddb7da080b2385b006200",
-   "sha256": "63274ce775cae15a45124a0e8cb84021aa4e3f228a48cc3e88157c90f3aaf84b",
-   "size": 841
-  },
-  {
-   "path": "config/ars_nouveau/glyph_touch.toml",
-   "sha1": "e7ae6b022fca63660c040072a4581822462bcbf0",
-   "sha256": "a1f827f53981ec72d2f356b6e92ef32d40caf0aeb26c8ee5130d20f51b6c3ca4",
-   "size": 703
-  },
-  {
-   "path": "config/ars_nouveau/glyph_underfoot.toml",
-   "sha1": "223d7cd3e87118b5d42fc235a901e0a232b2a208",
-   "sha256": "6a92f02f8b006e0053d10f27dbc80da9bfa36d0203f52d364b736033c0eaad14",
-   "size": 704
-  },
-  {
-   "path": "config/ars_nouveau/glyph_wall.toml",
-   "sha1": "e17e88b8dd495a977c0c3ab6ee3b2f3c2a578672",
-   "sha256": "da7512f154f9718e3c431a095b10bc87da01196897e4c70d85988794e680f2aa",
-   "size": 884
-  },
-  {
-   "path": "config/ars_nouveau/glyph_wind_burst.toml",
-   "sha1": "f93f5577902b65d8767266637c5624d3345d0173",
-   "sha256": "bba5f0fcca3ed14efcc274b040d300419c6055f0773ead64ef2e56a3b536dc5f",
-   "size": 1036
-  },
-  {
-   "path": "config/ars_nouveau/glyph_wind_shear.toml",
-   "sha1": "24799aed04ce61ca6173b0b1086134dfd3c93828",
-   "sha256": "7aa97b266a9a8af07db4803bd61aeba15e8f6e3e059b562faa3c40bc8da31dd4",
-   "size": 1105
-  },
-  {
-   "path": "config/ars_nouveau/glyph_wither.toml",
-   "sha1": "7e75ef881b5e19591feff459061cbdb2863ec0e7",
-   "sha256": "4169a17c968a70aed11b64fab82f61c19d9d07f0fcc569365ff212008da64c12",
-   "size": 1037
-  },
-  {
-   "path": "config/ars_nouveau/reset.toml",
-   "sha1": "60a8c636368843d82b31b7a54061afaf8c70ceb9",
-   "sha256": "dce9b819f6078583fe575c1f465b0c1bcda44e64edb02d367728512adf65fafe",
-   "size": 839
-  },
-  {
-   "path": "config/ars_nouveau/rewind.toml",
-   "sha1": "61d67677da60a65919c51ea9a228746d166913b2",
-   "sha256": "927983e00266b0b3af2d78c1d5c10e791ed052e3cd8e525cc1bdb773845e921e",
-   "size": 1362
-  },
-  {
-   "path": "config/ars_nouveau/search_index/_13.cfe",
-   "sha1": "ef2e8d1b1eca6cb4fda229b40a77d44cfba02786",
-   "sha256": "c546df593370ba74839750e9f366124541208b90676d85398b625dc7e2083aa5",
-   "size": 390
-  },
-  {
-   "path": "config/ars_nouveau/search_index/_13.cfs",
-   "sha1": "a54b74c4dd6a224ef84825cdae46daa61671c38d",
-   "sha256": "ce94a9e832b0ae2ad840565eba8d8cae253595dd4ed1b99d17cb7d72d8106307",
-   "size": 54111
-  },
-  {
-   "path": "config/ars_nouveau/search_index/_13.si",
-   "sha1": "d451ffe5907932481aa508d43b6e7481a34ae172",
-   "sha256": "f80f32bf3a9f0f709dfd1461383d7b61219c52367fea098e4f77d2689a9829d3",
-   "size": 333
-  },
-  {
-   "path": "config/ars_nouveau/search_index/segments_14",
-   "sha1": "2ab96ff7ebaa42c4c65d4198ef9247fc7e620054",
-   "sha256": "71eab72d0c78dee89cb1a7bc7aa69982a97bdf3c81c7d0f3bc654656f0c77768",
-   "size": 157
-  },
-  {
-   "path": "config/ars_nouveau/search_index/write.lock",
-   "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-   "size": 0
-  },
-  {
-   "path": "config/ars_nouveau/wololo.toml",
-   "sha1": "65f7ce8435e2a789b8dde54109bac5e36b551cfd",
-   "sha256": "d97f22e6a2dda9ad91f1dab25b2a700ed87a4d91a9420e576e9516c8476603f4",
-   "size": 872
-  },
-  {
-   "path": "config/ars_nouveau-client.toml",
-   "sha1": "486b5cbb096ccdadf8c90aa99b338de0fae26b53",
-   "sha256": "ba7775d89f394c78b828799a12866c6269326d181fff239e12f98b5d6474a762",
-   "size": 2790
-  },
-  {
-   "path": "config/ars_nouveau-common.toml",
-   "sha1": "63575688e1c5ac2af1c986a2089b9659e5509409",
-   "sha256": "027bdab2329e2e71cc2546871f3eca724cd97a0667a623c9de7fc7c4e9dfd9b4",
-   "size": 2910
-  },
-  {
-   "path": "config/ars_nouveau-server.toml",
-   "sha1": "0771ba8806a0ddcf95a7c6a8e5ccec7e97d05dc5",
-   "sha256": "50d87126cc3863dba54f9cbf1fa7161c4293ce4dc056275a23510a4a846df9e1",
-   "size": 2060
-  },
-  {
-   "path": "config/ars_nouveau-startup.toml",
-   "sha1": "594e8fb927125ea087aa9c986c507e07399d5ca3",
-   "sha256": "0d44fbcf1c1b361b833e1e0da847d5c5d1ca38f927a55b057e14e13e30ae85fb",
-   "size": 256
   },
   {
    "path": "config/assorted_armaments-common.toml",

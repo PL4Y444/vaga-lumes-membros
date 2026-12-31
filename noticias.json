@@ -1,5 +1,15 @@
 [
  {
+  "data": "31/12/2026 13:30",
+  "titulo": "Atualização 31/12",
+  "itens": [
+   "Mods novos: Vaga-Lumes Clã",
+   "Mods removidos: Ars Nouveau, Reliquified Ars Nouveau",
+   "Mods atualizados: 9",
+   "Ajustes de configuração"
+  ]
+ },
+ {
   "data": "31/12/2026 01:36",
   "titulo": "Atualização 31/12",
   "itens": [
@@ -141,13 +151,6 @@
   "titulo": "Atualização 26/12",
   "itens": [
    "Furtividade: luta faz barulho, andar conta, clique nao se perde"
-  ]
- },
- {
-  "data": "26/12/2026 23:10",
-  "titulo": "Atualização 26/12",
-  "itens": [
-   "Mods atualizados: 1"
   ]
  }
 ]
