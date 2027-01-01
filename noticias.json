@@ -1,5 +1,12 @@
 [
  {
+  "data": "01/01/2027 18:46",
+  "titulo": "Atualização 01/01",
+  "itens": [
+   "Cada NPC com aparencia propria; NPC no mapa so de perto"
+  ]
+ },
+ {
   "data": "01/01/2027 18:44",
   "titulo": "Atualização 01/01",
   "itens": [
@@ -138,15 +145,6 @@
   "titulo": "Atualização 28/12",
   "itens": [
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "28/12/2026 13:28",
-  "titulo": "Atualização 28/12",
-  "itens": [
-   "Arma abaixo do nível agora funciona (só mais fraca) e ganha afinidade com o uso.",
-   "Mods atualizados: 2",
-   "Ajustes de configuração"
   ]
  }
 ]
