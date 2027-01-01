@@ -1,5 +1,12 @@
 [
  {
+  "data": "01/01/2027 18:44",
+  "titulo": "Atualização 01/01",
+  "itens": [
+   "Mods atualizados: 2"
+  ]
+ },
+ {
   "data": "01/01/2027 14:44",
   "titulo": "Atualização 01/01",
   "itens": [
@@ -140,13 +147,6 @@
    "Arma abaixo do nível agora funciona (só mais fraca) e ganha afinidade com o uso.",
    "Mods atualizados: 2",
    "Ajustes de configuração"
-  ]
- },
- {
-  "data": "28/12/2026 13:22",
-  "titulo": "Atualização 28/12",
-  "itens": [
-   "Mods atualizados: 1"
   ]
  }
 ]
