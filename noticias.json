@@ -1,5 +1,12 @@
 [
  {
+  "data": "01/01/2027 19:02",
+  "titulo": "Atualização 01/01",
+  "itens": [
+   "Conversa dos NPCs só no balão, sem encher o chat"
+  ]
+ },
+ {
   "data": "01/01/2027 18:58",
   "titulo": "Atualização 01/01",
   "itens": [
@@ -137,14 +144,6 @@
   "titulo": "Atualização 28/12",
   "itens": [
    "Mods atualizados: 2"
-  ]
- },
- {
-  "data": "28/12/2026 13:33",
-  "titulo": "Atualização 28/12",
-  "itens": [
-   "Módulos das bolsas desligados por enquanto.",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
