@@ -1,5 +1,12 @@
 [
  {
+  "data": "01/01/2027 19:13",
+  "titulo": "Atualização 01/01",
+  "itens": [
+   "Nadar gasta mais estamina que correr"
+  ]
+ },
+ {
   "data": "01/01/2027 19:11",
   "titulo": "Atualização 01/01",
   "itens": [
@@ -135,13 +142,6 @@
   "itens": [
    "Mods atualizados: 3",
    "Ajustes de configuração"
-  ]
- },
- {
-  "data": "31/12/2026 01:16",
-  "titulo": "Atualização 31/12",
-  "itens": [
-   "Mods atualizados: 1"
   ]
  }
 ]
