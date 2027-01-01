@@ -1,6 +1,6 @@
 {
- "versao": "2027-01-01 19:12",
- "serie": 1798841561,
+ "versao": "2027-01-01 20:53",
+ "serie": 1798847601,
  "app": [
   {
    "path": "requirements.txt",
@@ -1228,9 +1228,9 @@
   },
   {
    "path": "mods/vagalumes_escalada-1.0.0.jar",
-   "sha1": "fe904b63e24b24cfe1b3e52ab231084b4caecd6e",
-   "sha256": "fe8c68526de5cce957c7ee2045541d68381ff4117c033a802f198814f4c14264",
-   "size": 122869,
+   "sha1": "07042bfa17bb16a48bce4418950fd0574544389d",
+   "sha256": "8f0292529154a5996ff594e452233fe0d3e202f16b0a197357b607419d37b12b",
+   "size": 139295,
    "restrito": true
   },
   {
@@ -1284,9 +1284,9 @@
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "6846bbb14fb635b759150cde8e3a171a9584a73c",
-   "sha256": "af6dfb86ffeec081b809a75cfe42bb37c2d7a621b7fac5c3867fa74c869e84f4",
-   "size": 728826,
+   "sha1": "1e9f877623d824774cb06bcbbe4038161180c0e8",
+   "sha256": "ce86bdd2b4f509ea3f2a3613c466f2f7603efec10ef1ee9ae5416f549e7cdc7f",
+   "size": 743303,
    "restrito": true
   },
   {
