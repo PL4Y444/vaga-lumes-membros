@@ -1,5 +1,12 @@
 [
  {
+  "data": "01/01/2027 19:09",
+  "titulo": "Atualização 01/01",
+  "itens": [
+   "Nadar gasta estamina, estamina volta depois de 10 s, Guilda revida, monstros não queimam no sol, fala de NPC só no balão"
+  ]
+ },
+ {
   "data": "01/01/2027 19:04",
   "titulo": "Atualização 01/01",
   "itens": [
@@ -135,15 +142,6 @@
   "titulo": "Atualização 28/12",
   "itens": [
    "Mods atualizados: 1"
-  ]
- },
- {
-  "data": "28/12/2026 17:39",
-  "titulo": "Atualização 28/12",
-  "itens": [
-   "Falas dos moradores e textos do jogo reescritos, skins retocadas",
-   "Mods atualizados: 8",
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
