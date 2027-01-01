@@ -1,5 +1,12 @@
 [
  {
+  "data": "01/01/2027 18:58",
+  "titulo": "Atualização 01/01",
+  "itens": [
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "01/01/2027 18:46",
   "titulo": "Atualização 01/01",
   "itens": [
@@ -138,13 +145,6 @@
   "itens": [
    "Módulos das bolsas desligados por enquanto.",
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "28/12/2026 13:30",
-  "titulo": "Atualização 28/12",
-  "itens": [
-   "Mods atualizados: 1"
   ]
  }
 ]
