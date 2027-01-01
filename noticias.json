@@ -1,5 +1,12 @@
 [
  {
+  "data": "01/01/2027 20:57",
+  "titulo": "Atualização 01/01",
+  "itens": [
+   "Combate: guardas e moradores reagem, feridos vão à médica, adrenalina no começo da luta; em luta não dá para colocar bloco nem sair do jogo"
+  ]
+ },
+ {
   "data": "01/01/2027 20:53",
   "titulo": "Atualização 01/01",
   "itens": [
@@ -131,16 +138,6 @@
   "titulo": "Atualização 31/12",
   "itens": [
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "31/12/2026 13:30",
-  "titulo": "Atualização 31/12",
-  "itens": [
-   "Mods novos: Vaga-Lumes Clã",
-   "Mods removidos: Ars Nouveau, Reliquified Ars Nouveau",
-   "Mods atualizados: 9",
-   "Ajustes de configuração"
   ]
  }
 ]
