@@ -1,6 +1,6 @@
 {
- "versao": "2027-01-01 20:56",
- "serie": 1798847810,
+ "versao": "2027-01-01 21:17",
+ "serie": 1798849058,
  "app": [
   {
    "path": "requirements.txt",
@@ -1249,9 +1249,9 @@
   },
   {
    "path": "mods/vagalumes_mapa-1.0.0.jar",
-   "sha1": "0e840d6e919f29b8cfde9c67292dc7741be87e6e",
-   "sha256": "829bb560acf0a5014af04117bf291b85b6dc4b977716be6a71ff62f095669d47",
-   "size": 68049,
+   "sha1": "3d3815af51ec9dd0358626441745d3d13e9655ca",
+   "sha256": "7a9f9d21698394560f1d6b4be0c8753fcd8ab0fefefadd3b2e6b23317e715471",
+   "size": 70395,
    "restrito": true
   },
   {
@@ -1263,9 +1263,9 @@
   },
   {
    "path": "mods/vagalumes_missoes-1.0.0.jar",
-   "sha1": "4d7f398f90df85df4b2256ad001b32a2a51db418",
-   "sha256": "7b6de58a28b35336dcf168f56977a8dd5922ac22e02e7e86529f69de19fc5bf1",
-   "size": 193870,
+   "sha1": "603b5490cb1e67bbce390cb5d88f1ff148084f7e",
+   "sha256": "7afc6fc3e6dec224c380ff6cb777e9d6e0a6e46167ce65149f0c609d0abca938",
+   "size": 193958,
    "restrito": true
   },
   {
@@ -1284,16 +1284,16 @@
   },
   {
    "path": "mods/vagalumes_npcs-1.0.0.jar",
-   "sha1": "1e9f877623d824774cb06bcbbe4038161180c0e8",
-   "sha256": "ce86bdd2b4f509ea3f2a3613c466f2f7603efec10ef1ee9ae5416f549e7cdc7f",
-   "size": 743303,
+   "sha1": "3e45e2ed0949da2104d8ca731a3a6c9fb74e20c0",
+   "sha256": "879c985c104cc45500d2d1620d0dd6d745e912a0486ee9fdb12c4dfdc473539e",
+   "size": 801040,
    "restrito": true
   },
   {
    "path": "mods/vagalumes_profissoes-1.0.0.jar",
-   "sha1": "96dbe3fd414ef9256ef497f10b1a1c7de97541f8",
-   "sha256": "ab8eaf6f41a1abfb99b9691ca9d72191b41f42e94c49f9ec2b3cc99a70cd4465",
-   "size": 620815,
+   "sha1": "4720387a0bb2ce3c4d75c37024fe2b01cd065e67",
+   "sha256": "c3a73cf2608e87b9ac382961e50a5aa37d1680737b854611b7c4ac1784039cb5",
+   "size": 621021,
    "restrito": true
   },
   {
