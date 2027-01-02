@@ -1,5 +1,12 @@
 [
  {
+  "data": "01/01/2027 22:08",
+  "titulo": "Atualização 01/01",
+  "itens": [
+   "Mods atualizados: 1"
+  ]
+ },
+ {
   "data": "01/01/2027 21:19",
   "titulo": "Atualização 01/01",
   "itens": [
@@ -128,13 +135,6 @@
  },
  {
   "data": "31/12/2026 14:28",
-  "titulo": "Atualização 31/12",
-  "itens": [
-   "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "31/12/2026 14:24",
   "titulo": "Atualização 31/12",
   "itens": [
    "Launcher/tela inicial atualizados"
