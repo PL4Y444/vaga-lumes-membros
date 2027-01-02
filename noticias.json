@@ -1,5 +1,12 @@
 [
  {
+  "data": "01/01/2027 21:19",
+  "titulo": "Atualização 01/01",
+  "itens": [
+   "12 profissões com professor e itens iniciais, sistema de PK"
+  ]
+ },
+ {
   "data": "01/01/2027 21:18",
   "titulo": "Atualização 01/01",
   "itens": [
@@ -131,13 +138,6 @@
   "titulo": "Atualização 31/12",
   "itens": [
    "Launcher/tela inicial atualizados"
-  ]
- },
- {
-  "data": "31/12/2026 14:08",
-  "titulo": "Atualização 31/12",
-  "itens": [
-   "Mods atualizados: 2"
   ]
  }
 ]
