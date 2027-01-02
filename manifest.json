@@ -1,6 +1,6 @@
 {
- "versao": "2027-01-02 00:33",
- "serie": 1798860783,
+ "versao": "2027-01-02 02:38",
+ "serie": 1798868286,
  "app": [
   {
    "path": "requirements.txt",
@@ -1221,9 +1221,9 @@
   },
   {
    "path": "mods/vagalumes_core-1.0.0.jar",
-   "sha1": "7b21346a97f1709c734e9b43cf1390b7cec67872",
-   "sha256": "dd7600706a21312b5921c837897aab459908a01b98390aae13c82c0f655ab94a",
-   "size": 1401153,
+   "sha1": "67e3b81127fc7431df0e2b7dc7f7ff7d028267e9",
+   "sha256": "cd5defd3f00ef277128c4ec116593bc18e098012a005f87d680c8a21b6759fd3",
+   "size": 1566907,
    "restrito": true
   },
   {
@@ -1270,9 +1270,9 @@
   },
   {
    "path": "mods/vagalumes_monstros-1.0.0.jar",
-   "sha1": "eddca2d2f258d475da6376f9c0b4c978a3e9dab8",
-   "sha256": "ad426b26c382468b1786720cd27d2a084f898d542b8f4a0e137e596db512f63a",
-   "size": 26212863,
+   "sha1": "9f0e8644401956c82fd3d19a55a4c0dd74037a84",
+   "sha256": "442b399452d6d9603bb3ca780e67fe44a1e3cca767c9213ab22318328a1a41b9",
+   "size": 26257113,
    "restrito": true
   },
   {
@@ -1612,9 +1612,9 @@
   },
   {
    "path": "config/expanded_combat.toml",
-   "sha1": "1edf1a1f600f60f7ed5ddb0a58acecc48469e002",
-   "sha256": "0f09b497a8a25b83868250243148cbd8ae9ff60e536040d6701315bf44b3b9c7",
-   "size": 15985
+   "sha1": "fd4d2746bc5b49e493cfa62dc1b6774a57d0566b",
+   "sha256": "68dc57e3a3378bf3e8b506db2b9573e9b5071c6bd9516ebf56062257eb2dbf89",
+   "size": 15986
   },
   {
    "path": "config/fabric/indigo-renderer.properties",
@@ -1821,6 +1821,12 @@
    "size": 1177
   },
   {
+   "path": "config/paladins/equipment_v2.json",
+   "sha1": "e01a2b0bd3ad4c16105232ba8b9427419f9756ed",
+   "sha256": "38673092c1ceee5b069696ee2d8f7ab0ad1e665ecc50d6f1f6b301e86b532359",
+   "size": 11029
+  },
+  {
    "path": "config/ponder-client.toml",
    "sha1": "b502ba9ea972ce81ef602c964b3bc0bbd3401fd8",
    "sha256": "55affffe67e84dfe11e590769e235aee999b77f9484a3adf7ee8247a9f3d35ba",
@@ -1912,9 +1918,9 @@
   },
   {
    "path": "config/simplyswords/weapon_attributes.toml",
-   "sha1": "3d94fbb2bac9951c2e067f38d5cdd81c42f7eab2",
-   "sha256": "7880be9f01875cd9e99c653c5afb1c41d98a9e649657f08bd47e702895fe133b",
-   "size": 4777
+   "sha1": "c9b0f14515b1a26bf574ac2483cae337b70f887c",
+   "sha256": "c4fee7d7fcd6668be451f10f756c0b54b760e0d7b221b196526503af23821f48",
+   "size": 4780
   },
   {
    "path": "config/simplytooltips/config.toml",

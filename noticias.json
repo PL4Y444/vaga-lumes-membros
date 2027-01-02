@@ -1,5 +1,13 @@
 [
  {
+  "data": "02/01/2027 02:38",
+  "titulo": "Atualização 02/01",
+  "itens": [
+   "Mods atualizados: 2",
+   "Ajustes de configuração"
+  ]
+ },
+ {
   "data": "02/01/2027 00:33",
   "titulo": "Atualização 02/01",
   "itens": [
@@ -131,13 +139,6 @@
   "itens": [
    "Criativo com uma aba por classe; mana espera 10 s sem gastar para recarregar; pular e correr gastam mais estamina",
    "Mods atualizados: 2"
-  ]
- },
- {
-  "data": "31/12/2026 16:51",
-  "titulo": "Atualização 31/12",
-  "itens": [
-   "Mods atualizados: 3"
   ]
  }
 ]

@@ -2,20 +2,20 @@
 version = 3
 
 [typeDamageModifier]
-chakram_damageModifier = -1.0
-claymore_damageModifier = 2.0
-cutlass_damageModifier = 0.0
-glaive_damageModifier = 0.0
-greataxe_damageModifier = 3.0
-greathammer_damageModifier = 4.0
-halberd_damageModifier = 3.0
+chakram_damageModifier = -0.5
+claymore_damageModifier = 2.5
+cutlass_damageModifier = 0.5
+glaive_damageModifier = 0.5
+greataxe_damageModifier = 3.5
+greathammer_damageModifier = 4.5
+halberd_damageModifier = 3.5
 katana_damageModifier = 0.0
-longsword_damageModifier = 0.0
-rapier_damageModifier = -1.0
-sai_damageModifier = -3.0
-scythe_damageModifier = 1.0
-spear_damageModifier = 0.0
-twinblade_damageModifier = 0.0
+longsword_damageModifier = 0.5
+rapier_damageModifier = -0.5
+sai_damageModifier = -2.5
+scythe_damageModifier = 1.5
+spear_damageModifier = 0.5
+twinblade_damageModifier = 0.5
 warglaive_damageModifier = 0.0
 
 [materialDamageModifier]
@@ -23,7 +23,7 @@ iron_damageModifier = 3.0
 gold_damageModifier = 3.0
 diamond_damageModifier = 3.0
 netherite_damageModifier = 3.0
-runic_damageModifier = 3.0
+runic_damageModifier = 2.75
 adamantite_damageModifier = 3.0
 aquarium_damageModifier = 3.0
 banglum_damageModifier = 3.0
@@ -51,12 +51,12 @@ gobberEnd_damageModifier = 6.0
 [typeAttackSpeed]
 chakram_attackSpeed = -3.0
 claymore_attackSpeed = -2.8
-cutlass_attackSpeed = -2.0
+cutlass_attackSpeed = -2.02
 glaive_attackSpeed = -2.6
 greataxe_attackSpeed = -3.1
 greathammer_attackSpeed = -3.2
 halberd_attackSpeed = -2.8
-katana_attackSpeed = -2.0
+katana_attackSpeed = -2.02
 longsword_attackSpeed = -2.4
 rapier_attackSpeed = -1.8
 sai_attackSpeed = -1.5
