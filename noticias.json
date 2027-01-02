@@ -1,5 +1,12 @@
 [
  {
+  "data": "01/01/2027 22:10",
+  "titulo": "Atualização 01/01",
+  "itens": [
+   "Em luta: sem balde, fogo, pérola, barco, bomba ou teleporte"
+  ]
+ },
+ {
   "data": "01/01/2027 22:08",
   "titulo": "Atualização 01/01",
   "itens": [
@@ -131,13 +138,6 @@
   "titulo": "Atualização 31/12",
   "itens": [
    "Mods atualizados: 5"
-  ]
- },
- {
-  "data": "31/12/2026 14:28",
-  "titulo": "Atualização 31/12",
-  "itens": [
-   "Launcher/tela inicial atualizados"
   ]
  }
 ]
